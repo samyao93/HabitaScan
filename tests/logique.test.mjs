@@ -93,6 +93,60 @@ test("calculerBudget : conversions annuelle et aux deux semaines, et loyer maxim
   assert.equal(r.max, Math.floor(5000 * 0.3 - 50));
 });
 
+test("calculerBudget : revenu, salaire net et économies en devise étrangère convertis en dollars canadiens", () => {
+  const calculerBudget = fn("calculerBudget"),
+    fixerTaux = fn("fixerTaux");
+  fixerTaux({ EUR: 1.5, USD: 1.4 }, Date.UTC(2026, 10, 28));
+  const r = calculerBudget({
+    devise: "EUR",
+    revenu: "2000",
+    unite: "mois",
+    net: "1600",
+    netUnite: "mois",
+    economies: "4000",
+    loyer: "1000",
+    mois: 3,
+  });
+  assert.equal(r.revMois, 3000);
+  assert.equal(r.netMois, 2400);
+  assert.equal(r.economies, 6000);
+  assert.equal(r.bilanEco, 6000 + 2400 * 3 - r.total);
+  // Franc CFA : parité fixe avec l'euro (1 € = 655,957 F CFA)
+  const cfa = calculerBudget({ devise: "XOF", revenu: "655957", unite: "mois", loyer: "1000" });
+  assert.ok(Math.abs(cfa.revMois - 1500) < 1e-6);
+  // En dollars canadiens, aucun changement
+  assert.equal(calculerBudget({ devise: "CAD", revenu: "60000", unite: "an" }).revMois, 5000);
+  assert.equal(calculerBudget({ revenu: "60000", unite: "an" }).revMois, 5000);
+});
+
+test("lireReponseTaux : lit la réponse d'open.er-api.com et refuse une réponse invalide", () => {
+  const lireReponseTaux = fn("lireReponseTaux");
+  const t = lireReponseTaux({
+    result: "success",
+    base_code: "CAD",
+    time_last_update_unix: 1795000000,
+    rates: { CAD: 1, EUR: 0.625, USD: 0.72, XOF: 410 },
+  });
+  assert.equal(t.cad.EUR, 1.6);
+  assert.equal(t.date, 1795000000 * 1000);
+  assert.equal(lireReponseTaux({ result: "error" }), null);
+  assert.equal(lireReponseTaux({ result: "success", base_code: "USD", rates: { EUR: 1 } }), null);
+  assert.equal(lireReponseTaux(null), null);
+});
+
+test("devises : taux de repli sans réseau et affichage du taux", async () => {
+  const chargerTaux = fn("chargerTaux"),
+    tauxCad = fn("tauxCad"),
+    texteTaux = fn("texteTaux"),
+    DEVISES = fn("DEVISES");
+  const t = await chargerTaux(); // fetch simulé en échec : le dernier taux connu reste
+  assert.ok(t.cad.EUR > 0);
+  for (const [code] of DEVISES) assert.ok(tauxCad(code) > 0, `taux pour ${code}`);
+  assert.equal(tauxCad("CAD"), 1);
+  assert.equal(tauxCad("ZZZ"), 0);
+  assert.match(texteTaux("XOF"), /^1\s000 XOF = [\d,]+ \$ CA$/);
+});
+
 test("lienKijiji : applique la ville, les chambres et le prix maximal", () => {
   const lienKijiji = fn("lienKijiji");
   assert.equal(

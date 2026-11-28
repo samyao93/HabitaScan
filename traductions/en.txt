@@ -1013,6 +1013,130 @@ ${champ("meubles", "Furniture and basics", "800", "Bed, appliances if not provid
 id="nouv">Vérifier une annonce que j'ai trouvée</button>
 id="nouv">Check a listing I found</button>
 
+Taux de change indisponible pour cette devise : entre tes montants en dollars canadiens.
+Exchange rate unavailable for this currency: enter your amounts in Canadian dollars.
+
+`Revenu avant impôt : ${montantDevise(R.revDeviseMois, d)} par mois = <b class="num">
+`Income before tax: ${montantDevise(R.revDeviseMois, d)} per month = <b class="num">
+
+`Salaire net : ${montantDevise(R.netDeviseMois, d)} par mois = <b class="num">
+`Net pay: ${montantDevise(R.netDeviseMois, d)} per month = <b class="num">
+
+`Économies : ${montantDevise(R.ecoDevise, d)} = <b class="num">
+`Savings: ${montantDevise(R.ecoDevise, d)} = <b class="num">
+
+`taux du ${dateTaux(T.date)}, ${lienExt(SOURCE_TAUX.u, SOURCE_TAUX.n)}`
+`rate of ${dateTaux(T.date)}, ${lienExt(SOURCE_TAUX.u, SOURCE_TAUX.n)}`
+
+"taux approximatif : le taux du jour n'a pas pu être chargé, vérifie ta connexion"
+"approximate rate: today's rate couldn't be loaded, check your connection"
+
+<b>Converti en dollars canadiens</b> : ${texteTaux(d)}
+<b>Converted to Canadian dollars</b>: ${texteTaux(d)}
+
+<p class="hint">Ta banque ou ton service de transfert appliquera son propre taux, avec des frais : prévois une marge de 3 à 5 %.</p>
+<p class="hint">Your bank or transfer service will apply its own rate, plus fees: allow a 3 to 5% margin.</p>
+
+${ok ? "Tes économies suffisent" : "Il te manque"}
+${ok ? "Your savings are enough" : "You're short"}
+
+<span>Économies de ${m0(R.economies)}${R.base ? ` plus ${m0(R.revPeriode)} de ${R.baseNet ? "salaire net" : "revenu avant impôt"} sur ${R.mois} mois` : ""}, moins le total de ${m0(R.total)}${ok ? ` : il te restera <b class="num">${m0(R.bilanEco)}</b> après ${R.mois} mois.` : ` pour ${R.mois} mois. Mets plus de côté, réduis le loyer visé ou pense à une colocation.`}</span>
+<span>Savings of ${m0(R.economies)}${R.base ? ` plus ${m0(R.revPeriode)} of ${R.baseNet ? "net pay" : "income before tax"} over ${R.mois} month${R.mois > 1 ? "s" : ""}` : ""}, minus the total of ${m0(R.total)}${ok ? `: you'll have <b class="num">${m0(R.bilanEco)}</b> left after ${R.mois} month${R.mois > 1 ? "s" : ""}.` : ` for ${R.mois} month${R.mois > 1 ? "s" : ""}. Save more, lower your target rent or consider a roommate.`}</span>
+
+${choix("devise", "Devise de ton revenu et de tes économies", DEVISES)}
+${choix("devise", "Currency of your income and savings", DEVISES)}
+
+<p class="hint" style="margin-top:-6px">Tu vis hors du Canada ? Entre ton revenu dans ta monnaie : il est converti en dollars canadiens au taux du jour. Les dépenses au Québec restent en dollars canadiens.</p>
+<p class="hint" style="margin-top:-6px">Living outside Canada? Enter your income in your own currency: it's converted to Canadian dollars at today's rate. Expenses in Quebec stay in Canadian dollars.</p>
+
+${champ("economies", "Économies pour t'installer (facultatif)", "5 000", "Dans la devise choisie plus haut. L'app vérifie qu'elles couvrent le total.")}
+${champ("economies", "Savings for settling in (optional)", "5,000", "In the currency chosen above. The app checks that they cover the total.")}
+
+== src/budget/devises.js
+"fr-CA"
+"en-CA"
+
+${code} = ${v} $ CA`
+${code} = CA$${v}`
+
+["CAD", "Dollar canadien ($ CA)"],
+["CAD", "Canadian dollar (CA$)"],
+
+["EUR", "Euro (€)"],
+["EUR", "Euro (€)"],
+
+["XOF", "Franc CFA BCEAO (Afrique de l'Ouest)"],
+["XOF", "CFA franc BCEAO (West Africa)"],
+
+["XAF", "Franc CFA BEAC (Afrique centrale)"],
+["XAF", "CFA franc BEAC (Central Africa)"],
+
+["USD", "Dollar américain ($ US)"],
+["USD", "US dollar (US$)"],
+
+["MAD", "Dirham marocain"],
+["MAD", "Moroccan dirham"],
+
+["DZD", "Dinar algérien"],
+["DZD", "Algerian dinar"],
+
+["TND", "Dinar tunisien"],
+["TND", "Tunisian dinar"],
+
+["HTG", "Gourde haïtienne"],
+["HTG", "Haitian gourde"],
+
+["CDF", "Franc congolais (RDC)"],
+["CDF", "Congolese franc (DRC)"],
+
+["GNF", "Franc guinéen"],
+["GNF", "Guinean franc"],
+
+["MGA", "Ariary malgache"],
+["MGA", "Malagasy ariary"],
+
+["MUR", "Roupie mauricienne"],
+["MUR", "Mauritian rupee"],
+
+["RWF", "Franc rwandais"],
+["RWF", "Rwandan franc"],
+
+["BIF", "Franc burundais"],
+["BIF", "Burundian franc"],
+
+["NGN", "Naira nigérian"],
+["NGN", "Nigerian naira"],
+
+["GBP", "Livre sterling (£)"],
+["GBP", "Pound sterling (£)"],
+
+["CHF", "Franc suisse"],
+["CHF", "Swiss franc"],
+
+["LBP", "Livre libanaise"],
+["LBP", "Lebanese pound"],
+
+["MXN", "Peso mexicain"],
+["MXN", "Mexican peso"],
+
+["BRL", "Réal brésilien"],
+["BRL", "Brazilian real"],
+
+["COP", "Peso colombien"],
+["COP", "Colombian peso"],
+
+["INR", "Roupie indienne"],
+["INR", "Indian rupee"],
+
+["CNY", "Yuan chinois"],
+["CNY", "Chinese yuan"],
+
+["PHP", "Peso philippin"],
+["PHP", "Philippine peso"],
+
+["VND", "Dong vietnamien"],
+["VND", "Vietnamese dong"],
+
 == src/compte/ecrans.js
 "Mon compte"
 "My account"
