@@ -5,12 +5,11 @@ import { MOTS_ARGENT, MOTS_SCENARIO, MOYENS_FRAUDE, SITES, trouverMot } from "./
 import { BAS, HAUT } from "../config.js";
 import { etat } from "../etat.js";
 import { itemsIA } from "../ia/analyse.js";
-import { itemsCopiesWeb } from "../memoire/copies-web.js";
+import { itemsCopiesWeb, itemsImagesWeb } from "../memoire/copies-web.js";
 import { itemsMemoire, itemsRecopie } from "../memoire/memoire.js";
 import { itemSignalements } from "../signalements/signalements.js";
 import { loyerSchl } from "../prix/reference.js";
 import { esc, money } from "../utils/dom.js";
-import { urlWeb } from "../utils/liens.js";
 
 export function analyser() {
   const it = [],
@@ -98,19 +97,7 @@ export function analyser() {
   itemsMemoire(etat.fiche.mem).forEach((x) => it.push(x));
   itemsRecopie(etat.fiche.copie).forEach((x) => it.push(x));
   itemsCopiesWeb(etat.fiche).forEach((x) => it.push(x));
-  if (etat.fiche.images && etat.fiche.images.pages && etat.fiche.images.pages.length)
-    it.push({
-      c: "y",
-      t: `<b>Ces images apparaissent sur ${etat.fiche.images.pages.length} autre${etat.fiche.images.pages.length > 1 ? "s" : ""} page${etat.fiche.images.pages.length > 1 ? "s" : ""} du web.</b> Les fraudeurs copient souvent les photos d'une vraie annonce. ${etat.fiche.images.pages
-        .filter(urlWeb)
-        .slice(0, 3)
-        .map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname)}</a>`)
-        .join(", ")}`,
-      law: "Recherche d'image inversée (Google Vision)",
-      fait: FAITS.copie,
-    });
-  else if (etat.fiche.images && etat.fiche.images.ok)
-    it.push({ c: "g", t: "Les images de la capture n'ont pas été trouvées ailleurs sur le web." });
+  itemsImagesWeb(etat.fiche, FAITS.copie).forEach((x) => it.push(x));
   if (!etat.fiche.images)
     it.push({
       c: "i",
