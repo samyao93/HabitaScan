@@ -151,7 +151,7 @@ Dans le résultat d'une vérification :
 
 Le client paie par carte sur une page Stripe ; HabitaScan ne voit jamais le numéro de carte.
 1. Crée un compte sur https://stripe.com (Canada), puis active les paiements (renseignements d'entreprise et compte bancaire).
-2. Produits > Ajouter un produit : « Vérification approfondie HabitaScan », prix unique de 15 $ CAD (le même montant que « Prix de la vérification approfondie » dans Admin → Montants).
+2. Produits > Ajouter un produit : « Vérification approfondie HabitaScan », prix unique de 30 $ CAD (le même montant que « Prix de la vérification approfondie » dans Admin → Montants).
 3. Liens de paiement > Créer : choisis ce produit. Dans « Après le paiement », choisis « Rediriger vers votre site » : `https://habitascan.vercel.app/?paye=1`.
 4. Copie le lien (https://buy.stripe.com/…) et colle-le dans l'app : Espace admin > Montants > Paiement Stripe. Mets le même prix dans « Prix de la vérification approfondie ».
 5. Développeurs > Webhooks > Ajouter un point de terminaison : `https://oyiiaqyepihkawzkkjpi.supabase.co/functions/v1/stripe-webhook`, événement `checkout.session.completed`. Copie le « secret de signature » (whsec_…) et ajoute-le dans Supabase > Edge Functions > Secrets sous le nom `STRIPE_WEBHOOK_SECRET`.

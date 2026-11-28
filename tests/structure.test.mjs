@@ -143,3 +143,11 @@ test("les deux versions du guide « Louer depuis l'étranger » se renvoient l'u
   assert.ok(fr.includes(">Vérifier mon annonce</a>"));
   assert.ok(en.includes(">Check my listing</a>"));
 });
+
+test("le prix de la vérification complète est le même partout (30 $)", () => {
+  assert.match(lire("src/approfondie/rapport.js"), /VCFG = \{ prix: 30,/);
+  for (const f of ["index.html", "en.html", ...readdirSync(join(RACINE, "guides")).map((g) => "guides/" + g)]) {
+    for (const m of lire(f).matchAll(/data-prix>([^<]*)</g)) assert.equal(m[1], "30", f);
+  }
+  for (const f of ["conditions.html", "textes/conditions.md"]) assert.match(lire(f), /Prix : 30 \$, taxes/, f);
+});

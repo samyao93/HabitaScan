@@ -2,7 +2,7 @@
 import { esc } from "../utils/dom.js";
 
 /* styles déplacés dans app.css */
-export const VCFG = { prix: 15, delai: 24, lien: "" };
+export const VCFG = { prix: 30, delai: 24, lien: "" };
 
 export const prixTxt = () => String(VCFG.prix).replace(".", ",") + " $";
 
