@@ -426,3 +426,25 @@ test("alertes de signalement : phrase, carte d'accueil, détail et désactivatio
     Object.assign(etat, avant);
   }
 });
+
+test("extraireAnnonce : la ville nommée, « Québec » seulement s'il n'y a pas d'autre ville", () => {
+  const villes = ["Gatineau", "Montréal", "Québec", "Lévis"];
+  const lire = fn("extraireAnnonce");
+  assert.equal(lire("4 1/2 à Lévis, Québec, 1 100 $", villes).ville, "Lévis");
+  assert.equal(lire("Beau 4 1/2 à Québec, quartier Limoilou, 1 100 $", villes).ville, "Québec");
+  // Aucune ville écrite (seulement un lieu connu) : pas de ville devinée.
+  assert.equal(lire("4 1/2 face au centre Vidéotron, 915 $", villes).ville, undefined);
+});
+
+test("nomVille : rapproche la ville lue par l'IA de la liste", () => {
+  const n = fn("nomVille");
+  for (const s of ["Québec", "Ville de Québec", "Quebec City", "Québec (QC)", "Québec, QC"])
+    assert.equal(n(s), "quebec");
+});
+
+test("faits « Le savais-tu ? » : seulement des sources canadiennes", () => {
+  const faits = Object.values(fn("FAITS"));
+  for (const f of faits) {
+    assert.doesNotMatch(f.t + f.src, /États-Unis|Etats-Unis|bbb\.org|Apartment List|New York/);
+  }
+});

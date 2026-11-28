@@ -75,6 +75,8 @@ export function lierCapturesVerifier(v) {
     err("");
     etat.fiche.prixN = parseInt(String(etat.fiche.prix).replace(/\D/g, ""), 10);
     if (!etat.fiche.prixN || etat.fiche.prixN < 100) return err("Entre le loyer demandé.");
+    // Sans ville choisie, on ne compare pas au loyer d'une ville prise au hasard (avant : la première de la liste, Gatineau).
+    if (!etat.fiche.ville) return err("Choisis la ville du logement, ou « Autre ville ».");
     if (!etat.fiche.argent || !etat.fiche.visite || !etat.fiche.cession) return err("Réponds aux trois questions.");
     if (etat.fiche.cession === "oui" && !etat.fiche.accord)
       return err("Dis-nous si le propriétaire a accepté par écrit.");

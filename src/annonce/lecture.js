@@ -41,7 +41,11 @@ export function extraireAnnonce(brut, villes) {
       .replace(/[\u0300-\u036f]/g, "")
       .toLowerCase();
   const nb = norm(t);
-  const v = (villes || []).find((x) => new RegExp("\\b" + norm(x).replace(/[-\s]/g, "[-\\s]") + "\\b").test(nb));
+  /* « Québec » est aussi la province (« Lévis, Québec ») : on ne le prend que si aucune autre ville n'est nommée. */
+  const nommees = (villes || []).filter((x) =>
+    new RegExp("\\b" + norm(x).replace(/[-\s]/g, "[-\\s]") + "\\b").test(nb),
+  );
+  const v = nommees.find((x) => norm(x) !== "quebec") || nommees[0];
   if (v) r.ville = v;
   if (/\bcession\b|\btransfert de bail\b|\blease transfer\b|sous-loca|sous-lou|\bsublet|\bsublease/.test(bas))
     r.cession = "oui";
