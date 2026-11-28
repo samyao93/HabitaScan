@@ -2,7 +2,7 @@
 // Retrouve une annonce recopiée ailleurs même si personne ne l'a encore vérifiée dans HabitaScan.
 // Fournisseur : Tavily (secret TAVILY_API_KEY), même quota que « Trouver un logement ». 1 à 3 crédits par recherche.
 // La phrase n'est ni enregistrée ni journalisée. Seuls le titre, le lien et l'extrait publics des résultats sont renvoyés.
-import { avantTraitement, json, quotaOk, propre } from "../_shared/commun.ts";
+import { appelExterne, avantTraitement, json, lireJson, quotaOk, propre } from "../_shared/commun.ts";
 
 const SITES = ["kijiji.ca", "centris.ca", "realtor.ca", "duproprio.com", "rentals.ca", "louer.ca", "kangalou.com",
   "logisquebec.com", "padmapper.com", "lespac.com", "zumper.com", "craigslist.org", "liv.rent"];
@@ -26,15 +26,14 @@ Deno.serve(async (req) => {
   // 1) phrase exacte (recherche simple, 1 crédit) ; 2) si rien, recherche avancée sans ponctuation (2 crédits).
   //    On ne garde que les pages qui contiennent vraiment le même texte (évite les annonces simplement semblables).
   const chercher = async (q: string, profondeur: string) => {
-    const r = await fetch("https://api.tavily.com/search", {
+    const r = await appelExterne("https://api.tavily.com/search", {
       method: "POST",
       headers: { "Content-Type": "application/json", "Authorization": `Bearer ${cle}` },
       body: JSON.stringify({ query: q, search_depth: profondeur, max_results: 10, include_domains: SITES }),
-      signal: AbortSignal.timeout(20000),
-    }).catch(() => null);
-    if (!r || !r.ok) return null;
-    const d = await r.json();
-    return (d && d.results) || [];
+    }, 20000);
+    const d = await lireJson(r);
+    if (!d) return null;
+    return Array.isArray(d.results) ? d.results as Record<string, unknown>[] : [];
   };
   // Texte recopié : au moins la moitié des suites de 3 mots consécutifs de la phrase se retrouvent dans la page.
   const norm = (t: string) => " " + String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim() + " ";

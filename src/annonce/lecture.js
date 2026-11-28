@@ -66,6 +66,9 @@ function chargerTesseract() {
   tesseractPret = new Promise((ok, ko) => {
     const s = document.createElement("script");
     s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
+    // Intégrité (SRI) : si le CDN servait un autre fichier, le navigateur refuserait de l'exécuter.
+    s.integrity = "sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F";
+    s.crossOrigin = "anonymous";
     s.onload = ok;
     s.onerror = () => {
       tesseractPret = null;

@@ -204,6 +204,14 @@ Avant le lancement, la politique de confidentialité doit mentionner Google Visi
 - Mettre à jour les montants du budget chaque année (laissez-passer, assurance, épicerie) et les loyers SCHL chaque automne.
 - Vérification automatique de la pièce d'identité (service payant), si le volume augmente.
 
+## Sécurité : en-têtes, scripts externes, appels externes
+
+- **En-têtes HTTP** (`vercel.json`) : CSP stricte, HSTS, `X-Frame-Options: DENY`, `Permissions-Policy`, COOP. Les scripts en ligne des pages sont autorisés un par un par leur empreinte sha256 dans `script-src`. **Si tu modifies un script `<script>…</script>` d'une page** (par exemple la console `admin.html`), `npm test` échoue et affiche la nouvelle empreinte à recopier dans `vercel.json` (`tests/securite.test.mjs`). Un nouveau service appelé par l'app (fetch) doit être ajouté à `connect-src`, sinon le navigateur le bloque.
+- **Scripts venus d'un CDN** (supabase-js, Leaflet, Tesseract.js) : chacun porte une empreinte `integrity` (SRI). Pour changer de version, recalcule l'empreinte du nouveau fichier : `npm pack <paquet>@<version>`, puis `openssl dgst -sha384 -binary <fichier> | openssl base64 -A`.
+- **Fonctions Supabase** : `appelExterne(url, init, délai)` (dans `_shared/commun.ts`) appelle un service externe avec un délai maximal et ne lève jamais d'exception ; `lireJson(réponse)` lit son JSON sans planter. À utiliser pour tout nouvel appel externe.
+- **Quotas** : en plus du plafond par compte (`quota_<fonction>`), un plafond quotidien tous comptes confondus protège la facture des API (`quota_global_<fonction>`, dans Réglages). Les vérifications sont limitées à `verifications_max_jour` (200) par compte.
+- **Exports CSV** de la console : les cellules qui commencent par `= + - @` sont préfixées d'une apostrophe (sinon Excel les exécuterait comme formules).
+
 ## Fichiers
 
 - `app.html` (servie à `/app`) et `src/` : l'app web (modules construits en `app.js` par esbuild, voir « Développement »)

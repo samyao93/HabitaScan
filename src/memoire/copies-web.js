@@ -3,6 +3,7 @@ import { CFG } from "../admin/parametres.js";
 import { sb } from "../config.js";
 import { etat } from "../etat.js";
 import { esc, money } from "../utils/dom.js";
+import { urlWeb } from "../utils/liens.js";
 
 /* Recherche des copies de l'annonce sur le web, même si personne ne l'a vérifiée dans l'app. */
 const hoteDe = (u) => {
@@ -49,8 +50,11 @@ export async function chercherCopies() {
 export function itemsCopiesWeb(F) {
   const it = [],
     actuel = (F.lienN || "").split(/[?#]/)[0];
-  const copies = ((F.copiesWeb || {}).resultats || []).filter((r) => r && r.url && r.url.split(/[?#]/)[0] !== actuel);
-  const imgs = (F.images || {}).details || [];
+  // Seuls les liens http(s) sont gardés : ces adresses viennent de services externes (défense en profondeur).
+  const copies = ((F.copiesWeb || {}).resultats || []).filter(
+    (r) => r && urlWeb(r.url) && r.url.split(/[?#]/)[0] !== actuel,
+  );
+  const imgs = ((F.images || {}).details || []).filter((r) => r && urlWeb(r.url));
   const tout = [
     ...copies.map((r) => ({ url: r.url, txt: (r.titre || "") + " " + (r.extrait || "") })),
     ...imgs.map((r) => ({ url: r.url, txt: r.titre || "" })),

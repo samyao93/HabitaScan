@@ -68,5 +68,31 @@ export async function quotaOk(req: Request, fonction: string): Promise<boolean> 
 export const propre = (s: unknown, n: number) =>
   String(s || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim().slice(0, n);
 
-/** Identifiant de compte ou de demande (UUID). */
-export const estUuid = (s: string) => /^[0-9a-f-]{36}$/.test(s);
+/** Identifiant de compte ou de demande (UUID, format strict 8-4-4-4-12). */
+export const estUuid = (s: string) =>
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s);
+
+/**
+ * Appel à un service externe avec délai maximal. Ne lève jamais d'exception :
+ * renvoie null si le réseau échoue ou si le délai est dépassé, pour que la fonction réponde
+ * une erreur propre (502) au lieu de planter ou de rester bloquée jusqu'à la limite de Supabase.
+ */
+export async function appelExterne(url: string | URL, init: RequestInit = {}, delaiMs = 15000): Promise<Response | null> {
+  try {
+    return await fetch(url, { ...init, signal: AbortSignal.timeout(delaiMs) });
+  } catch (e) {
+    console.error("appel externe échoué :", new URL(String(url)).hostname, e instanceof Error ? e.name : "erreur");
+    return null;
+  }
+}
+
+/** Corps JSON d'une réponse externe, ou null s'il est absent ou invalide (jamais d'exception). */
+export async function lireJson(r: Response | null): Promise<Record<string, unknown> | null> {
+  if (!r || !r.ok) return null;
+  try {
+    const corps = await r.json();
+    return corps && typeof corps === "object" ? corps as Record<string, unknown> : null;
+  } catch {
+    return null;
+  }
+}

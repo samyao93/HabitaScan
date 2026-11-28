@@ -101,7 +101,7 @@ td.r,th.r{text-align:right}.trunc{max-width:280px;overflow:hidden;text-overflow:
 <div id="racine"></div>
 <div class="voile" id="voile"></div><div class="panneau" id="panneau" role="dialog" aria-modal="true" aria-labelledby="p-titre"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous"></script>
 <script src="/md.js"></script>
 <script>
 "use strict";
@@ -201,7 +201,8 @@ function lierGraph(el,serie,etiq){el.querySelectorAll(".graph").forEach((g,gi)=>
   tt.textContent=`${dj(x.jour)} : ${nb(x.n)} ${etiq[gi]}`;tt.style.left=(e.clientX-r.left)+"px";tt.style.top=(e.clientY-r.top)+"px";tt.style.display="block"});
  svg.addEventListener("mouseleave",()=>tt.style.display="none")})}
 function csv(nom,lignes){if(!lignes.length)return toast("Rien à exporter.");if(DEMO)return toast("Démo : l'export CSV fonctionne dans la vraie console.");const cols=Object.keys(lignes[0]);
- const c=v=>{const s=v==null?"":typeof v==="object"?JSON.stringify(v):String(v);return /[",\n;]/.test(s)?`"${s.replace(/"/g,'""')}"`:s};
+ /* Injection de formules (CSV) : une cellule venue d'un utilisateur qui commence par = + - @ serait exécutée par Excel ; l'apostrophe la garde en texte. */
+ const c=v=>{let s=v==null?"":typeof v==="object"?JSON.stringify(v):String(v);if(/^[=+\-@\t\r]/.test(s)&&!/^-?\d+([.,]\d+)?$/.test(s))s="'"+s;return /[",\n;]/.test(s)?`"${s.replace(/"/g,'""')}"`:s};
  const blob=new Blob(["﻿"+[cols.join(","),...lignes.map(l=>cols.map(k=>c(l[k])).join(","))].join("\n")],{type:"text/csv;charset=utf-8"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`habitascan-${nom}-${new Date().toISOString().slice(0,10)}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 async function agir(bouton,fn,ok){bouton.disabled=true;try{await fn();if(ok)toast(ok);return true}catch(e){toast(msgErr(e),true);return false}finally{bouton.disabled=false}}
