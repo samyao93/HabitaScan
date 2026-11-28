@@ -59,6 +59,7 @@ const SYSTEME_ANNONCE = `${COMMUN}
 On te donne des captures d'écran d'une annonce et parfois de la conversation avec l'annonceur, et du texte collé.
 Extrais les informations factuelles de l'annonce, et accorde une attention particulière à la conversation si elle est présente :
 c'est là que les fraudeurs se trahissent.
+- ville : la municipalité du logement (jamais la province : « Québec » veut dire la ville de Québec). Si elle n'est pas écrite mais qu'un lieu connu l'indique sans doute possible (ex. « face au Centre Vidéotron » = Québec, « près du Centre Bell » = Montréal), donne cette ville. Sinon null : ne devine pas d'après la langue ni l'indicatif téléphonique.
 - chambres : nombre de chambres fermées. Au Québec, un studio (1 1/2 ou 2 1/2) = 0, un 3 1/2 = 1 chambre, un 4 1/2 = 2 chambres, un 5 1/2 = 3 chambres.
 - Le résumé : une ou deux phrases neutres, en français, qui décrivent le logement et ce que demande l'annonceur.
 - reponse_filtre : null.

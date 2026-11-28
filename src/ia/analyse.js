@@ -37,17 +37,24 @@ export async function analyserIA(captures, texte) {
   return IA_ADAPT.analyser({ images, texte: String(texte || "").slice(0, 8000) });
 }
 
+/* « Ville de Québec », « Quebec City », « Québec (QC) » → « quebec ». */
+export const nomVille = (s) =>
+  String(s || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/\(.*?\)|,.*$/g, "")
+    .replace(/^\s*(?:ville de|city of)\s+/, "")
+    .replace(/\s+city\s*$/, "")
+    .trim();
+
 export function appliquerIA(r) {
   etat.fiche.ia = r;
   const villes = Object.keys(etat.loyers);
   if (r.prix) etat.fiche.prix = String(r.prix);
   if (r.chambres != null) etat.fiche.ch = String(Math.min(r.chambres, 3));
   if (r.ville) {
-    const v = villes.find(
-      (x) =>
-        x.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase() ===
-        r.ville.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(),
-    );
+    const v = villes.find((x) => nomVille(x) === nomVille(r.ville));
     etat.fiche.ville = v || "Autre";
   }
   if (r.cession != null) etat.fiche.cession = r.cession ? "oui" : "non";

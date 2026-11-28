@@ -148,7 +148,9 @@ ${etat.fiche.lu ? `<p class="lu" role="status">${etat.fiche.lu}</p>` : ""}
 <label>Messages échangés<textarea id="txt" placeholder="Colle ici la conversation avec l'annonceur">${esc(etat.fiche.txt || "")}</textarea></label>
 </details>
 <label>Lien de l'annonce (facultatif)<input id="lien" type="url" inputmode="url" autocomplete="off" placeholder="https://www.facebook.com/marketplace/item/…" value="${esc(etat.fiche.lien)}"></label>
-<label>Ville<select id="ville">${Object.keys(etat.loyers)
+<label>Ville<select id="ville">${etat.fiche.ville ? "" : `<option value="" selected disabled>Choisis la ville du logement</option>`}${Object.keys(
+    etat.loyers,
+  )
     .map((v) => `<option ${etat.fiche.ville === v ? "selected" : ""}>${esc(v)}</option>`)
     .join(
       "",
