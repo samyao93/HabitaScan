@@ -1,6 +1,7 @@
 /* Budget : liaisons de l'écran. */
 import { resultatBudget } from "./ecrans.js";
 import { budgetDefaut, calculerBudget } from "./regles.js";
+import { chargerTaux } from "./devises.js";
 import { nouveauF } from "../etat.js";
 import { go } from "../navigation/routeur.js";
 import { $, app } from "../utils/dom.js";
@@ -49,4 +50,5 @@ export function lierBudget(F) {
     };
   });
   lierBoutonAnnonces();
+  if (B.devise && B.devise !== "CAD") chargerTaux().then(maj);
 }

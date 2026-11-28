@@ -321,6 +321,7 @@ ol.fil-msgs{list-style:none;margin:8px 0 0;padding:0}ol.fil-msgs li{display:grid
 .annonce{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh-xs)}
 .annonce img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--raise)}
 .ann-corps{padding:16px;display:flex;flex-direction:column;gap:6px}.ann-corps h3{margin:0;font-size:18px}
+.conv{margin:0 0 12px;padding:10px 12px;border-radius:var(--r-sm);background:var(--bluebg)}.conv .hint{margin:4px 0}
 .tuiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tuile{background:var(--raise);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column;gap:2px}
 .tuile span{font-size:12.5px;color:var(--soft);font-weight:600}.tuile b{font-size:20px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}

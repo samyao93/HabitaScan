@@ -1,6 +1,7 @@
 /* Budget : postes de dépenses, montants de référence et calcul. */
 import { etat } from "../etat.js";
 import { loyerSchl } from "../prix/reference.js";
+import { tauxCad } from "./devises.js";
 
 export const villeDefaut = () => (etat.loyers["Montréal"] ? "Montréal" : Object.keys(etat.loyers)[0]);
 
@@ -60,6 +61,7 @@ export function budgetDefaut(F) {
   const B = F.B || (F.B = {});
   if (!B.ville) B.ville = F.ville && etat.loyers[F.ville] ? F.ville : villeDefaut();
   if (!B.ch) B.ch = F.ch || "1";
+  if (!B.devise) B.devise = "CAD";
   if (!B.unite) B.unite = "an";
   if (!B.netUnite) B.netUnite = "mois";
   if (!B.adultes) B.adultes = "1";
@@ -91,10 +93,17 @@ export const montant = (v) => {
 };
 
 export function calculerBudget(B) {
-  const rev = montant(B.revenu),
-    revMois = B.unite === "an" ? rev / 12 : rev;
-  const net = montant(B.net),
-    netMois = B.netUnite === "an" ? net / 12 : B.netUnite === "2sem" ? (net * 26) / 12 : net;
+  // Revenu, salaire net et économies sont saisis dans la devise de la personne, puis convertis en dollars canadiens.
+  const devise = B.devise || "CAD",
+    taux = tauxCad(devise);
+  const revDevise = montant(B.revenu),
+    revDeviseMois = B.unite === "an" ? revDevise / 12 : revDevise,
+    revMois = revDeviseMois * taux;
+  const netDevise = montant(B.net),
+    netDeviseMois = B.netUnite === "an" ? netDevise / 12 : B.netUnite === "2sem" ? (netDevise * 26) / 12 : netDevise,
+    netMois = netDeviseMois * taux;
+  const ecoDevise = montant(B.economies),
+    economies = ecoDevise * taux;
   const loyer = montant(B.loyer),
     elec = montant(B.elec);
   const postes = POSTES.map(([k, n]) => ({ k, n, v: montant(B[k]) })).filter((p) => p.v > 0);
@@ -108,6 +117,13 @@ export function calculerBudget(B) {
   const base = netMois || revMois,
     total = uniques + mensuel * mois;
   return {
+    devise,
+    taux,
+    revDeviseMois,
+    netDeviseMois,
+    ecoDevise,
+    economies,
+    bilanEco: economies ? economies + (base ? base * mois : 0) - total : 0,
     revMois,
     netMois,
     base,

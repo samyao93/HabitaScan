@@ -1,5 +1,6 @@
 /* Budget : écran, résultat et comparaison des villes. */
 import { ASSURANCE, EPICERIE, GARDE, TRANSIT, budgetDefaut, calculerBudget } from "./regles.js";
+import { DEVISES, SOURCE_TAUX, dateTaux, montantDevise, tauxActuel, texteTaux } from "./devises.js";
 import { etat } from "../etat.js";
 import { CHOIX_CH, indiceCh, loyerSchl } from "../prix/reference.js";
 import { esc, top } from "../utils/dom.js";
@@ -22,13 +23,42 @@ ${Object.keys(etat.loyers)
 </tbody></table>${R.revMois ? `<p class="hint">« Oui » : le loyer médian et ton électricité restent sous 30 % de ton revenu.</p>` : ""}`;
 }
 
+function blocConversion(R) {
+  if (R.devise === "CAD") return "";
+  if (!R.taux)
+    return `<p class="hint">Taux de change indisponible pour cette devise : entre tes montants en dollars canadiens.</p>`;
+  const T = tauxActuel(),
+    d = R.devise;
+  const lignes = [
+    R.revDeviseMois
+      ? `Revenu avant impôt : ${montantDevise(R.revDeviseMois, d)} par mois = <b class="num">${m0(R.revMois)}</b>`
+      : "",
+    R.netDeviseMois
+      ? `Salaire net : ${montantDevise(R.netDeviseMois, d)} par mois = <b class="num">${m0(R.netMois)}</b>`
+      : "",
+    R.ecoDevise ? `Économies : ${montantDevise(R.ecoDevise, d)} = <b class="num">${m0(R.economies)}</b>` : "",
+  ].filter(Boolean);
+  const source =
+    T.source === "api"
+      ? `taux du ${dateTaux(T.date)}, ${lienExt(SOURCE_TAUX.u, SOURCE_TAUX.n)}`
+      : "taux approximatif : le taux du jour n'a pas pu être chargé, vérifie ta connexion";
+  return `<div class="conv"><p class="hint"><b>Converti en dollars canadiens</b> : ${texteTaux(d)} (${source}).${lignes.length ? "<br>" + lignes.join("<br>") : ""}</p><p class="hint">Ta banque ou ton service de transfert appliquera son propre taux, avec des frais : prévois une marge de 3 à 5 %.</p></div>`;
+}
+
+function blocEconomies(R) {
+  if (!R.economies) return "";
+  const ok = R.bilanEco >= 0;
+  return `<div class="verdict ${ok ? "g" : "r"}"><strong>${ok ? "Tes économies suffisent" : "Il te manque"} <span class="num">${ok ? "" : m0(-R.bilanEco)}</span></strong><span>Économies de ${m0(R.economies)}${R.base ? ` plus ${m0(R.revPeriode)} de ${R.baseNet ? "salaire net" : "revenu avant impôt"} sur ${R.mois} mois` : ""}, moins le total de ${m0(R.total)}${ok ? ` : il te restera <b class="num">${m0(R.bilanEco)}</b> après ${R.mois} mois.` : ` pour ${R.mois} mois. Mets plus de côté, réduis le loyer visé ou pense à une colocation.`}</span></div>`;
+}
+
 export function resultatBudget(B) {
   const R = calculerBudget(B);
   if (!R.mensuel) return `<p class="hint">Entre le loyer visé pour voir ton budget.</p>`;
   const c = !R.revMois ? "g" : R.ratio <= 0.3 ? "g" : R.ratio <= 0.4 ? "y" : "r";
-  return `<div class="tuiles"><div class="tuile fort"><span>Total pour ${R.mois} mois</span><b class="num">${m0(R.total)}</b></div>
+  return `${blocConversion(R)}<div class="tuiles"><div class="tuile fort"><span>Total pour ${R.mois} mois</span><b class="num">${m0(R.total)}</b></div>
 <div class="tuile"><span>Par mois</span><b class="num">${m0(R.mensuel)}</b></div><div class="tuile"><span>Frais uniques</span><b class="num">${m0(R.uniques)}</b></div>${R.base ? `<div class="tuile"><span>${R.baseNet ? "Salaire net" : "Revenu avant impôt"} pour ${R.mois} mois</span><b class="num">${m0(R.revPeriode)}</b></div><div class="tuile"><span>${R.restePeriode < 0 ? "Manque" : "Reste"} après ${R.mois} mois</span><b class="num" style="color:${R.restePeriode < 0 ? "var(--red)" : "inherit"}">${m0(Math.abs(R.restePeriode))}</b></div>` : ""}</div>
 ${R.base && !R.baseNet ? `<p class="hint">Calculé sur ton revenu <b>avant impôt</b> : l'impôt n'est pas déduit, le reste réel sera plus bas. Ajoute ton salaire net pour un calcul exact.</p>` : ""}
+${blocEconomies(R)}
 <p class="hint">Total : déménagement et meubles, plus ${R.mois} mois de dépenses. Le premier mois de loyer y est compris. Ne le paie qu'au moment de signer le bail, après avoir confirmé que tu parles au vrai propriétaire, et par un moyen qui laisse une trace (chèque ou virement, avec un reçu). Il ne peut rien exiger d'autre d'avance : aucun dépôt (${lienExt(L_1904, "art. 1904 C.c.Q.")}).</p>
 ${
   R.base
@@ -76,6 +106,8 @@ export function vueBudget(F, back) {
   )}${choix("ch", "Chambres", CHOIX_CH)}</div>
 <div class="grid2">${choix("adultes", "Adultes", n([1, 4]))}${choix("enfants", "Enfants", n([0, 5]))}</div>
 ${+B.enfants ? choix("garderie", "Enfants en garderie (0 à 5 ans)", n([0, +B.enfants])) : ""}
+${choix("devise", "Devise de ton revenu et de tes économies", DEVISES)}
+<p class="hint" style="margin-top:-6px">Tu vis hors du Canada ? Entre ton revenu dans ta monnaie : il est converti en dollars canadiens au taux du jour. Les dépenses au Québec restent en dollars canadiens.</p>
 <div class="grid2">${champ("revenu", "Revenu du ménage avant impôt", "45 000")}${choix("unite", "Par", [
     ["an", "année"],
     ["mois", "mois"],
@@ -86,6 +118,7 @@ ${+B.enfants ? choix("garderie", "Enfants en garderie (0 à 5 ans)", n([0, +B.en
     ["an", "année"],
   ])}</div>
 <p class="hint" style="margin-top:-6px">Le montant qui arrive vraiment dans ton compte, après impôts et retenues (voir ton talon de paie). Il sert à calculer ce qui te reste chaque mois.</p>
+${champ("economies", "Économies pour t'installer (facultatif)", "5 000", "Dans la devise choisie plus haut. L'app vérifie qu'elles couvrent le total.")}
 ${champ("loyer", "Loyer visé par mois", "1 200", "Par défaut : loyer médian SCHL de la ville.")}
 ${choix("mois", "Prévoir l'argent pour", [
   ["1", "1 mois"],
