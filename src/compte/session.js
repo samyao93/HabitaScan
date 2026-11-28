@@ -5,7 +5,6 @@ import { noterLieu } from "./lieu.js";
 import { sb } from "../config.js";
 import { etat } from "../etat.js";
 
-/* Compte facultatif : chaque appareil reçoit une session anonyme ; créer un compte la relie à un courriel ou un cellulaire (même historique). */
 /* Compte obligatoire : une session existe seulement après la validation du code (courriel ou cellulaire). */
 export async function ouvrirSession() {
   try {

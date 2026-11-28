@@ -65,7 +65,7 @@ export async function avecApp(travail, extra = "", langue = "fr") {
   );
   writeFileSync(join(tmp, "stub.js"), STUB);
   const html = readFileSync(join(RACINE, "app.html"), "utf8").replace(
-    /<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js@[^"]+"><\/script>/,
+    /<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js@[^"]+"[^>]*><\/script>/,
     '<script src="stub.js"></script>',
   );
   writeFileSync(join(tmp, "app.html"), html);

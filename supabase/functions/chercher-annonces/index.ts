@@ -7,6 +7,8 @@
 
 import { avantTraitement, json, quotaOk, propre } from "../_shared/commun.ts";
 
+const DELAI_MS = 15000; // au-delà, le fournisseur est considéré en panne
+
 const SITES = ["kijiji.ca", "centris.ca", "realtor.ca", "duproprio.com", "rentals.ca", "louer.ca", "kangalou.com",
   "logisquebec.com", "padmapper.com", "lespac.com", "zumper.com", "craigslist.org"];
 const VILLE = /^[\p{L} .'-]{2,40}$/u;
@@ -25,6 +27,7 @@ async function tavily(q: string, cle: string): Promise<Resultat[]> {
       include_domains: SITES,
       // Pas de paramètre « country » : il réduit fortement (parfois à zéro) les résultats de Tavily.
     }),
+    signal: AbortSignal.timeout(DELAI_MS),
   });
   if (!r.ok) throw new Error("tavily " + r.status);
   const d = await r.json();
@@ -43,7 +46,10 @@ async function brave(q: string, cle: string): Promise<Resultat[]> {
   u.searchParams.set("search_lang", "fr");
   u.searchParams.set("count", "20");
   u.searchParams.set("freshness", "pm");
-  const r = await fetch(u, { headers: { "Accept": "application/json", "X-Subscription-Token": cle } });
+  const r = await fetch(u, {
+    headers: { "Accept": "application/json", "X-Subscription-Token": cle },
+    signal: AbortSignal.timeout(DELAI_MS),
+  });
   if (!r.ok) throw new Error("brave " + r.status);
   const d = await r.json();
   return ((d.web && d.web.results) || []).map((x: Record<string, unknown>) => ({

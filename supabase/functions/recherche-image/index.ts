@@ -4,7 +4,7 @@
 // L'image n'est ni enregistrée ni journalisée : elle est envoyée à Google Vision puis oubliée.
 // Renvoie aussi le titre de chaque page (souvent avec le prix) pour repérer une annonce copiée à un autre prix.
 
-import { avantTraitement, json, quotaOk } from "../_shared/commun.ts";
+import { appelExterne, avantTraitement, json, lireJson, quotaOk } from "../_shared/commun.ts";
 
 const MAX_BASE64 = 6_000_000; // environ 4,5 Mo d'image
 
@@ -26,22 +26,25 @@ Deno.serve(async (req) => {
     return json(req, { error: "image" }, 400);
   }
 
-  const r = await fetch(`https://vision.googleapis.com/v1/images:annotate?key=${encodeURIComponent(cle)}`, {
+  const r = await appelExterne(`https://vision.googleapis.com/v1/images:annotate?key=${encodeURIComponent(cle)}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       requests: [{ image: { content: image }, features: [{ type: "WEB_DETECTION", maxResults: 10 }] }],
     }),
-  });
-  if (!r.ok) return json(req, { error: "vision", status: r.status }, 502);
-  const data = await r.json();
-  const web = data?.responses?.[0]?.webDetection ?? {};
+  }, 20000);
+  type ReponseVision = {
+    responses?: { webDetection?: { pagesWithMatchingImages?: { url?: string; pageTitle?: string }[] } }[];
+  };
+  const data = await lireJson(r) as ReponseVision | null;
+  if (!data) return json(req, { error: "vision", status: r?.status ?? 0 }, 502);
+  const web = data.responses?.[0]?.webDetection ?? {};
   const vus = new Set<string>();
   const details = (web.pagesWithMatchingImages ?? [])
-    .filter((p: { url?: string }) => typeof p.url === "string" && /^https?:\/\//.test(p.url) && !vus.has(p.url) && vus.add(p.url))
+    .filter((p) => typeof p.url === "string" && /^https?:\/\//.test(p.url) && !vus.has(p.url) && vus.add(p.url))
     .slice(0, 10)
-    .map((p: { url: string; pageTitle?: string }) => ({
-      url: p.url,
+    .map((p) => ({
+      url: String(p.url),
       titre: String(p.pageTitle || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim().slice(0, 200),
     }));
   // « pages » reste pour les anciennes versions de l'app.

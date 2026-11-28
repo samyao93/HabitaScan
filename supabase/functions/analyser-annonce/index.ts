@@ -7,7 +7,7 @@
 // le verdict reste calculé par les règles publiques de l'app.
 // Les numéros de téléphone et courriels de l'annonceur sont renvoyés à l'app seulement pour interroger la mémoire
 // collective (signalements) ; cette fonction ne conserve ni n'enregistre rien.
-import { avantTraitement, json, quotaOk } from "../_shared/commun.ts";
+import { appelExterne, avantTraitement, json, lireJson, quotaOk } from "../_shared/commun.ts";
 
 const MAX_IMAGES = 4,
   MAX_IMAGES_CONVERSATION = 8,
@@ -183,7 +183,7 @@ Deno.serve(async (req) => {
         : `Texte collé par l'utilisateur (peut être vide) :\n<<<\n${texte}\n>>>\nAnalyse l'annonce et la conversation.`,
   });
 
-  const r = await fetch("https://api.anthropic.com/v1/messages", {
+  const r = await appelExterne("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "x-api-key": cle, "anthropic-version": "2023-06-01", "content-type": "application/json" },
     body: JSON.stringify({
@@ -196,11 +196,10 @@ Deno.serve(async (req) => {
       tool_choice: { type: "tool", name: "rapport" },
       messages: [{ role: "user", content: contenu }],
     }),
-    signal: AbortSignal.timeout(45000),
-  }).catch(() => null);
-  if (!r || !r.ok) return json(req, { error: "ia", status: r?.status ?? 0 }, 502);
-  const d = await r.json();
-  const sortie = (d.content || []).find((c: { type: string }) => c.type === "tool_use")?.input;
+  }, 45000);
+  const d = await lireJson(r);
+  if (!d) return json(req, { error: "ia", status: r?.status ?? 0 }, 502);
+  const sortie = (Array.isArray(d.content) ? d.content : []).find((c: { type: string }) => c?.type === "tool_use")?.input;
   if (!sortie) return json(req, { error: "ia_vide" }, 502);
 
   const signaux = (Array.isArray(sortie.signaux) ? sortie.signaux : [])

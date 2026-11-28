@@ -6,7 +6,7 @@
 //    pour repérer la même pièce utilisée par deux comptes ;
 //  - seule l'année de naissance est conservée (la date complète est seulement montrée à la personne) ;
 //  - les images ne sont ni enregistrées ni journalisées par cette fonction.
-import { avantTraitement, clientServeur, clientUtilisateur, json } from "../_shared/commun.ts";
+import { appelExterne, avantTraitement, clientServeur, clientUtilisateur, json, lireJson } from "../_shared/commun.ts";
 
 const MAX_IMAGES = 2, MAX_B64 = 2_500_000;
 const TYPES = ["permis", "passeport", "rp"];
@@ -80,7 +80,7 @@ Deno.serve(async (req) => {
 
   const contenu: unknown[] = images.map((data) => ({ type: "image", source: { type: "base64", media_type: "image/jpeg", data } }));
   contenu.push({ type: "text", text: "Lis cette pièce d'identité (recto, puis verso s'il y en a un)." });
-  const r = await fetch("https://api.anthropic.com/v1/messages", {
+  const r = await appelExterne("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "x-api-key": cle, "anthropic-version": "2023-06-01", "content-type": "application/json" },
     body: JSON.stringify({
@@ -91,11 +91,10 @@ Deno.serve(async (req) => {
       tool_choice: { type: "tool", name: "lecture" },
       messages: [{ role: "user", content: contenu }],
     }),
-    signal: AbortSignal.timeout(45000),
-  }).catch(() => null);
-  if (!r || !r.ok) return json(req, { error: "ia", status: r?.status ?? 0 }, 502);
-  const d = await r.json();
-  const s = (d.content || []).find((c: { type: string }) => c.type === "tool_use")?.input;
+  }, 45000);
+  const d = await lireJson(r);
+  if (!d) return json(req, { error: "ia", status: r?.status ?? 0 }, 502);
+  const s = (Array.isArray(d.content) ? d.content : []).find((c: { type: string }) => c?.type === "tool_use")?.input;
   if (!s) return json(req, { error: "ia_vide" }, 502);
 
   const prenom = texte(s.prenom, 60), nom = texte(s.nom, 60), emetteur = texte(s.emetteur, 60);
@@ -119,7 +118,10 @@ Deno.serve(async (req) => {
   let empreinte: string | null = null;
   const numero = typeof s.numero === "string" ? s.numero.toUpperCase().replace(/[^A-Z0-9]/g, "") : "";
   if (numero.length >= 5) {
+    // Le sel doit rester secret : avec l'adresse publique du projet comme repli, l'empreinte d'un numéro
+    // de pièce pourrait être recalculée par essais. Le repli est gardé pour ne pas changer les empreintes existantes.
     const sel = Deno.env.get("IDENTITE_SEL") ?? Deno.env.get("SUPABASE_URL")!;
+    if (!Deno.env.get("IDENTITE_SEL")) console.warn("IDENTITE_SEL absent : empreintes salées avec l'adresse du projet");
     empreinte = await sha256(`${sel}|${type}|${numero}`);
     const { data: autres } = await admin.from("profiles").select("id").eq("identite_empreinte", empreinte).neq("id", uid).limit(1);
     if (autres && autres.length) alertes.push("deja_utilisee");

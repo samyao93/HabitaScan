@@ -29,7 +29,7 @@ for (const langue of LANGUES) {
 
 let html = readFileSync(join(web, "app.html"), "utf8");
 const remplacements = [
-  [/<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js@[^"]+"><\/script>/, '<script src="vendor/supabase.js"></script>'],
+  [/<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js@[^"]+"[^>]*><\/script>/, '<script src="vendor/supabase.js"></script>'],
   [/<link rel="manifest"[^>]*>/, ""],
   [/<meta name="viewport" content="width=device-width, initial-scale=1">/, '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'],
 ];

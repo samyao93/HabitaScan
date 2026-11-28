@@ -26,7 +26,12 @@ Deno.serve(async (req) => {
   if (!(await signatureValide(corps, req.headers.get("stripe-signature") || "", secret))) {
     return new Response("signature", { status: 400 });
   }
-  const ev = JSON.parse(corps);
+  let ev;
+  try {
+    ev = JSON.parse(corps);
+  } catch {
+    return new Response("corps", { status: 400 });
+  }
   if (ev.type === "checkout.session.completed" && ev.data?.object?.payment_status === "paid") {
     const s = ev.data.object;
     const id = String(s.client_reference_id || "");
