@@ -16,7 +16,7 @@ Tu dois avoir 14 ans ou plus. Ton compte est personnel : garde l'accès à ton c
 
 ## 4. Vérification complète payante
 
-- Prix : 15 $, taxes incluses s'il y a lieu, payé par carte sur la page sécurisée de Stripe.
+- Prix : 30 $, taxes incluses s'il y a lieu, payé par carte sur la page sécurisée de Stripe.
 - Nous vérifions : le propriétaire au Registre foncier ; si c'est une entreprise, son statut et ses dirigeants au registre des entreprises ; les photos de l'annonce ; les autres annonces du même logement. Tu reçois un rapport écrit avec un verdict et le nom du propriétaire inscrit (information publique du Registre foncier), à retrouver sur ton bail. Jamais de document sur le propriétaire.
 - Délai : 24 h maximum après le paiement.
 - **Remboursement complet** si nous ne livrons pas le rapport dans ce délai, ou si nous ne pouvons pas identifier le propriétaire. Écris-nous à [confidentialite@exemple.ca].
