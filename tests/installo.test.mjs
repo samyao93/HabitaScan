@@ -46,3 +46,33 @@ test("lienInstallo : suit l'adresse réglée (CFG.installo)", () => {
     CFG.installo = avant;
   }
 });
+
+test("donneesInstallo : seulement les champs remplis, jamais le loyer ni l'annonce", () => {
+  const d = JSON.parse(
+    JSON.stringify(
+      hs("donneesInstallo")(
+        { ville: "Québec", ch: "1", prixN: 1100, adr: "5, av. Cartier", contact: "a@b.ca", texte: "annonce" },
+        { depart: " 12, rue Exemple ", cp: "g1r 4p5", date: "2027-07-01" },
+      ),
+    ),
+  );
+  assert.deepEqual(d, {
+    housingSize: "TROIS_ET_DEMI",
+    pickupAddress: "12, rue Exemple",
+    pickupPostalCode: "G1R 4P5",
+    dropoffAddress: "5, av. Cartier",
+    date: "2027-07-01",
+  });
+  assert.equal(JSON.stringify(hs("donneesInstallo")({ ch: "" }, { cp: "12345", date: "1er juillet" })), "{}");
+});
+
+test("lienInstallo : la date et le code seulement avec consentement, jamais d'adresse", () => {
+  const lien = hs("lienInstallo");
+  const code = "A".repeat(24);
+  const avec = new URL(lien({ ch: "0", adr: "5, av. Cartier" }, true, "2027-07-01", code));
+  assert.equal(avec.searchParams.get("date"), "2027-07-01");
+  assert.equal(avec.searchParams.get("handoff"), code);
+  assert.ok(!avec.href.includes("Cartier"));
+  const sans = new URL(lien({ ch: "0" }, false, "2027-07-01", code));
+  assert.deepEqual([...sans.searchParams.keys()].sort(), ["service", "source"]);
+});

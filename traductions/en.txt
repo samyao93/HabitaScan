@@ -2436,11 +2436,29 @@ stat: "average"
 "Ton déménagement, réglé d'avance"
 "Your move, sorted in advance"
 
-Installo, la marque sœur de HabitaScan, fait les petits déménagements à ${esc(F.ville)} : prix fixe affiché avant de réserver, transporteurs vérifiés et assurés, réservation jusqu'à 6 mois d'avance. Pense au 1<sup>er</sup> juillet : les camions partent vite.
-Installo, HabitaScan's sister brand, does small moves in ${esc(F.ville)}: firm price shown before you book, verified and insured carriers, booking up to 6 months ahead. Think of July 1st: trucks go fast.
+Installo, la marque sœur de HabitaScan, fait les petits déménagements à ${esc(F.ville)} : prix fixe affiché avant de réserver, transporteurs vérifiés et assurés, estimation du volume par photos. Pense au 1<sup>er</sup> juillet : avec le pack 1<sup>er</sup> juillet, ta date est garantie dès la réservation.
+Installo, HabitaScan's sister brand, does small moves in ${esc(F.ville)}: firm price shown before you book, verified and insured carriers, volume estimate from photos. Think of July 1st: with the July 1st pack, your date is guaranteed as soon as you book.
 
- Préremplir la taille du logement chez Installo. Rien d'autre n'est transmis : ni l'adresse, ni le loyer, ni l'annonce.
- Prefill the unit size at Installo. Nothing else is sent: not the address, the rent or the listing.
+ Préremplir ma réservation Installo avec ce que j'indique ici. Rien n'est transmis sans cette case, et ni le loyer ni l'annonce ne le sont jamais.
+ Prefill my Installo booking with what I enter here. Nothing is sent without this box, and the rent and the listing never are.
+
+"Adresse actuelle (départ, facultatif)"
+"Current address (departure, optional)"
+
+"Code postal actuel (facultatif)"
+"Current postal code (optional)"
+
+"Date du déménagement (début du bail)"
+"Moving date (lease start)"
+
+"L'adresse du logement vérifié sera l'arrivée. "
+"The address of the checked unit will be the destination. "
+
+Les adresses ne passent jamais dans le lien : elles sont remises à Installo pour 30 minutes, le temps d'ouvrir la réservation.
+Addresses never go in the link: they are handed to Installo for 30 minutes, just long enough to open the booking.
 
 Voir le prix de mon déménagement
 See the price of my move
+
+Bail au 1<sup>er</sup> juillet ? Réserver le pack 1<sup>er</sup> juillet
+Lease starting July 1st? Book the July 1st pack
