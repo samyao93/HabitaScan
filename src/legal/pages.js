@@ -35,6 +35,7 @@ export async function chargerTextes() {
       if (r.cle === "lien_paiement") VCFG.lien = r.valeur || "";
       if (r.cle === "message_accueil") CFG.message = r.valeur || "";
       if (r.cle === "courriel_support") CFG.support = r.valeur || "";
+      if (r.cle === "lien_installo" && /^https:\/\/[a-z0-9.-]+$/i.test(r.valeur || "")) CFG.installo = r.valeur;
     });
   } catch (e) {}
 }

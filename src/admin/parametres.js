@@ -1,6 +1,6 @@
 /* Espace admin : réglages modifiables (prix, quotas, fonctions activées). */
 import { ASSURANCE, EPICERIE, GARDE, TRANSIT } from "../budget/regles.js";
-import { sb } from "../config.js";
+import { INSTALLO_DEFAUT, sb } from "../config.js";
 
 export const PARAMS = [
   // clé en base → où l'app l'utilise
@@ -38,6 +38,7 @@ export const CFG = {
   sms: false,
   message: "",
   support: "",
+  installo: INSTALLO_DEFAUT,
 };
 
 const DRAPEAUX = {
