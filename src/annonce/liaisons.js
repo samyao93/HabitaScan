@@ -16,6 +16,7 @@ import { memoire, retrouverAnnonce } from "../memoire/memoire.js";
 import { go } from "../navigation/routeur.js";
 import { chargerMedianeHabitascan } from "../prix/comparaison.js";
 import { $, err, keep } from "../utils/dom.js";
+import { lierInstallo } from "../installo/passerelle.js";
 
 /* Écran « verifier » */
 export function lierFormulaireVerifier(v) {
@@ -174,6 +175,7 @@ export function lierCapturesVerifier(v) {
 /* Écran « resultat » */
 export function lierResultat(v) {
   lierCout(etat.fiche);
+  lierInstallo(etat.fiche);
   $("#nouv").onclick = () => {
     etat.fiche = {};
     go("verifier");
