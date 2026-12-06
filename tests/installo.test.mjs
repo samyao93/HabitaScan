@@ -10,7 +10,7 @@ test("lienInstallo : sans consentement, seulement le service et la source", () =
   const u = new URL(
     lien({ ville: "Québec", ch: "2", prixN: 1200, adr: "1234, rue Exemple", contact: "418 555-0123" }, false),
   );
-  assert.equal(u.origin, "https://installo.ca");
+  assert.equal(u.origin, "https://installo-qc.vercel.app");
   assert.equal(u.pathname, "/reserver");
   assert.deepEqual([...u.searchParams.keys()].sort(), ["service", "source"]);
   assert.equal(u.searchParams.get("source"), "habitascan");
@@ -34,4 +34,15 @@ test("blocInstallo : affiché seulement dans la zone d'Installo", () => {
   const h = bloc({ ville: "Québec", ch: "1" });
   assert.ok(h.includes('id="installo-ok"') && h.includes("source=habitascan") && !h.includes("housing="));
   assert.ok(bloc({ ville: "Lévis" }).length > 0);
+});
+
+test("lienInstallo : suit l'adresse réglée (CFG.installo)", () => {
+  const CFG = hs("CFG"),
+    avant = CFG.installo;
+  CFG.installo = "https://installo.ca";
+  try {
+    assert.equal(new URL(hs("lienInstallo")({}, false)).origin, "https://installo.ca");
+  } finally {
+    CFG.installo = avant;
+  }
 });

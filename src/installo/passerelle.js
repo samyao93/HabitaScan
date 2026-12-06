@@ -1,9 +1,8 @@
 /* Passerelle vers Installo, la marque sœur : petit déménagement à Québec et Lévis, à prix fixe.
    Le lien ne transmet jamais l'adresse, le loyer, le texte de l'annonce, l'annonceur ni aucune donnée personnelle.
    La taille du logement n'est ajoutée au lien que si la personne coche la case (Loi 25 : consentement explicite). */
+import { CFG } from "../admin/parametres.js";
 import { $, esc } from "../utils/dom.js";
-
-export const INSTALLO_URL = "https://installo.ca";
 
 /* Villes où Installo offre le service (zone de codes postaux G1, G2, G3, G6, G7). */
 export const VILLES_INSTALLO = ["Québec", "Lévis", "L'Ancienne-Lorette", "Wendake"];
@@ -20,7 +19,7 @@ export function lienInstallo(F, consentement) {
     const n = Math.min(3, Math.max(0, parseInt(F?.ch, 10)));
     if (Number.isFinite(n)) p.set("housing", TAILLES[n]);
   }
-  return `${INSTALLO_URL}/reserver?${p.toString()}`;
+  return `${CFG.installo}/reserver?${p.toString()}`;
 }
 
 /* Carte affichée après une vérification sans signal et dans le budget, seulement dans la zone d'Installo. */
