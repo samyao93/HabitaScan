@@ -6,6 +6,7 @@ import { CHOIX_CH, indiceCh, loyerSchl } from "../prix/reference.js";
 import { esc, top } from "../utils/dom.js";
 import { L_1904, L_SCHL30, lienExt } from "../utils/liens.js";
 import { m0 } from "../utils/texte.js";
+import { blocInstallo } from "../installo/passerelle.js";
 
 function comparerVilles(B, R) {
   const ch = indiceCh(B.ch);
@@ -140,5 +141,6 @@ ${champ("abonnements", "Abonnements (télé, musique, gym…)", "0")}
 ${champ("demenagement", "Déménagement", "500", "Camion, déménageurs, billets ou essence.")}
 ${champ("meubles", "Meubles et articles de base", "800", "Lit, électroménagers s'ils ne sont pas fournis, vaisselle, vêtements d'hiver.")}
 </div>
+${blocInstallo(B, "Ton déménagement à prix fixe")}
 <button class="btn ghost" data-go="verifier" id="nouv">Vérifier une annonce que j'ai trouvée</button>`;
 }

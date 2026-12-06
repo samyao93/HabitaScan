@@ -28,6 +28,7 @@ import { boutonSignaler, vueSignalOk, vueSignaler } from "../signalements/signal
 import { vueTrouver } from "../trouver/ecrans.js";
 import { esc, money, top, yn } from "../utils/dom.js";
 import { dateId } from "../utils/texte.js";
+import { blocInstallo } from "../installo/passerelle.js";
 
 export const V = {
   bienvenue: () => `${top()}
@@ -181,6 +182,7 @@ ${rappelIA()}
 ${R.c !== "r" ? `<p class="rule paiement">${REGLE_PAIEMENT}</p>` : ""}
 <button class="btn ghost" data-go="proprio" id="b-proprio">Vérifier le propriétaire</button>
 <p class="hint">Sans rien demander à l'annonceur : l'adresse suffit, et la comparaison se fait au moment de signer.</p>
+${R.c === "g" ? blocInstallo(etat.fiche) : ""}
 ${blocFiltre()}
 ${offreApprofondie("resultat")}
 ${boutonCarte(etat.fiche)}

@@ -5,6 +5,7 @@ import { chargerTaux } from "./devises.js";
 import { nouveauF } from "../etat.js";
 import { go } from "../navigation/routeur.js";
 import { $, app } from "../utils/dom.js";
+import { lierInstallo } from "../installo/passerelle.js";
 
 export function lierBudget(F) {
   const B = F.B;
@@ -50,5 +51,6 @@ export function lierBudget(F) {
     };
   });
   lierBoutonAnnonces();
+  lierInstallo(B);
   if (B.devise && B.devise !== "CAD") chargerTaux().then(maj);
 }

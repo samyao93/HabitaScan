@@ -860,6 +860,9 @@ The owner registered in the Land Register is a company.
 ["abonnements", "Subscriptions"],
 
 == src/budget/ecrans.js
+"Ton déménagement à prix fixe"
+"Your move at a firm price"
+
 <h3 class="sous">Comparer les villes</h3><p class="hint">Pour ${ch === 0 ? "un studio" : ch === 3 ? "3 chambres et plus" : ch + " chambre" + (ch > 1 ? "s" : "")}. Loyer médian SCHL (octobre 2025) et laissez-passer 2026.</p>
 <h3 class="sous">Compare cities</h3><p class="hint">For ${ch === 0 ? "a studio" : ch === 3 ? "3 bedrooms or more" : ch + " bedroom" + (ch > 1 ? "s" : "")}. CMHC median rent (October 2025) and 2026 transit pass.</p>
 
@@ -2428,3 +2431,16 @@ stat: "median"
 
 stat: "moyen"
 stat: "average"
+
+== src/installo/passerelle.js
+"Ton déménagement, réglé d'avance"
+"Your move, sorted in advance"
+
+Installo, la marque sœur de HabitaScan, fait les petits déménagements à ${esc(F.ville)} : prix fixe affiché avant de réserver, transporteurs vérifiés et assurés, réservation jusqu'à 6 mois d'avance. Pense au 1<sup>er</sup> juillet : les camions partent vite.
+Installo, HabitaScan's sister brand, does small moves in ${esc(F.ville)}: firm price shown before you book, verified and insured carriers, booking up to 6 months ahead. Think of July 1st: trucks go fast.
+
+ Préremplir la taille du logement chez Installo. Rien d'autre n'est transmis : ni l'adresse, ni le loyer, ni l'annonce.
+ Prefill the unit size at Installo. Nothing else is sent: not the address, the rent or the listing.
+
+Voir le prix de mon déménagement
+See the price of my move
