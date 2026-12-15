@@ -1,0 +1,38 @@
+# Garde la base Supabase active.
+# Sur le plan gratuit, Supabase met en pause un projet qui reçoit peu de requêtes pendant 7 jours :
+# le site reste en ligne, mais la connexion et les vérifications cessent de fonctionner.
+# Ce travail lit une ligne de la table publique loyers_reference une fois par jour, avec la clé publique de l'app
+# (src/config.js). Il ne modifie rien dans la base.
+name: Garder la base active
+
+on:
+  schedule:
+    # Tous les jours vers 6 h 17 à Montréal (11 h 17 UTC).
+    - cron: "17 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  appel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: src/config.js
+          sparse-checkout-cone-mode: false
+      - name: Lire une ligne de la base
+        run: |
+          url=$(sed -n 's/^const SUPABASE_URL = "\(.*\)";$/\1/p' src/config.js)
+          cle=$(sed -n 's/^const SUPABASE_KEY = "\(.*\)";$/\1/p' src/config.js)
+          if [ -z "$url" ] || [ -z "$cle" ]; then
+            echo "Adresse ou clé Supabase introuvable dans src/config.js."
+            exit 1
+          fi
+          curl -fsS --retry 3 --retry-delay 20 --max-time 30 \
+            -H "apikey: $cle" -H "Authorization: Bearer $cle" \
+            "$url/rest/v1/loyers_reference?select=ville&limit=1"
+          echo
+          echo "La base a répondu."
