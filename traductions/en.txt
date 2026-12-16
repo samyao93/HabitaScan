@@ -2617,8 +2617,14 @@ Nothing is certain until the lease is signed. While you wait for an answer, keep
 Ajouter un rappel à mon agenda
 Add a reminder to my calendar
 
-J'ai les clés : filmer le logement
-I have the keys: film the place
+J'ai reçu mes clés plus tôt
+I got my keys early
+
+>Faire l'état des lieux<small>Une vidéo du logement, avant de déballer
+>Do the move-in report<small>A video of the place, before you unpack
+
+Le jour où on te remet les clés, tu fais l'état des lieux : une vidéo du logement avant de déballer, avec le propriétaire si possible. Rien à filmer avant.
+On the day you are handed the keys, you do the move-in report: a video of the place before you unpack, with the landlord if possible. Nothing to film before then.
 
 <h2>D'ici là</h2>
 <h2>Until then</h2>

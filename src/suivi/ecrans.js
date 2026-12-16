@@ -110,13 +110,18 @@ export function vueAttenteCles() {
   const jour = aujourdhui();
   return `${top("accueil", "Mon logement")}
 <h2>${s.cles ? `Clés le ${jourCles(s.cles)}` : "Bravo ! Tu reçois les clés quand ?"}</h2>
+<p class="soft">Le jour où on te remet les clés, tu fais l'état des lieux : une vidéo du logement avant de déballer, avec le propriétaire si possible. Rien à filmer avant.</p>
 <form class="card" id="f-cles" novalidate><label>Date des clés<input type="date" id="cles" value="${esc(s.cles || "")}"></label>
 <p class="err" id="e" hidden></p>
 <button class="btn${s.cles ? " ghost" : ""}" id="go">${s.cles ? "Changer la date" : "Enregistrer la date"}</button></form>
 ${
   s.cles
     ? `${jour < s.cles ? `<button type="button" class="btn ghost" id="s-agenda">Ajouter un rappel à mon agenda</button>` : ""}
-<button type="button" class="btn${jour < s.cles ? " ghost" : ""}" data-go="filmer">J'ai les clés : filmer le logement</button>`
+${
+  jour < s.cles
+    ? `<button type="button" class="lienbtn centre" data-go="filmer">J'ai reçu mes clés plus tôt</button>`
+    : `<button type="button" class="btn" data-go="filmer">Faire l'état des lieux<small>Une vidéo du logement, avant de déballer</small></button>`
+}`
     : ""
 }
 <div class="card"><h2>D'ici là</h2><ul class="reasons">
