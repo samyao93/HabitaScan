@@ -6,6 +6,7 @@ En vigueur le [date de mise en ligne].
 
 - Nous recueillons le minimum : ton courriel ou ton numéro pour te connecter, et le résumé de tes vérifications pour ton historique.
 - Le texte des annonces, tes conversations et tes captures d'écran sont lus **sur ton téléphone**. Si tu actives l'analyse intelligente, ils sont envoyés à Anthropic pour l'analyse. Nous ne les conservons jamais.
+- **État des lieux :** la vidéo de ton logement ne quitte pas ton téléphone. Si tu touches « Chercher les défauts », 24 images au plus en sont tirées et envoyées à Anthropic pour repérer les défauts visibles ; HabitaScan ne les conserve pas. Les défauts, les photos, l'adresse et les problèmes signalés restent sur ton téléphone.
 - Aucune vente de renseignements, aucune publicité, aucun profilage ni suivi publicitaire.
 - Ta ville de connexion n'est jamais notée sans ton accord : cette fonction est désactivée par défaut et tu l'actives toi-même dans Mon compte.
 - Tu peux consulter, corriger ou supprimer tes renseignements en tout temps.

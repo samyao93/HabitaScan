@@ -1193,8 +1193,8 @@ data-go="supprimer">Delete my account and my data</button>
 <h2>Supprimer mon compte</h2>
 <h2>Delete my account</h2>
 
-<p>Ton compte, ton historique, tes signalements et, s'il y en a, les photos de ta pièce d'identité seront supprimés. C'est définitif.</p>
-<p>Your account, your history, your reports and, if any, the photos of your ID will be deleted. It's permanent.</p>
+<p>Ton compte, ton historique, tes signalements et, s'il y en a, les photos de ta pièce d'identité seront supprimés, ainsi que l'état des lieux gardé sur ce téléphone. C'est définitif.</p>
+<p>Your account, your history, your reports and, if any, the photos of your ID will be deleted, along with the move-in report saved on this phone. It's permanent.</p>
 
 Je comprends que la suppression est définitive.</label>
 I understand that the deletion is permanent.</label>
@@ -2273,8 +2273,17 @@ rel="noopener">Open</a>
 ${top(back, "Trouver")}
 ${top(back, "Find")}
 
-<h2>Trouver un logement</h2>
-<h2>Find a place</h2>
+"Dommage. On cherche le suivant."
+"Too bad. Let's find the next one."
+
+"Trouver un logement"}</h2>
+"Find a place"}</h2>
+
+>Copier un message</button>
+>Copy a message</button>
+
+>Déjà loué</button>
+>Already rented</button>
 
 <p class="soft">L'app cherche les annonces récentes sur Kijiji, Centris, Kangalou et d'autres sites, retire celles hors budget et signale ce qui cloche.</p>
 <p class="soft">HabitaScan doesn't post listings. It searches recent listings already posted on Kijiji, Centris, Kangalou and other sites, removes those over budget and flags what looks wrong.</p>
@@ -2318,6 +2327,12 @@ ${top(back, "Find")}
 
 "La recherche n'a pas fonctionné. Réessaie, ou cherche directement sur les sites ci-dessous."
 "The search didn't work. Try again, or search directly on the sites below."
+
+"Copié ! Ouvre l'annonce et colle-le."
+"Copied! Open the listing and paste it."
+
+"La copie n'a pas fonctionné"
+"Copying didn't work"
 
 == src/trouver/regles.js
 "Paiement typique des fraudes mentionné"
@@ -2462,3 +2477,429 @@ See the price of my move
 
 Bail au 1<sup>er</sup> juillet ? Réserver le pack 1<sup>er</sup> juillet
 Lease starting July 1st? Book the July 1st pack
+
+== src/suivi/ecrans.js
+"Mon logement"
+"My place"
+
+Ce dossier n'est pas sur cet appareil.
+This file is not on this device.
+
+Le suivi d'un logement reste sur le téléphone où tu l'as commencé.
+Your follow-up stays on the phone where you started it.
+
+Retour à l'accueil
+Back to home
+
+"Quand reçois-tu les clés ?"
+"When do you get the keys?"
+
+"On te le rappelle ce jour-là."
+"We'll remind you that day."
+
+"Choisir la date"
+"Choose the date"
+
+`Clés le ${jourCles(s.cles)}`
+`Keys on ${jourCles(s.cles)}`
+
+"Rien à filmer d'ici là."
+"Nothing to film until then."
+
+"Voir ce qui reste à faire"
+"See what's left to do"
+
+"Filme avant de déballer"
+"Film before you unpack"
+
+"Une seule vidéo, en marchant."
+"Just one video, while walking."
+
+"Faire l'état des lieux"
+"Do the move-in report"
+
+"Ton état des lieux n'est pas fini"
+"Your move-in report isn't finished"
+
+"Relis les défauts notés."
+"Review the defects noted."
+
+"Continuer"
+"Continue"
+
+"Ton état des lieux est gardé sur cet appareil."
+"Your move-in report is saved on this device."
+
+"Ouvrir mon dossier"
+"Open my file"
+
+<h2>Alors, cette visite ?</h2>
+<h2>So, how was the visit?</h2>
+
+"Alors, cette visite ?"
+"So, how was the visit?"
+
+"Donner des nouvelles"
+"Give an update"
+
+"Mon dossier pour ce logement"
+"My file for this place"
+
+"Après la visite"
+"After the visit"
+
+Je l'ai eu !<small>On note la date des clés</small>
+I got it!<small>We'll note the key date</small>
+
+Quelqu'un d'autre l'a eu<small>On passe au suivant tout de suite</small>
+Someone else got it<small>On to the next one right away</small>
+
+J'attends une réponse<small>On te le redemande dans 2 jours</small>
+I'm waiting for an answer<small>We'll ask again in 2 days</small>
+
+Je n'ai pas visité, ou je n'en veux plus
+I didn't visit, or I don't want it anymore
+
+Rien n'est sûr tant que le bail n'est pas signé. En attendant une réponse, continue de visiter.
+Nothing is certain until the lease is signed. While you wait for an answer, keep visiting.
+
+"Bravo ! Tu reçois les clés quand ?"
+"Congratulations! When do you get the keys?"
+
+<label>Date des clés<
+<label>Key date<
+
+"Changer la date"
+"Change the date"
+
+"Enregistrer la date"
+"Save the date"
+
+Ajouter un rappel à mon agenda
+Add a reminder to my calendar
+
+J'ai les clés : filmer le logement
+I have the keys: film the place
+
+<h2>D'ici là</h2>
+<h2>Until then</h2>
+
+<b>Vérifie le propriétaire</b> avant de signer et de payer.
+<b>Check the landlord</b> before you sign and pay.
+
+Vérifier maintenant
+Check now
+
+<b>Signe le bail</b> et garde ta copie. Le premier mois se paie à la signature, jamais avant, et jamais de dépôt.
+<b>Sign the lease</b> and keep your copy. The first month is paid at signing, never before, and never a deposit.
+
+<b>Organise ton déménagement</b>, avec l'entreprise de ton choix.
+<b>Plan your move</b>, with the company of your choice.
+
+"État des lieux"
+"Move-in report"
+
+<h2>Filme avant de déballer</h2>
+<h2>Film before you unpack</h2>
+
+Une seule vidéo, en marchant doucement dans chaque pièce. Deux ou trois minutes suffisent.
+Just one video, walking slowly through each room. Two or three minutes is enough.
+
+Choisir ou filmer une vidéo
+Choose or film a video
+
+Filme avec l'appareil photo de ton téléphone, puis choisis la vidéo ici : elle reste dans ta galerie.
+Film with your phone's camera, then choose the video here: it stays in your gallery.
+
+Ou choisir des photos
+Or choose photos
+
+Allume les lumières et ouvre les armoires. Évite les personnes et les papiers personnels.
+Turn on the lights and open the cupboards. Avoid people and personal papers.
+
+Chercher les défauts avec l'IA ?
+Look for defects with AI?
+
+Les images tirées de ta vidéo (24 au plus) sont envoyées à Anthropic, aux États-Unis, pour repérer les défauts visibles, puis oubliées par HabitaScan. La vidéo, elle, ne quitte pas ton téléphone.
+Images taken from your video (24 at most) are sent to Anthropic, in the United States, to spot visible defects, then forgotten by HabitaScan. The video itself never leaves your phone.
+
+Chercher les défauts</button>
+Look for defects</button>
+
+Noter les défauts moi-même
+Note the defects myself
+
+<label>Pièce$
+<label>Room$
+
+Ce que tu vois<
+What you see<
+
+Rayure sur le plancher, près de la fenêtre
+Scratch on the floor, near the window
+
+Ajouter une photo (facultatif)
+Add a photo (optional)
+
+"Mes défauts"
+"My defects"
+
+`${n} défaut${n > 1 ? "s" : ""} noté${n > 1 ? "s" : ""}`
+`${n} defect${n > 1 ? "s" : ""} noted`
+
+"Aucun défaut noté"
+"No defect noted"
+
+"L'IA propose, c'est toi qui décides. Touche une ligne seulement si elle est fausse."
+"The AI suggests, you decide. Tap a line only if it's wrong."
+
+"Ajoute chaque défaut que tu vois."
+"Add each defect you see."
+
+Une partie des images n'a pas pu être lue. Ajoute toi-même ce qui manque.
+Some of the images could not be read. Add what's missing yourself.
+
+"Retiré. Touche pour le remettre."
+"Removed. Tap to put it back."
+
+" · à vérifier"
+" · to check"
+
+"Le reste est exact"
+"The rest is correct"
+
+"Tout est exact"
+"Everything is correct"
+
+"Il n'y a aucun défaut"
+"There are no defects"
+
+<h2>Ajouter un défaut</h2>
+<h2>Add a defect</h2>
+
+formConstat("Ajouter")
+formConstat("Add")
+
+
+== src/suivi/ecrans-bail.js
+"Mon logement"
+"My place"
+
+Aucun état des lieux sur cet appareil.
+No move-in report on this device.
+
+Retour à l'accueil
+Back to home
+
+`${n} défaut${n > 1 ? "s" : ""} noté${n > 1 ? "s" : ""}`
+`${n} defect${n > 1 ? "s" : ""} noted`
+
+"Aucun défaut noté"
+"No defect noted"
+
+Ton état des lieux est prêt
+Your move-in report is ready
+
+Adresse du logement (facultatif, reste sur ton téléphone)
+Address (optional, stays on your phone)
+
+Garder mon PDF
+Save my PDF
+
+Enregistre-le aussi ailleurs que sur ce téléphone, par exemple dans tes courriels : les photos ne sont gardées nulle part ailleurs.
+Save it somewhere other than this phone too, for example in your email: the photos are not kept anywhere else.
+
+Signaler un problème au propriétaire
+Report a problem to the landlord
+
+Problèmes signalés
+Problems reported
+
+>Réglé<
+>Fixed<
+
+>C'est réglé<
+>It's fixed<
+
+Je quitte ce logement
+I'm leaving this place
+
+La date est celle de ton téléphone. Ce document ne remplace pas un avis juridique.
+The date is your phone's. This document does not replace legal advice.
+
+Supprimer ce dossier de mon téléphone
+Delete this file from my phone
+
+"Signaler"
+"Report"
+
+Ton message est prêt
+Your message is ready
+
+Copier le message
+Copy the message
+
+Colle-le dans un courriel ou un texto à ton propriétaire, avec la photo. La date est gardée dans ton dossier.
+Paste it into an email or a text to your landlord, with the photo. The date is kept in your file.
+
+Retour à mon dossier
+Back to my file
+
+Qu'est-ce qui ne va pas ?
+What's wrong?
+
+L'app écrit le message au propriétaire et garde la date.
+The app writes the message to the landlord and keeps the date.
+
+"Préparer le message"
+"Prepare the message"
+
+"Le départ"
+"Moving out"
+
+Ce qui était déjà là à ton arrivée
+What was already there when you moved in
+
+Si on te reproche un de ces défauts, montre ton PDF.
+If you're blamed for one of these defects, show your PDF.
+
+Photo prise à l'arrivée
+Photo taken at move-in
+
+Aucun défaut noté à l'arrivée.
+No defect noted at move-in.
+
+Merci, ta réponse est notée.
+Thank you, your answer is noted.
+
+Une question pour la suite
+One question for later
+
+Si l'app pouvait montrer au prochain locataire les défauts et les réparations de ce logement, sans ton nom ni tes messages, accepterais-tu ?
+If the app could show the next tenant this place's defects and repairs, without your name or messages, would you agree?
+
+data-partage="oui">Oui<
+data-partage="oui">Yes<
+
+data-partage="non">Non<
+data-partage="non">No<
+
+Rien n'est transmis : seul le nombre de « oui » et de « non » est compté.
+Nothing is shared: only the number of "yes" and "no" answers is counted.
+
+J'ai rendu les clés
+I returned the keys
+
+
+== src/suivi/liaisons.js
+"Choisis la date."
+"Choose the date."
+
+"Filmer mon logement avant de déballer"
+"Film my place before unpacking"
+
+"Ouvre HabitaScan et fais une vidéo de chaque pièce : https
+"Open HabitaScan and make a video of each room: https
+
+"Ce fichier n'a pas pu être lu ici. Essaie avec des photos."
+"This file could not be read here. Try with photos."
+
+`${vues.length} images prêtes.`
+`${vues.length} images ready.`
+
+"1 image prête."
+"1 image ready."
+
+"Lecture de la vidéo…"
+"Reading the video…"
+
+`Lecture de la vidéo : ${i} / ${n}`
+`Reading the video: ${i} / ${n}`
+
+"Lecture des photos…"
+"Reading the photos…"
+
+"Recherche des défauts…"
+"Looking for defects…"
+
+`Recherche des défauts : ${i} / ${n} images`
+`Looking for defects: ${i} / ${n} images`
+
+"Tu as atteint la limite d'analyses pour aujourd'hui. Note les défauts toi-même, ou réessaie demain."
+"You've reached today's analysis limit. Note the defects yourself, or try again tomorrow."
+
+"L'analyse n'a pas fonctionné. Réessaie, ou note les défauts toi-même."
+"The analysis didn't work. Try again, or note the defects yourself."
+
+
+== src/suivi/liaisons-bail.js
+"PDF enregistré dans tes téléchargements. Garde aussi une copie ailleurs."
+"PDF saved in your downloads. Keep a copy elsewhere too."
+
+"Le PDF n'a pas pu être créé sur cet appareil."
+"The PDF could not be created on this device."
+
+"Confirmer : supprimer le dossier et ses photos"
+"Confirm: delete the file and its photos"
+
+"Copié !"
+"Copied!"
+
+"La copie n'a pas fonctionné : sélectionne le texte à la main."
+"Copying didn't work: select the text by hand."
+
+
+== src/suivi/commun.js
+"Ton téléphone n'a pas pu enregistrer. Libère de l'espace, puis réessaie."
+"Your phone could not save this. Free up some space, then try again."
+
+"Décris ce que tu vois en quelques mots."
+"Describe what you see in a few words."
+
+"Photo ajoutée"
+"Photo added"
+
+"Ajouter une photo (facultatif)"
+"Add a photo (optional)"
+
+"La photo n'a pas pu être enregistrée. Essaie sans photo."
+"The photo could not be saved. Try without a photo."
+
+
+== src/suivi/fichiers.js
+"État des lieux d'arrivée"
+"Move-in condition report"
+
+"Filmé le"
+"Filmed on"
+
+"Relu par le locataire le"
+"Reviewed by the tenant on"
+
+`${C.length} défaut${C.length > 1 ? "s" : ""} noté${C.length > 1 ? "s" : ""}`
+`${C.length} defect${C.length > 1 ? "s" : ""} noted`
+
+"Aucun défaut noté"
+"No defect noted"
+
+" (à vérifier)"
+" (to check)"
+
+`. Vidéo, ${c.quand}`
+`. Video, ${c.quand}`
+
+"Les défauts ont été proposés par une IA à partir des images, puis relus par le locataire. Ils décrivent ce qui est visible, sans établir la cause."
+"The defects were suggested by an AI from the images, then reviewed by the tenant. They describe what is visible, without establishing the cause."
+
+"Les défauts ont été notés par le locataire. Ils décrivent ce qui est visible, sans établir la cause."
+"The defects were noted by the tenant. They describe what is visible, without establishing the cause."
+
+"Les dates sont celles du téléphone. Ce document n'est pas un avis juridique et ne remplace pas une inspection."
+"The dates are the phone's. This document is not legal advice and does not replace an inspection."
+
+"Signature du locataire et date"
+"Tenant's signature and date"
+
+"Signature du propriétaire et date (facultatif)"
+"Landlord's signature and date (optional)"
+

@@ -1,7 +1,9 @@
 /* Trouver un logement : liaisons de l'écran. */
 import { nouveauF } from "../etat.js";
+import { FILTRE_MSG } from "../filtre/regles.js";
 import { MES } from "../mesure/mesure.js";
 import { go } from "../navigation/routeur.js";
+import { cacherAnnonce, dejaLouees } from "../suivi/donnees.js";
 import { carteResultat, liensSites } from "./ecrans.js";
 import { ANN, trierResultats } from "./regles.js";
 import { $, err, esc } from "../utils/dom.js";
@@ -34,6 +36,27 @@ export function lierTrouver(F) {
           go("verifier");
         }),
     );
+    el.querySelectorAll("[data-ecrire]").forEach(
+      (b) =>
+        (b.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(FILTRE_MSG.fr.std);
+            b.textContent = "Copié ! Ouvre l'annonce et colle-le.";
+          } catch (e) {
+            b.textContent = "La copie n'a pas fonctionné";
+          }
+        }),
+    );
+    el.querySelectorAll("[data-loue]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          const r = R[+b.dataset.loue];
+          cacherAnnonce(r.url);
+          MES.noter("annonce_deja_louee");
+          F.resultats = R.filter((x) => x !== r);
+          afficher();
+        }),
+    );
     $("#sites").innerHTML = liensSites(f);
   };
   const chercher = async () => {
@@ -51,7 +74,8 @@ export function lierTrouver(F) {
     $("#liste").innerHTML = `<p class="hint">Recherche des annonces récentes…</p>`;
     try {
       const brut = await ANN.chercher(f);
-      F.resultats = trierResultats(brut, f);
+      const louees = dejaLouees();
+      F.resultats = trierResultats(brut, f).filter((r) => !louees.includes(r.url));
       F.noteRecherche = ANN.note || "";
     } catch (x) {
       F.resultats = [];

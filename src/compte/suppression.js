@@ -2,11 +2,12 @@
 import { ADM } from "../admin/api.js";
 import { nouveauF } from "../etat.js";
 import { go } from "../navigation/routeur.js";
+import { effacerSuivis } from "../suivi/donnees.js";
 import { $, err, top } from "../utils/dom.js";
 
 export const vueSupprimer = () => `${top("compte", "Supprimer mon compte")}
 <h2>Supprimer mon compte</h2>
-<div class="card"><p>Ton compte, ton historique, tes signalements et, s'il y en a, les photos de ta pièce d'identité seront supprimés. C'est définitif.</p>
+<div class="card"><p>Ton compte, ton historique, tes signalements et, s'il y en a, les photos de ta pièce d'identité seront supprimés, ainsi que l'état des lieux gardé sur ce téléphone. C'est définitif.</p>
 <label style="flex-direction:row;align-items:flex-start;gap:10px;font-weight:500"><input type="checkbox" id="sup-ok" style="width:22px;min-height:22px;margin-top:2px">Je comprends que la suppression est définitive.</label>
 <p class="err" id="e" hidden></p>
 <button class="btn danger" id="go">Supprimer définitivement</button></div>`;
@@ -19,6 +20,7 @@ export function lierSupprimer() {
     b.textContent = "Suppression…";
     try {
       await ADM.supprimerCompte();
+      await effacerSuivis().catch(() => {});
       nouveauF({});
       go("bienvenue");
     } catch (x) {
