@@ -17,6 +17,7 @@ const VUES_MESUREES = [
   "reno",
   "renoResultat",
   "victime",
+  "visite",
   "conditions",
   "confidentialite",
 ];

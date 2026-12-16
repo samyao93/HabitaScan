@@ -1,0 +1,141 @@
+/* Suivi d'un logement : cartes de l'accueil et écrans (après la visite, en attendant les clés, état des lieux). */
+import { CFG } from "../admin/parametres.js";
+import { etat } from "../etat.js";
+import { HIS } from "../historique/api.js";
+import { blocInstallo } from "../installo/passerelle.js";
+import { courtCh } from "../prix/reference.js";
+import { esc, money, top } from "../utils/dom.js";
+import { aujourdhui, dateId } from "../utils/texte.js";
+import { suivi, tousSuivis } from "./donnees.js";
+import { PIECES, aSuivre, etape, logementActuel, nomPiece } from "./regles.js";
+
+export const piece = (p) => nomPiece(p, document.documentElement.dataset.langue);
+
+/** « 1er juillet 2027 » : date en toutes lettres. */
+export const jourCles = (d) => dateId(d).replace(/^1 /, "1er ");
+
+export const verifSuivie = () => HIS.liste().find((x) => String(x.id) === String(etat.fiche.suiviId)) || null;
+
+export const suiviCourant = () => suivi(etat.fiche.suiviId) || {};
+
+export const nomLogement = (x) =>
+  x ? [x.ville, x.ch == null ? "" : courtCh(x.ch), x.prix ? money(+x.prix) : ""].filter(Boolean).join(" · ") : "";
+
+const bouton = (id, ecran, texte, classe = "btn") =>
+  `<button type="button" class="${classe}" data-suivi="${esc(id)}" data-vers="${ecran}">${texte}</button>`;
+
+const perdu = (retour) =>
+  `${top(retour, "Mon logement")}<div class="card vide"><p><b>Ce dossier n'est pas sur cet appareil.</b></p><p class="soft">Le suivi d'un logement reste sur le téléphone où tu l'as commencé.</p><button class="btn" data-go="accueil">Retour à l'accueil</button></div>`;
+
+/** Accueil : le logement obtenu, ou la question « Alors, cette visite ? » pour la dernière annonce vérifiée. */
+export function blocSuivi() {
+  const jour = aujourdhui(),
+    T = tousSuivis(),
+    s = logementActuel(T);
+  if (s) {
+    const [titre, texte, ecran, action] = {
+      date: ["Quand reçois-tu les clés ?", "On te le rappelle ce jour-là.", "attenteCles", "Choisir la date"],
+      attente: [`Clés le ${jourCles(s.cles)}`, "Rien à filmer d'ici là.", "attenteCles", "Voir ce qui reste à faire"],
+      filmer: ["Filme avant de déballer", "Une seule vidéo, en marchant.", "filmer", "Faire l'état des lieux"],
+      relire: ["Ton état des lieux n'est pas fini", "Relis les défauts notés.", "constats", "Continuer"],
+      bail: ["Mon logement", "Ton état des lieux est gardé sur cet appareil.", "monLogement", "Ouvrir mon dossier"],
+    }[etape(s, jour)];
+    return `<div class="card invite"><h2>${titre}</h2><p class="soft">${texte}</p>${bouton(s.id, ecran, action)}</div>`;
+  }
+  const x = aSuivre(HIS.liste(), T, jour)[0];
+  if (!x) return "";
+  return `<div class="card invite"><h2>Alors, cette visite ?</h2><p class="soft">${esc(nomLogement(x))}</p>${bouton(x.id, "visite", "Donner des nouvelles")}</div>`;
+}
+
+/** Lien vers le suivi, dans le détail d'une vérification de logement. */
+export function lienSuivi(x) {
+  if (x.module === "reno" || x.c === "r") return "";
+  const s = suivi(x.id);
+  return s && s.statut === "eu"
+    ? bouton(x.id, etape(s, aujourdhui()) === "bail" ? "monLogement" : "attenteCles", "Mon dossier pour ce logement")
+    : bouton(x.id, "visite", "Alors, cette visite ?", "btn ghost");
+}
+
+export function vueVisite() {
+  const x = verifSuivie();
+  if (!x) return perdu("accueil");
+  return `${top("accueil", "Après la visite")}
+<h2>Alors, cette visite ?</h2><p class="soft">${esc(nomLogement(x))}</p>
+<button type="button" class="btn" data-nouvelle="eu">Je l'ai eu !<small>On note la date des clés</small></button>
+<button type="button" class="btn ghost" data-nouvelle="perdu">Quelqu'un d'autre l'a eu<small>On passe au suivant tout de suite</small></button>
+<button type="button" class="btn ghost" data-nouvelle="attente">J'attends une réponse<small>On te le redemande dans 2 jours</small></button>
+<button type="button" class="btn ghost" data-nouvelle="non">Je n'ai pas visité, ou je n'en veux plus</button>
+<p class="hint" id="s-note" role="status">Rien n'est sûr tant que le bail n'est pas signé. En attendant une réponse, continue de visiter.</p>`;
+}
+
+export function vueAttenteCles() {
+  const x = verifSuivie(),
+    s = suiviCourant();
+  if (s.statut !== "eu") return perdu("accueil");
+  const jour = aujourdhui();
+  return `${top("accueil", "Mon logement")}
+<h2>${s.cles ? `Clés le ${jourCles(s.cles)}` : "Bravo ! Tu reçois les clés quand ?"}</h2>
+<form class="card" id="f-cles" novalidate><label>Date des clés<input type="date" id="cles" value="${esc(s.cles || "")}"></label>
+<p class="err" id="e" hidden></p>
+<button class="btn${s.cles ? " ghost" : ""}" id="go">${s.cles ? "Changer la date" : "Enregistrer la date"}</button></form>
+${
+  s.cles
+    ? `${jour < s.cles ? `<button type="button" class="btn ghost" id="s-agenda">Ajouter un rappel à mon agenda</button>` : ""}
+<button type="button" class="btn${jour < s.cles ? " ghost" : ""}" data-go="filmer">J'ai les clés : filmer le logement</button>`
+    : ""
+}
+<div class="card"><h2>D'ici là</h2><ul class="reasons">
+<li><span class="dot i"></span><div><b>Vérifie le propriétaire</b> avant de signer et de payer. <button type="button" class="lienbtn" id="s-proprio">Vérifier maintenant</button></div></li>
+<li><span class="dot i"></span><div><b>Signe le bail</b> et garde ta copie. Le premier mois se paie à la signature, jamais avant, et jamais de dépôt.</div></li>
+<li><span class="dot i"></span><div><b>Organise ton déménagement</b>, avec l'entreprise de ton choix.</div></li></ul></div>
+${x ? blocInstallo(x) : ""}`;
+}
+
+export function vueFilmer() {
+  if (suiviCourant().statut !== "eu") return perdu("accueil");
+  return `${top("attenteCles", "État des lieux")}
+<h2>Filme avant de déballer</h2>
+<p class="soft">Une seule vidéo, en marchant doucement dans chaque pièce. Deux ou trois minutes suffisent.</p>
+<div class="card"><label class="drop drop-grand"><b>Choisir ou filmer une vidéo</b><span>Filme avec l'appareil photo de ton téléphone, puis choisis la vidéo ici : elle reste dans ta galerie.</span><input type="file" accept="video/*" id="s-video"></label>
+<label class="drop">Ou choisir des photos<input type="file" accept="image/*" multiple id="s-photos"></label>
+<p class="hint">Allume les lumières et ouvre les armoires. Évite les personnes et les papiers personnels.</p>
+<p class="lu" id="s-etat" role="status" hidden></p><p class="err" id="e" role="alert" hidden></p></div>
+<div id="s-choix" class="suivi-choix" hidden>${
+    CFG.ia
+      ? `<div class="card invite"><h2>Chercher les défauts avec l'IA ?</h2><p>Les images tirées de ta vidéo (24 au plus) sont envoyées à Anthropic, aux États-Unis, pour repérer les défauts visibles, puis oubliées par HabitaScan. La vidéo, elle, ne quitte pas ton téléphone.</p>
+<button type="button" class="btn" id="s-ia">Chercher les défauts</button></div>`
+      : ""
+  }
+<button type="button" class="btn ghost" id="s-main">Noter les défauts moi-même</button></div>`;
+}
+
+const choixPiece = (id) =>
+  `<select id="${id}">${PIECES.map((p) => `<option value="${p}">${piece(p)}</option>`).join("")}</select>`;
+
+export const formConstat = (action) => `<form class="card" id="f-constat" novalidate>
+<label>Pièce${choixPiece("c-piece")}</label>
+<label>Ce que tu vois<input id="c-texte" maxlength="140" autocomplete="off" placeholder="Rayure sur le plancher, près de la fenêtre"></label>
+<label class="drop"><span id="c-photo-nom">Ajouter une photo (facultatif)</span><input type="file" accept="image/*" id="c-photo"></label>
+<p class="err" id="e" role="alert" hidden></p><button class="btn ghost" id="go">${action}</button></form>`;
+
+export function vueConstats() {
+  const s = suiviCourant(),
+    C = s.constats || [];
+  if (s.statut !== "eu") return perdu("accueil");
+  const n = C.filter((c) => !c.faux).length,
+    faux = C.length - n;
+  return `${top("filmer", "Mes défauts")}
+<h2>${n ? `${n} défaut${n > 1 ? "s" : ""} noté${n > 1 ? "s" : ""}` : "Aucun défaut noté"}</h2>
+<p class="soft">${C.some((c) => c.ia) ? "L'IA propose, c'est toi qui décides. Touche une ligne seulement si elle est fausse." : "Ajoute chaque défaut que tu vois."}</p>
+${s.manque ? `<p class="demo">Une partie des images n'a pas pu être lue. Ajoute toi-même ce qui manque.</p>` : ""}
+${
+  C.length
+    ? `<div class="card"><div class="hlist">${C.map(
+        (c, i) =>
+          `<button type="button" class="hrow" data-faux="${i}" aria-pressed="${!!c.faux}"><span class="hmain"><b style="white-space:normal${c.faux ? ";text-decoration:line-through" : ""}">${esc(c.texte)}</b><small>${c.faux ? "Retiré. Touche pour le remettre." : `${esc(piece(c.piece))}${c.doute ? " · à vérifier" : ""}`}</small></span>${c.quand ? `<span class="soft num">${esc(c.quand)}</span>` : ""}</button>`,
+      ).join("")}</div></div>`
+    : ""
+}
+<button type="button" class="btn" id="s-valider">${faux ? "Le reste est exact" : n ? "Tout est exact" : "Il n'y a aucun défaut"}</button>
+<h2>Ajouter un défaut</h2>${formConstat("Ajouter")}`;
+}

@@ -278,6 +278,19 @@ Chaque fonction importe `../_shared/commun.ts`. Au déploiement, envoie les deux
 ### Comparer l'affichage avant et après une réorganisation
 `node outils/ecrans.mjs avant.json` sur l'ancienne version, puis `node outils/ecrans.mjs apres.json` sur la nouvelle : le HTML de chaque écran est enregistré, et les deux fichiers doivent être identiques.
 
+## 7h. Suivi du logement après la visite (v9)
+
+- **« Alors, cette visite ? »** : sur l'accueil et dans le détail d'une vérification (logement, pas « Ne paie pas », 21 jours au plus). Quatre réponses : je l'ai eu ; quelqu'un d'autre l'a eu ; j'attends (redemandé après 2 jours) ; non.
+- **Quelqu'un d'autre l'a eu** : ouvre « Trouver un logement » avec la même ville, la même taille et un budget 10 % plus large, et lance la recherche. Chaque résultat a « Copier un message » (le message-filtre) et « Déjà loué » (caché sur cet appareil).
+- **Je l'ai eu** : date des clés, rappel pour l'agenda (`.ics`), vérification du propriétaire, lien vers Installo. La vidéo est proposée seulement le jour des clés.
+- **État des lieux** : 24 images au plus sont tirées de la vidéo sur le téléphone (`src/suivi/video.js`), puis envoyées par lots de 8 à la fonction `etat-des-lieux` (Claude Haiku 5.5) si la personne touche « Chercher les défauts ». Elle relit, corrige, ajoute, puis garde un PDF avec photos fait sur l'appareil (`src/suivi/pdf.js`).
+- **Pendant le bail** : message au propriétaire tout prêt, avec rappel du constat d'arrivée s'il existe. **Au départ** : les défauts et photos d'arrivée.
+- **Stockage** : rien dans la base. Textes dans localStorage, photos dans IndexedDB, par compte et par appareil. Un changement de téléphone perd le dossier : le PDF est la copie à garder.
+- **À faire une fois** : `supabase functions deploy etat-des-lieux` (secret `ANTHROPIC_API_KEY` déjà en place). Quota partagé avec l'analyse intelligente (20 par jour) : une vidéo compte pour 1 à 3. Sans la fonction, la personne note les défauts elle-même.
+- **Mesure anonyme** : `visite_eu`, `visite_perdu`, `visite_attente`, `visite_non`, `etat_des_lieux_fini`, `partage_oui`, `partage_non`, `annonce_deja_louee`.
+- **Pas fait, volontairement** : transmettre l'historique d'un logement au prochain locataire. L'écran de départ pose seulement la question et compte les réponses ; à faire valider par un avocat avant (Loi 25, diffamation).
+- **À faire valider par l'avocat** : le paragraphe « État des lieux » de la politique de confidentialité. Si la version publiée est modifiée dans la console (table `pages_legales`), y recopier ce paragraphe, puis relancer `node outils/pages-legales.mjs`.
+
 ## 7f. Historique détaillé, Mon compte, lieu de connexion (v7)
 
 - **Mes vérifications** : l'accueil montre les 3 dernières ; « Tout voir » ouvre la liste complète (100 dernières, filtre Logement / Réno). Chaque vérification est cliquable : verdict, date, ville, chambres, loyer, lien de l'annonce, toutes les raisons avec les articles de loi, et « Retirer de mon historique ».

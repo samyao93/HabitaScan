@@ -5,6 +5,7 @@ import { courtCh } from "../prix/reference.js";
 import { HIS } from "./api.js";
 import { REGLE_PAIEMENT } from "../memoire/contacts.js";
 import { TRAVAUX } from "../renovation/regles.js";
+import { lienSuivi } from "../suivi/ecrans.js";
 import { esc, money, top } from "../utils/dom.js";
 import { lienExt } from "../utils/liens.js";
 import { dateCourte, dateLongue, formatLicence, nettoyerHTML } from "../utils/texte.js";
@@ -110,6 +111,7 @@ ${ligne("Référence", `<span class="num">${esc(String(x.id).slice(0, 8).toUpper
 <div class="card"><h2>Ce que l'app a vérifié</h2>${R.length ? `<ul class="reasons">${R.map((i) => `<li><span class="dot ${esc(i.c)}"></span><div>${nettoyerHTML(i.t)}${i.law ? `<div class="law">${nettoyerHTML(i.law)}</div>` : ""}</div></li>`).join("")}</ul>` : `<p class="soft">Le détail n'a pas été conservé pour cette ancienne vérification.</p>`}</div>
 <p class="rule">${REGLE_VERDICT[m][x.c] || ""}</p>${m === "logement" && x.c !== "r" ? `<p class="rule paiement">${REGLE_PAIEMENT}</p>` : ""}
 <p class="hint">Résultat calculé le ${esc(dateCourte(x.date))} avec les informations fournies à ce moment. Une annonce peut changer : vérifie-la de nouveau avant de payer.</p>
+${lienSuivi(x)}
 ${m === "logement" ? `<button class="btn" data-go="verifier">Vérifier une autre annonce</button>` : `<button class="btn" data-go="reno">Vérifier un autre entrepreneur</button>`}
 <button class="btn ghost danger-txt" id="h-suppr">Retirer de mon historique</button>
 <p class="err" id="err" role="alert"></p>`;

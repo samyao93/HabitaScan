@@ -17,6 +17,7 @@ import { V } from "./ecrans.js";
 import { lierProprio } from "../proprietaire/liaisons.js";
 import { lierEcranReno, lierEcranRenoResultat, lireReno } from "../renovation/liaisons.js";
 import { lierBoutonSignaler, lierSignalement } from "../signalements/liaisons.js";
+import { lierSuivi } from "../suivi/liaisons.js";
 import { lierTrouver } from "../trouver/liaisons.js";
 import { $, app, keep } from "../utils/dom.js";
 import { LS } from "../utils/stockage.js";
@@ -140,6 +141,7 @@ const LIAISONS_THEMES = [
   lierHistoriqueCompteLieu,
   lierMessageFiltre,
   lierAlertes,
+  lierSuivi,
 ];
 
 /* Lie les boutons et champs de l'écran qui vient d'être affiché. */
