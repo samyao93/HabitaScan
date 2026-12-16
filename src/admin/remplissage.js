@@ -63,6 +63,14 @@ const ETAPES = [
   ["vue_trouver", "Trouver un logement"],
   ["recherche_lancee", "Recherches lancées"],
   ["vue_reno", "Vérif-Réno"],
+  ["visite_eu", "Visite : logement obtenu"],
+  ["visite_perdu", "Visite : quelqu'un d'autre l'a eu"],
+  ["etat_des_lieux_fini", "État des lieux terminé"],
+  ["etat_des_lieux_envoye", "État des lieux envoyé au propriétaire"],
+  ["probleme_signale", "Problème signalé"],
+  ["accusation", "Réponse à une accusation"],
+  ["partage_oui", "Historique partagé : oui"],
+  ["partage_non", "Historique partagé : non"],
 ];
 
 export async function remplirMesure() {

@@ -2479,6 +2479,12 @@ Bail au 1<sup>er</sup> juillet ? Réserver le pack 1<sup>er</sup> juillet
 Lease starting July 1st? Book the July 1st pack
 
 == src/suivi/ecrans.js
+Fais écrire dans le bail les réparations promises</b>, avec une date, avant de signer.
+Have promised repairs written into the lease</b>, with a date, before you sign.
+
+"Pense à envoyer ton état des lieux au propriétaire."
+"Remember to send your move-in report to the landlord."
+
 "Mon logement"
 "My place"
 
@@ -2682,6 +2688,12 @@ formConstat("Add")
 
 
 == src/suivi/ecrans-bail.js
+On m'accuse d'un dégât
+I'm being blamed for damage
+
+Envoyé au propriétaire le 
+Sent to the landlord on 
+
 "Mon logement"
 "My place"
 
@@ -2700,8 +2712,8 @@ Back to home
 Ton état des lieux est prêt
 Your move-in report is ready
 
-Adresse du logement (facultatif, reste sur ton téléphone)
-Address (optional, stays on your phone)
+Adresse du logement (facultatif, écrite dans le PDF et le message)
+Address (optional, shown in the PDF and the message)
 
 Garder mon PDF
 Save my PDF
@@ -2903,3 +2915,168 @@ I returned the keys
 "Signature du propriétaire et date (facultatif)"
 "Landlord's signature and date (optional)"
 
+
+== src/suivi/ecrans-envoi.js
+"Mon logement"
+"My place"
+
+Aucun état des lieux sur cet appareil.
+No move-in report on this device.
+
+Retour à l'accueil
+Back to home
+
+Envoyé au propriétaire le 
+Sent to the landlord on 
+
+Garde ton message et sa réponse. La date est celle que tu as notée ici : c'est le courriel lui-même qui sert de preuve.
+Keep your message and the reply. The date is the one you noted here: the email itself is your evidence.
+
+Envoyer de nouveau
+Send again
+
+Envoie-le à ton propriétaire
+Send it to your landlord
+
+Il n'a pas besoin de signer. Un envoi daté, dès ton arrivée, aide à prouver que ces défauts étaient là avant toi.
+They don't need to sign it. A dated message, sent as soon as you move in, helps prove these defects were there before you.
+
+Envoyer à mon propriétaire
+Send to my landlord
+
+"Envoyer"
+"Send"
+
+Envoie ton état des lieux
+Send your move-in report
+
+Par courriel de préférence, le jour des clés si possible.
+Preferably by email, on the day you get the keys if possible.
+
+Ton message (tu peux le modifier)
+Your message (you can edit it)
+
+Préparation du PDF…
+Preparing the PDF…
+
+Copier le message
+Copy the message
+
+Vérifie que le PDF est bien joint avant d'envoyer.
+Check that the PDF is attached before you send.
+
+C'est envoyé ?
+Sent?
+
+L'app ne peut pas le savoir. Note-le seulement quand ton message est parti.
+The app can't know. Note it only once your message has gone out.
+
+Oui, envoyé aujourd'hui
+Yes, sent today
+
+Pour que ta preuve soit solide
+To make your evidence strong
+
+Demande une réponse.</b> Même un simple « bien reçu » aide beaucoup.
+Ask for a reply.</b> Even a simple "received" helps a lot.
+
+Garde la vidéo originale</b> dans ta galerie et dans une sauvegarde.
+Keep the original video</b> in your gallery and in a backup.
+
+Pour un défaut grave</b> (moisissure, fuite, chauffage), envoie aussi une lettre recommandée.
+For a serious defect</b> (mould, leak, heating), also send a registered letter.
+
+Les preuves à réunir
+Evidence to gather
+
+Revois ta vidéo d'arrivée</b> et les photos de l'annonce ou de la visite.
+Go back over your move-in video</b> and the photos from the listing or the visit.
+
+Cherche des signes d'ancienneté</b> : rouille, calcaire, bois gonflé, peinture par-dessus.
+Look for signs of age</b>: rust, limescale, swollen wood, paint over the top.
+
+Fais constater la cause par écrit</b> par un plombier, un électricien ou un autre professionnel.
+Get the cause confirmed in writing</b> by a plumber, an electrician or another professional.
+
+Trouve un témoin</b> : la personne qui t'a aidé à emménager, un voisin, l'ancien locataire.
+Find a witness</b>: the person who helped you move in, a neighbour, the previous tenant.
+
+"monLogement", "On m'accuse"
+"monLogement", "I'm being blamed"
+
+Qu'est-ce qu'on te reproche ?
+What are you being blamed for?
+
+L'app cherche ce défaut dans ton état des lieux d'arrivée et prépare ta réponse.
+The app looks for this defect in your move-in report and prepares your reply.
+
+"Chercher dans mon état des lieux"
+"Search my move-in report"
+
+Ce défaut ressemble à celui noté à ton arrivée
+This looks like a defect noted when you moved in
+
+Photo prise à l'arrivée
+Photo taken at move-in
+
+Ce n'est pas ce défaut
+That's not this defect
+
+Ce défaut n'est pas dans ton état des lieux
+This defect is not in your move-in report
+
+Tu peux quand même te défendre, mais il faut d'autres preuves.
+You can still defend yourself, but you need other evidence.
+
+Ta réponse
+Your reply
+
+Relis-la et garde seulement ce qui est vrai
+Read it over and keep only what is true
+
+Réponds par écrit, calmement. Ne signe rien qui dit que c'est ta faute, et continue de payer ton loyer.
+Reply in writing, calmly. Don't sign anything that says it's your fault, and keep paying your rent.
+
+En cas de désaccord, c'est le <a
+If you disagree, the decision is made by the <a
+
+</a> qui décide. Un comité logement peut t'aider. Ceci n'est pas un avis juridique.
+</a>. A tenants' committee can help you. This is not legal advice.
+
+Retour à mon dossier
+Back to my file
+
+
+== src/suivi/liaisons-envoi.js
+"La copie n'a pas fonctionné : sélectionne le texte à la main."
+"Copying didn't work: select the text by hand."
+
+"PDF téléchargé et message copié. Colle le message dans le courriel et joins le PDF."
+"PDF downloaded and message copied. Paste the message into the email and attach the PDF."
+
+"PDF téléchargé. Joins-le au courriel qui vient de s'ouvrir."
+"PDF downloaded. Attach it to the email that just opened."
+
+"Partager le PDF et le message"
+"Share the PDF and the message"
+
+"Télécharger le PDF et ouvrir mon courriel"
+"Download the PDF and open my email"
+
+"État des lieux d'arrivée"
+"Move-in condition report"
+
+"Si ton message n'apparaît pas, reviens ici et copie-le."
+"If your message doesn't appear, come back here and copy it."
+
+"Le partage n'a pas marché : PDF téléchargé. Joins-le à ton courriel."
+"Sharing didn't work: PDF downloaded. Attach it to your email."
+
+"Le PDF n'a pas pu être créé sur cet appareil."
+"The PDF could not be created on this device."
+
+"Message copié. N'oublie pas de joindre le PDF."
+"Message copied. Don't forget to attach the PDF."
+
+"Message copié."
+"Message copied."

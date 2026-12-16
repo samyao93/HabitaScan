@@ -23,6 +23,13 @@ export const aujourdhui = () => {
   return d.toISOString().slice(0, 10);
 };
 
+/** Jour du calendrier, à l'heure du téléphone, d'un instant enregistré (ISO). */
+export const jourLocal = (iso) => {
+  const d = new Date(iso);
+  d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+  return d.toISOString().slice(0, 10);
+};
+
 export const nombre = (v) => {
   const n = parseInt(String(v || "").replace(/[^\d]/g, ""), 10);
   return isNaN(n) ? 0 : n;

@@ -31,6 +31,7 @@ import { dateId } from "../utils/texte.js";
 import { blocInstallo } from "../installo/passerelle.js";
 import { blocSuivi, vueAttenteCles, vueConstats, vueFilmer, vueVisite } from "../suivi/ecrans.js";
 import { vueDepart, vueMonLogement, vueProbleme } from "../suivi/ecrans-bail.js";
+import { vueAccuse, vueEnvoyer } from "../suivi/ecrans-envoi.js";
 
 export const V = {
   bienvenue: () => `${top()}
@@ -207,6 +208,8 @@ ${boutonSignaler(etat.fiche)}
   monLogement: () => vueMonLogement(),
   probleme: () => vueProbleme(),
   depart: () => vueDepart(),
+  envoyer: () => vueEnvoyer(),
+  accuse: () => vueAccuse(),
   budget: () => vueBudget(etat.fiche, "accueil"),
   trouver: () => vueTrouver(etat.fiche, "accueil"),
   confidentialite: () =>

@@ -19,7 +19,7 @@ export const dire = (sel, t) => {
 /** Lit le formulaire « défaut » : { piece, texte, photo } ou null si le texte manque. */
 async function lireConstat() {
   const texte = $("#c-texte").value.trim(),
-    f = $("#c-photo").files[0],
+    f = $("#c-photo") && $("#c-photo").files[0],
     piece = $("#c-piece").value;
   if (texte.length < 3) {
     err("Décris ce que tu vois en quelques mots.");
@@ -32,8 +32,9 @@ async function lireConstat() {
 export const ajout = (suite) => {
   const f = $("#f-constat");
   if (!f) return;
-  $("#c-photo").onchange = (e) =>
-    dire("#c-photo-nom", e.target.files[0] ? "Photo ajoutée" : "Ajouter une photo (facultatif)");
+  if ($("#c-photo"))
+    $("#c-photo").onchange = (e) =>
+      dire("#c-photo-nom", e.target.files[0] ? "Photo ajoutée" : "Ajouter une photo (facultatif)");
   f.onsubmit = async (e) => {
     e.preventDefault();
     const b = $("#go");

@@ -37,12 +37,17 @@ export async function pdfDuSuivi(s, x) {
   return new Blob([octets], { type: "application/pdf" });
 }
 
+const fichier = (blob, nom) => new File([blob], nom, { type: blob.type });
+
+export const peutPartager = (blob, nom) =>
+  !!(navigator.share && navigator.canShare && navigator.canShare({ files: [fichier(blob, nom)] }));
+
 /** Ouvre le partage du téléphone si possible, sinon télécharge. Renvoie « partage », « annule » ou « telecharge ». */
-export async function donnerFichier(blob, nom) {
-  const f = new File([blob], nom, { type: blob.type });
-  if (navigator.canShare && navigator.canShare({ files: [f] }))
+export async function donnerFichier(blob, nom, avec = { title: "HabitaScan" }) {
+  const f = fichier(blob, nom);
+  if (peutPartager(blob, nom))
     try {
-      await navigator.share({ files: [f], title: "HabitaScan" });
+      await navigator.share({ files: [f], ...avec });
       return "partage";
     } catch (e) {
       if (e && e.name === "AbortError") return "annule";

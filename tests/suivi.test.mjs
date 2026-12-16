@@ -1,6 +1,7 @@
 // Suivi d'un logement : questions posées au bon moment, vidéo, constats, message, rappel, PDF.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
 import { chargerApp } from "./charger-app.mjs";
 
 const hs = chargerApp();
@@ -105,4 +106,48 @@ test("creerPdf : table des objets exacte, accents, plusieurs pages", () => {
 test("couper : aucune ligne ne dépasse la largeur, même un mot très long", () => {
   for (const l of hs("couper")("Un mot " + "x".repeat(300) + " puis la suite du texte", 200, 11))
     assert.ok(hs("largeur")(l, 11) <= 200);
+});
+
+test("messageEnvoi : clés, adresse, défauts, et rien de faux quand il manque une information", () => {
+  const m = hs("messageEnvoi");
+  const C = [
+    { piece: "Salon", texte: "Plancher rayé." },
+    { piece: "Salle de bain", texte: "Robinet qui goutte", doute: true },
+  ];
+  const t = m({ adresse: "12, rue de l'Exemple", cles: "1er juillet 2027", fait: "1er juillet 2027", constats: C });
+  assert.match(t, /J'ai reçu les clés du logement \(12, rue de l'Exemple\) le 1er juillet 2027\./);
+  assert.ok(t.includes("- Salon : Plancher rayé\n- Salle de bain : Robinet qui goutte (à vérifier)"));
+  assert.match(t, /me dire ce qui sera réparé \?/);
+  const v = m({ adresse: "", cles: "", fait: "1er juillet 2027", constats: [] });
+  assert.ok(!v.includes("clés") && !v.includes("réparé") && v.includes("Je n'ai noté aucun défaut."));
+  assert.match(m({ fait: "July 1, 2027", constats: C }, "en"), /- Bathroom: Robinet qui goutte \(to check\)/);
+});
+
+test("messageReponse : cite l'état des lieux seulement si le défaut y est, et l'envoi seulement s'il est noté", () => {
+  const m = hs("messageReponse"),
+    a = { texte: "plancher abîmé.", piece: "Salon", fait: "1er juillet 2027" };
+  const lie = { texte: "Plancher rayé", piece: "Salon" };
+  assert.match(
+    m({ ...a, lie, envoye: "2 juillet 2027" }),
+    /« Plancher rayé » .*fait le 1er juillet 2027 et envoyé le 2 juillet 2027\./,
+  );
+  assert.ok(!m({ ...a, lie, envoye: "" }).includes("envoyé le"));
+  assert.ok(!m({ ...a, lie: null, envoye: "2 juillet 2027" }).includes("état des lieux"));
+  assert.ok(!m({ ...a, lie: null }, "en").includes("condition report"));
+});
+
+test("compteurs : chaque événement noté par l'app est accepté par la base", () => {
+  const lire = (d) =>
+    readdirSync(d, { withFileTypes: true })
+      .map((f) =>
+        f.isDirectory() ? lire(`${d}/${f.name}`) : f.name.endsWith(".js") ? readFileSync(`${d}/${f.name}`, "utf8") : "",
+      )
+      .join("\n");
+  const sql = readFileSync("supabase/schema.sql", "utf8").match(
+    /FUNCTION public\.noter\(p_type text\)[\s\S]*?then return/,
+  )[0];
+  const noms = [...lire("src").matchAll(/MES\.noter\("([a-z_]+)"\)/g)].map((x) => x[1]);
+  assert.ok(noms.length > 8);
+  for (const n of [...noms, "visite_eu", "visite_perdu", "visite_attente", "visite_non", "partage_oui", "partage_non"])
+    assert.ok(sql.includes(`'${n}'`), `« ${n} » serait ignoré par la base`);
 });

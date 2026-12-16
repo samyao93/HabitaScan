@@ -2,7 +2,8 @@
 import { etat } from "../etat.js";
 import { esc, top } from "../utils/dom.js";
 import { dateCourte, dateLongue } from "../utils/texte.js";
-import { formConstat, nomLogement, piece, suiviCourant, verifSuivie } from "./ecrans.js";
+import { blocEnvoi } from "./ecrans-envoi.js";
+import { formConstat, jourCles, nomLogement, piece, suiviCourant, verifSuivie } from "./ecrans.js";
 
 const vide = () =>
   `${top("accueil", "Mon logement")}<div class="card vide"><p><b>Aucun état des lieux sur cet appareil.</b></p><button class="btn" data-go="accueil">Retour à l'accueil</button></div>`;
@@ -16,10 +17,12 @@ export function vueMonLogement() {
   if (!s.valideLe) return vide();
   return `${top("accueil", "Mon logement")}
 <div class="verdict g"><strong>Ton état des lieux est prêt</strong><span>${esc(dateLongue(s.valideLe))} · ${compte(C.length)}</span></div>
-<form class="card" id="f-pdf" novalidate><label>Adresse du logement (facultatif, reste sur ton téléphone)<input id="p-adr" autocomplete="street-address" value="${esc(s.adresse || "")}" placeholder="1234, rue Exemple, app. 3"></label>
+<form class="card" id="f-pdf" novalidate><label>Adresse du logement (facultatif, écrite dans le PDF et le message)<input id="p-adr" autocomplete="street-address" value="${esc(s.adresse || "")}" placeholder="1234, rue Exemple, app. 3"></label>
 <button class="btn" id="go">Garder mon PDF</button>
 <p class="hint" id="p-info" role="status">Enregistre-le aussi ailleurs que sur ce téléphone, par exemple dans tes courriels : les photos ne sont gardées nulle part ailleurs.</p></form>
+${blocEnvoi(s)}
 <button type="button" class="btn ghost" data-go="probleme">Signaler un problème au propriétaire</button>
+<button type="button" class="btn ghost" data-go="accuse">On m'accuse d'un dégât</button>
 ${
   P.length
     ? `<div class="card"><h2>Problèmes signalés</h2><div class="hist">${P.map((p, i) => `<div><span>${esc(p.texte)}<br><small class="soft">${esc(piece(p.piece))} · ${esc(dateCourte(p.le))}</small></span>${p.regleLe ? `<span class="tag g">Réglé</span>` : `<button type="button" class="lienbtn" data-regle="${i}">C'est réglé</button>`}</div>`).join("")}</div></div>`
@@ -47,6 +50,7 @@ export function vueDepart() {
   const C = (s.constats || []).filter((c) => !c.faux);
   return `${top("monLogement", "Le départ")}
 <h2>Ce qui était déjà là à ton arrivée</h2><p class="soft">${esc(dateLongue(s.valideLe))}. Si on te reproche un de ces défauts, montre ton PDF.</p>
+${s.envoyeLe ? `<p class="lu">Envoyé au propriétaire le ${esc(jourCles(s.envoyeLe))}</p>` : ""}
 <div class="card">${C.length ? `<ul class="reasons">${C.map((c) => `<li><span class="dot i"></span><div><b>${esc(c.texte)}</b><br><span class="soft">${esc(piece(c.piece))}</span>${c.photo ? `<img data-photo="${esc(c.photo)}" alt="Photo prise à l'arrivée" style="width:100%;border-radius:12px;margin-top:8px" hidden>` : ""}</div></li>`).join("")}</ul>` : "<p>Aucun défaut noté à l'arrivée.</p>"}</div>
 ${
   s.partage
