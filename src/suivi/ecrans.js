@@ -38,7 +38,14 @@ export function blocSuivi() {
       attente: [`Clés le ${jourCles(s.cles)}`, "Rien à filmer d'ici là.", "attenteCles", "Voir ce qui reste à faire"],
       filmer: ["Filme avant de déballer", "Une seule vidéo, en marchant.", "filmer", "Faire l'état des lieux"],
       relire: ["Ton état des lieux n'est pas fini", "Relis les défauts notés.", "constats", "Continuer"],
-      bail: ["Mon logement", "Ton état des lieux est gardé sur cet appareil.", "monLogement", "Ouvrir mon dossier"],
+      bail: [
+        "Mon logement",
+        s.envoyeLe
+          ? "Ton état des lieux est gardé sur cet appareil."
+          : "Pense à envoyer ton état des lieux au propriétaire.",
+        "monLogement",
+        "Ouvrir mon dossier",
+      ],
     }[etape(s, jour)];
     return `<div class="card invite"><h2>${titre}</h2><p class="soft">${texte}</p>${bouton(s.id, ecran, action)}</div>`;
   }
@@ -86,6 +93,7 @@ ${
 }
 <div class="card"><h2>D'ici là</h2><ul class="reasons">
 <li><span class="dot i"></span><div><b>Vérifie le propriétaire</b> avant de signer et de payer. <button type="button" class="lienbtn" id="s-proprio">Vérifier maintenant</button></div></li>
+<li><span class="dot i"></span><div><b>Fais écrire dans le bail les réparations promises</b>, avec une date, avant de signer.</div></li>
 <li><span class="dot i"></span><div><b>Signe le bail</b> et garde ta copie. Le premier mois se paie à la signature, jamais avant, et jamais de dépôt.</div></li>
 <li><span class="dot i"></span><div><b>Organise ton déménagement</b>, avec l'entreprise de ton choix.</div></li></ul></div>
 ${x ? blocInstallo(x) : ""}`;
@@ -112,10 +120,10 @@ export function vueFilmer() {
 const choixPiece = (id) =>
   `<select id="${id}">${PIECES.map((p) => `<option value="${p}">${piece(p)}</option>`).join("")}</select>`;
 
-export const formConstat = (action) => `<form class="card" id="f-constat" novalidate>
+export const formConstat = (action, photo = true) => `<form class="card" id="f-constat" novalidate>
 <label>Pièce${choixPiece("c-piece")}</label>
 <label>Ce que tu vois<input id="c-texte" maxlength="140" autocomplete="off" placeholder="Rayure sur le plancher, près de la fenêtre"></label>
-<label class="drop"><span id="c-photo-nom">Ajouter une photo (facultatif)</span><input type="file" accept="image/*" id="c-photo"></label>
+${photo ? `<label class="drop"><span id="c-photo-nom">Ajouter une photo (facultatif)</span><input type="file" accept="image/*" id="c-photo"></label>` : ""}
 <p class="err" id="e" role="alert" hidden></p><button class="btn ghost" id="go">${action}</button></form>`;
 
 export function vueConstats() {

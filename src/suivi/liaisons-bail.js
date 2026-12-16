@@ -3,12 +3,14 @@ import { etat } from "../etat.js";
 import { MES } from "../mesure/mesure.js";
 import { go } from "../navigation/routeur.js";
 import { $, app, err } from "../utils/dom.js";
-import { aujourdhui } from "../utils/texte.js";
+import { aujourdhui, jourLocal } from "../utils/texte.js";
 import { ECHEC, ajout, dire, id, langue } from "./commun.js";
 import { lirePhoto, noterSuivi, supprimerSuivi } from "./donnees.js";
 import { jourCles, suiviCourant, verifSuivie } from "./ecrans.js";
 import { donnerFichier, pdfDuSuivi } from "./fichiers.js";
 import { constatLie, messageProbleme } from "./regles.js";
+
+const garderAdresse = () => noterSuivi(id(), { adresse: $("#p-adr").value.trim().slice(0, 160) });
 
 export function lierMonLogement() {
   const f = $("#f-pdf");
@@ -17,7 +19,7 @@ export function lierMonLogement() {
     e.preventDefault();
     const b = $("#go");
     b.disabled = true;
-    noterSuivi(id(), { adresse: $("#p-adr").value.trim().slice(0, 160) });
+    garderAdresse();
     try {
       const r = await donnerFichier(await pdfDuSuivi(suiviCourant(), verifSuivie()), "etat-des-lieux.pdf");
       if (r === "telecharge")
@@ -26,6 +28,10 @@ export function lierMonLogement() {
       dire("#p-info", "Le PDF n'a pas pu être créé sur cet appareil.");
     }
     b.disabled = false;
+  };
+  $("#s-envoyer").onclick = () => {
+    garderAdresse();
+    go("envoyer");
   };
   app.querySelectorAll("[data-regle]").forEach(
     (b) =>
@@ -69,7 +75,7 @@ export function lierProbleme() {
     const le = new Date().toISOString();
     if (!noterSuivi(id(), { problemes: [...(s.problemes || []), { ...p, le }] })) return err(ECHEC);
     MES.noter("probleme_signale");
-    etat.fiche.msgProbleme = messageProbleme(p.texte, p.piece, lie ? jourCles(s.valideLe.slice(0, 10)) : "", langue());
+    etat.fiche.msgProbleme = messageProbleme(p.texte, p.piece, lie ? jourCles(jourLocal(s.valideLe)) : "", langue());
     go("probleme");
   });
 }
