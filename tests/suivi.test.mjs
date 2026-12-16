@@ -11,6 +11,8 @@ const V = (o) => ({ id: "a", module: "logement", c: "g", date: "2027-05-01T15:00
 test("aSuivre : logement récent, sans réponse, jamais un « Ne paie pas » ni une réno", () => {
   const f = (v, s = {}, j = "2027-05-03") => hs("aSuivre")([v], s, j).length;
   assert.equal(f(V()), 1);
+  assert.equal(f(V(), {}, "2027-05-01"), 0, "pas le jour même de la vérification");
+  assert.equal(f(V(), {}, "2027-05-02"), 1);
   assert.equal(f(V({ c: "r" })), 0);
   assert.equal(f(V({ module: "reno" })), 0);
   assert.equal(f(V(), {}, "2027-06-15"), 0);
@@ -148,6 +150,15 @@ test("compteurs : chaque événement noté par l'app est accepté par la base", 
   )[0];
   const noms = [...lire("src").matchAll(/MES\.noter\("([a-z_]+)"\)/g)].map((x) => x[1]);
   assert.ok(noms.length > 8);
-  for (const n of [...noms, "visite_eu", "visite_perdu", "visite_attente", "visite_non", "partage_oui", "partage_non"])
+  for (const n of [
+    ...noms,
+    "visite_eu",
+    "visite_perdu",
+    "visite_attente",
+    "visite_plustard",
+    "visite_non",
+    "partage_oui",
+    "partage_non",
+  ])
     assert.ok(sql.includes(`'${n}'`), `« ${n} » serait ignoré par la base`);
 });

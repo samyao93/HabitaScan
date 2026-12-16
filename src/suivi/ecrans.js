@@ -49,6 +49,8 @@ export function blocSuivi() {
     }[etape(s, jour)];
     return `<div class="card invite"><h2>${titre}</h2><p class="soft">${texte}</p>${bouton(s.id, ecran, action)}</div>`;
   }
+  // Une seule question par jour : pas d'autre annonce juste après une réponse.
+  if (Object.values(T).some((r) => r.depuis === jour)) return "";
   const x = aSuivre(HIS.liste(), T, jour)[0];
   if (!x) return "";
   return `<div class="card invite"><h2>Alors, cette visite ?</h2><p class="soft">${esc(nomLogement(x))}</p>${bouton(x.id, "visite", "Donner des nouvelles")}</div>`;
@@ -57,21 +59,47 @@ export function blocSuivi() {
 /** Lien vers le suivi, dans le détail d'une vérification de logement. */
 export function lienSuivi(x) {
   if (x.module === "reno" || x.c === "r") return "";
-  const s = suivi(x.id);
-  return s && s.statut === "eu"
-    ? bouton(x.id, etape(s, aujourdhui()) === "bail" ? "monLogement" : "attenteCles", "Mon dossier pour ce logement")
-    : bouton(x.id, "visite", "Alors, cette visite ?", "btn ghost");
+  const s = suivi(x.id) || {};
+  if (s.statut === "eu")
+    return bouton(
+      x.id,
+      etape(s, aujourdhui()) === "bail" ? "monLogement" : "attenteCles",
+      "Mon dossier pour ce logement",
+    );
+  if (!s.statut) return bouton(x.id, "visite", "J'ai visité ce logement", "btn ghost");
+  return `<div class="card"><p class="soft">${REPONSES[s.statut === "attente" && s.pasVisite ? "plustard" : s.statut] || ""}</p>${bouton(x.id, "visite", s.statut === "attente" ? "Donner des nouvelles" : "Changer ma réponse", "btn ghost")}</div>`;
+}
+
+/* Réponse déjà donnée, rappelée dans le détail de la vérification. */
+const REPONSES = {
+  perdu: "Tu as noté que quelqu'un d'autre a eu ce logement.",
+  attente: "Tu attends une réponse pour ce logement.",
+  plustard: "Tu n'as pas encore visité ce logement.",
+  non: "Tu as noté que tu ne veux plus ce logement.",
+};
+
+/** Après « j'attends », « pas encore visité » ou « je n'en veux plus » : ce qui a été noté et la suite. */
+function vueVisiteNotee(x, s) {
+  const fini = s.statut === "non";
+  return `${top("accueil", "Après la visite")}
+<div class="verdict g"><strong>C'est noté</strong><span>${esc(nomLogement(x))}</span></div>
+<p>${fini ? "On ne te parlera plus de ce logement. L'annonce reste dans ton historique." : `On te redemande des nouvelles le ${esc(jourCles(s.relance))}.`}</p>
+<button type="button" class="btn" data-go="trouver">Trouver un autre logement</button>
+<button type="button" class="btn ghost" data-go="accueil">Retour à l'accueil</button>
+<button type="button" class="lienbtn centre" id="s-changer">Changer ma réponse</button>`;
 }
 
 export function vueVisite() {
   const x = verifSuivie();
   if (!x) return perdu("accueil");
+  if (etat.fiche.visiteNotee) return vueVisiteNotee(x, suiviCourant());
   return `${top("accueil", "Après la visite")}
 <h2>Alors, cette visite ?</h2><p class="soft">${esc(nomLogement(x))}</p>
 <button type="button" class="btn" data-nouvelle="eu">Je l'ai eu !<small>On note la date des clés</small></button>
 <button type="button" class="btn ghost" data-nouvelle="perdu">Quelqu'un d'autre l'a eu<small>On passe au suivant tout de suite</small></button>
 <button type="button" class="btn ghost" data-nouvelle="attente">J'attends une réponse<small>On te le redemande dans 2 jours</small></button>
-<button type="button" class="btn ghost" data-nouvelle="non">Je n'ai pas visité, ou je n'en veux plus</button>
+<button type="button" class="btn ghost" data-nouvelle="plustard">Je n'ai pas encore visité<small>On te le redemande dans 2 jours</small></button>
+<button type="button" class="btn ghost" data-nouvelle="non">Je n'en veux plus<small>On ne t'en parle plus</small></button>
 <p class="hint" id="s-note" role="status">Rien n'est sûr tant que le bail n'est pas signé. En attendant une réponse, continue de visiter.</p>`;
 }
 

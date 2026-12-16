@@ -2542,9 +2542,6 @@ Back to home
 <h2>Alors, cette visite ?</h2>
 <h2>So, how was the visit?</h2>
 
-"Alors, cette visite ?"
-"So, how was the visit?"
-
 "Donner des nouvelles"
 "Give an update"
 
@@ -2563,8 +2560,44 @@ Someone else got it<small>On to the next one right away</small>
 J'attends une réponse<small>On te le redemande dans 2 jours</small>
 I'm waiting for an answer<small>We'll ask again in 2 days</small>
 
-Je n'ai pas visité, ou je n'en veux plus
-I didn't visit, or I don't want it anymore
+Je n'ai pas encore visité
+I haven't visited yet
+
+Je n'en veux plus<small>On ne t'en parle plus
+I don't want it anymore<small>We won't mention it again
+
+"J'ai visité ce logement"
+"I visited this place"
+
+Tu as noté que quelqu'un d'autre a eu ce logement.
+You noted that someone else got this place.
+
+Tu attends une réponse pour ce logement.
+You're waiting for an answer about this place.
+
+Tu n'as pas encore visité ce logement.
+You haven't visited this place yet.
+
+Tu as noté que tu ne veux plus ce logement.
+You noted that you no longer want this place.
+
+"Changer ma réponse"
+"Change my answer"
+
+>Changer ma réponse<
+>Change my answer<
+
+C'est noté
+Noted
+
+On ne te parlera plus de ce logement. L'annonce reste dans ton historique.
+We won't mention this place again. The listing stays in your history.
+
+On te redemande des nouvelles le 
+We'll ask you again on 
+
+Trouver un autre logement
+Find another place
 
 Rien n'est sûr tant que le bail n'est pas signé. En attendant une réponse, continue de visiter.
 Nothing is certain until the lease is signed. While you wait for an answer, keep visiting.

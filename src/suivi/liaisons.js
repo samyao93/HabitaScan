@@ -24,16 +24,29 @@ function lierVisite() {
           x = verifSuivie(),
           jour = aujourdhui();
         MES.noter("visite_" + r);
-        if (!noterSuivi(id(), { statut: r, depuis: jour, relance: r === "attente" ? plusJours(jour, 2) : null }))
-          return dire("#s-note", ECHEC);
+        const attend = r === "attente" || r === "plustard";
+        const reponse = {
+          statut: attend ? "attente" : r,
+          pasVisite: r === "plustard",
+          depuis: jour,
+          relance: attend ? plusJours(jour, 2) : null,
+        };
+        if (!noterSuivi(id(), reponse)) return dire("#s-note", ECHEC);
         if (r === "eu") return go("attenteCles");
         if (r === "perdu") {
           nouveauF({ filtre: criteresSuivants(x), suivant: true });
           return go("trouver");
         }
-        go("accueil");
+        etat.fiche.visiteNotee = true;
+        go("visite");
       }),
   );
+  const c = $("#s-changer");
+  if (c)
+    c.onclick = () => {
+      delete etat.fiche.visiteNotee;
+      go("visite");
+    };
 }
 
 /* En attendant les clés */

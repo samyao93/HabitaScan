@@ -1,5 +1,5 @@
 /* Suivi d'un logement après la visite : règles sans affichage (dates, rappels, constats, messages). */
-import { sansAccents } from "../utils/texte.js";
+import { jourLocal, sansAccents } from "../utils/texte.js";
 
 export const PIECES = ["Entrée", "Salon", "Chambre", "Salle de bain", "Cuisine", "Extérieur", "Autre"];
 
@@ -16,14 +16,14 @@ export function plusJours(iso, n) {
   return new Date(Date.parse(iso + "T12:00:00Z") + n * JOUR).toISOString().slice(0, 10);
 }
 
-/** Vérifications dont on demande des nouvelles : logement, pas « Ne paie pas », moins de 21 jours, sans réponse. */
+/** Vérifications dont on demande des nouvelles : logement, pas « Ne paie pas », du lendemain à 21 jours, sans réponse. */
 export function aSuivre(verifs, suivis, jour) {
   return (verifs || []).filter((x) => {
     if (x.module === "reno" || x.c === "r" || !x.id) return false;
     const s = (suivis || {})[x.id];
     if (s) return s.statut === "attente" && s.relance <= jour;
-    const age = (Date.parse(jour + "T23:59:59") - Date.parse(x.date)) / JOUR;
-    return age >= 0 && age <= 21;
+    const age = Math.round((Date.parse(jour) - Date.parse(jourLocal(x.date))) / JOUR);
+    return age >= 1 && age <= 21;
   });
 }
 
