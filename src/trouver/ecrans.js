@@ -17,7 +17,12 @@ ${r.exemple ? `<p class="tag-demo">Exemple (démo)</p>` : ""}
 ${r.alertes.length ? r.alertes.map((a) => `<li><span class="dot y"></span><div>${esc(a)}</div></li>`).join("") : `<li><span class="dot g"></span><div>Aucun signal dans le texte de l'annonce.</div></li>`}
 ${r.source.courtier ? `<li><span class="dot g"></span><div>Publiée par un courtier immobilier, encadré par l'${lienExt(L_OACIQ, "OACIQ")}.</div></li>` : ""}
 ${r.prix && r.moy ? `<li><span class="dot i"></span><div>Loyer médian SCHL ici : ${m0(r.moy)}.</div></li>` : ""}</ul>
-${r.exemple ? `<button class="btn" data-verif="${i}">Vérifier</button>` : `<div class="grid2"><a class="btn ghost lienbouton" href="${urlWeb(r.url) ? esc(r.url) : "#"}" target="_blank" rel="noopener">Ouvrir</a><button class="btn" data-verif="${i}">Vérifier</button></div>`}
+${
+  r.exemple
+    ? `<button class="btn" data-verif="${i}">Vérifier</button>`
+    : `<div class="grid2"><a class="btn ghost lienbouton" href="${urlWeb(r.url) ? esc(r.url) : "#"}" target="_blank" rel="noopener">Ouvrir</a><button class="btn" data-verif="${i}">Vérifier</button></div>
+<div class="grid2"><button type="button" class="lienbtn" data-ecrire="${i}">Copier un message</button><button type="button" class="lienbtn" data-loue="${i}">Déjà loué</button></div>`
+}
 </div></article>`;
 }
 
@@ -50,7 +55,7 @@ ${[
 export function vueTrouver(F, back) {
   const f = F.filtre || (F.filtre = { ville: villeDefaut(), ch: "", max: "" });
   return `${top(back, "Trouver")}
-<h2>Trouver un logement</h2>
+<h2>${F.suivant ? "Dommage. On cherche le suivant." : "Trouver un logement"}</h2>
 <p class="soft">L'app cherche les annonces récentes sur Kijiji, Centris, Kangalou et d'autres sites, retire celles hors budget et signale ce qui cloche.</p>
 <form class="card" id="f-tr" novalidate>
 <div class="grid2"><label>Ville<select id="t-ville">${Object.keys(etat.loyers)

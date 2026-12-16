@@ -29,6 +29,8 @@ import { vueTrouver } from "../trouver/ecrans.js";
 import { esc, money, top, yn } from "../utils/dom.js";
 import { dateId } from "../utils/texte.js";
 import { blocInstallo } from "../installo/passerelle.js";
+import { blocSuivi, vueAttenteCles, vueConstats, vueFilmer, vueVisite } from "../suivi/ecrans.js";
+import { vueDepart, vueMonLogement, vueProbleme } from "../suivi/ecrans-bail.js";
 
 export const V = {
   bienvenue: () => `${top()}
@@ -120,6 +122,7 @@ ${etat.profil ? barreCompte() : ""}
 ${etat.profil && etat.profil.suspendu ? `<div class="verdict r" role="alert"><strong>Compte suspendu</strong><span>Tu peux encore consulter tes vérifications, mais plus en enregistrer de nouvelles.${CFG.support ? ` Pour en parler : <a href="mailto:${esc(CFG.support)}">${esc(CFG.support)}</a>.` : ""}</span></div>` : ""}
 ${blocAlertes()}
 ${CFG.message ? `<div class="card invite" role="status"><p>${esc(CFG.message)}</p></div>` : ""}
+${etat.profil ? blocSuivi() : ""}
 <h1>Que veux-tu faire ?</h1>
 <div class="choix-accueil">
 <button class="btn" data-go="trouver" id="nouvT">Trouver un logement<small>Selon ta ville, tes chambres et ton budget</small></button>
@@ -196,7 +199,14 @@ ${boutonSignaler(etat.fiche)}
   attente: () =>
     `${top("accueil", "Signaler")}<h2>Ta pièce est en vérification</h2><p class="soft">Tu pourras signaler des annonces dès que ton identité sera confirmée. En attendant, préviens Facebook Marketplace ou Kijiji directement.</p><button class="btn" data-go="accueil">Retour à l'accueil</button>`,
 
-  proprio: () => vueProprio(etat.fiche, "resultat"),
+  proprio: () => vueProprio(etat.fiche, etat.fiche.retourProprio || "resultat"),
+  visite: () => vueVisite(),
+  attenteCles: () => vueAttenteCles(),
+  filmer: () => vueFilmer(),
+  constats: () => vueConstats(),
+  monLogement: () => vueMonLogement(),
+  probleme: () => vueProbleme(),
+  depart: () => vueDepart(),
   budget: () => vueBudget(etat.fiche, "accueil"),
   trouver: () => vueTrouver(etat.fiche, "accueil"),
   confidentialite: () =>
