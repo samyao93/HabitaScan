@@ -5,17 +5,16 @@ import { MES } from "../mesure/mesure.js";
 import { go } from "../navigation/routeur.js";
 import { $, app, err } from "../utils/dom.js";
 import { aujourdhui } from "../utils/texte.js";
-import { chercherDefauts } from "./analyse.js";
 import { ECHEC, ajout, dire, id } from "./commun.js";
-import { garderPhoto, noterSuivi, viderPhotos } from "./donnees.js";
+import { noterSuivi } from "./donnees.js";
 import { suiviCourant, verifSuivie } from "./ecrans.js";
 import { donnerFichier } from "./fichiers.js";
 import { lierDepart, lierMonLogement, lierProbleme } from "./liaisons-bail.js";
 import { lierAccuse, lierEnvoyer } from "./liaisons-envoi.js";
+import { lierFilmer } from "./liaisons-filmer.js";
 import { protegerStockage } from "./protection.js";
 import { lierSauvegarde } from "./ecrans-sauvegarde.js";
 import { criteresSuivants, plusJours, rappelAgenda } from "./regles.js";
-import { imagePhoto, imagesVideo } from "./video.js";
 
 /* Après la visite */
 function lierVisite() {
@@ -90,8 +89,8 @@ function lierAttente() {
           [
             rappelAgenda(
               suiviCourant().cles,
-              "Filmer mon logement avant de déballer",
-              "Ouvre HabitaScan et fais une vidéo de chaque pièce : https://habitascan.vercel.app/app",
+              "Faire l'état des lieux avant de déballer",
+              "Ouvre HabitaScan et montre chaque pièce, en vidéo ou en photos : https://habitascan.vercel.app/app",
               id(),
             ),
           ],
@@ -99,79 +98,6 @@ function lierAttente() {
         ),
         "rappel-cles.ics",
       );
-}
-
-/* Vidéo ou photos, puis recherche des défauts */
-function lierFilmer() {
-  if (!$("#s-video")) return;
-  let vues = [];
-  const lire = async (travail) => {
-    err("");
-    $("#s-choix").hidden = true;
-    try {
-      vues = await travail();
-      dire("#s-etat", vues.length > 1 ? `${vues.length} images prêtes.` : "1 image prête.");
-      if ($("#s-choix")) {
-        $("#s-choix").hidden = false;
-        $("#s-choix").scrollIntoView({ block: "center" });
-      }
-    } catch (e) {
-      dire("#s-etat", "");
-      err("Ce fichier n'a pas pu être lu ici. Essaie avec des photos.");
-    }
-  };
-  $("#s-video").onchange = (e) => {
-    const f = e.target.files[0];
-    if (f)
-      lire(() => {
-        dire("#s-etat", "Lecture de la vidéo…");
-        return imagesVideo(f, (i, n) => dire("#s-etat", `Lecture de la vidéo : ${i} / ${n}`));
-      });
-  };
-  $("#s-photos").onchange = (e) => {
-    const F = [...e.target.files].slice(0, 24);
-    if (F.length)
-      lire(async () => {
-        dire("#s-etat", "Lecture des photos…");
-        const L = [];
-        for (const f of F) L.push({ quand: "", image: await imagePhoto(f) });
-        return L;
-      });
-  };
-  const ranger = async (constats, manque) => {
-    const s = id();
-    await viderPhotos(s);
-    const C = [];
-    for (const { vue, ...c } of constats) C.push({ ...c, photo: await garderPhoto(s, vue) });
-    if (!noterSuivi(s, { constats: C, manque, filmeLe: new Date().toISOString(), valideLe: null }))
-      throw new Error("stockage");
-    go("constats");
-  };
-  $("#s-main").onclick = () => ranger([], 0).catch(() => err(ECHEC));
-  const ia = $("#s-ia");
-  if (ia)
-    ia.onclick = async () => {
-      ia.disabled = true;
-      err("");
-      dire("#s-etat", "Recherche des défauts…");
-      try {
-        const r = await chercherDefauts(vues, (i, n) => dire("#s-etat", `Recherche des défauts : ${i} / ${n} images`));
-        if (!$("#s-ia")) return; // la personne a quitté l'écran
-        await ranger(r.constats, r.manque);
-        MES.noter("etat_des_lieux_ia");
-      } catch (x) {
-        if (!$("#s-ia")) return;
-        ia.disabled = false;
-        dire("#s-etat", "");
-        err(
-          x && x.message === "quota"
-            ? "Tu as atteint la limite d'analyses pour aujourd'hui. Note les défauts toi-même, ou réessaie demain."
-            : x && x.message === "ia"
-              ? "L'analyse n'a pas fonctionné. Réessaie, ou note les défauts toi-même."
-              : ECHEC,
-        );
-      }
-    };
 }
 
 function lierConstats() {

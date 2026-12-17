@@ -60,6 +60,14 @@ export function momentsVideo(duree, max = 24) {
   return Array.from({ length: n }, (_, i) => Math.round(((i + 0.5) * duree * 10) / n) / 10);
 }
 
+/** Vidéo et photos réunies, `max` images en tout : les photos choisies d'abord (16 au plus s'il y a une vidéo), puis la
+    vidéo, répartie du début à la fin. */
+export function reunirVues(video, photos, max = 24) {
+  const P = photos.slice(0, video.length ? 16 : max),
+    n = Math.min(video.length, max - P.length);
+  return [...Array.from({ length: n }, (_, i) => video[Math.floor(((i + 0.5) * video.length) / n)]), ...P];
+}
+
 export const minutes = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
 const mots = (t) =>

@@ -5,7 +5,7 @@ import { courtCh } from "../prix/reference.js";
 import { HIS } from "./api.js";
 import { REGLE_PAIEMENT } from "../memoire/contacts.js";
 import { TRAVAUX } from "../renovation/regles.js";
-import { lienSuivi } from "../suivi/ecrans.js";
+import { blocSuivi, lienSuivi } from "../suivi/ecrans.js";
 import { esc, money, top } from "../utils/dom.js";
 import { lienExt } from "../utils/liens.js";
 import { dateCourte, dateLongue, formatLicence, nettoyerHTML } from "../utils/texte.js";
@@ -58,13 +58,7 @@ const ligneVerif = (
 ) => `<button type="button" class="hrow" data-verif="${esc(x.id)}" aria-label="Voir le détail : ${titreVerif(x).replace(/<[^>]+>/g, "")}">
 <span class="hdot ${x.c}"></span><span class="hmain"><b>${titreVerif(x)}</b><small>${sousTitreVerif(x)}</small></span>${alertesActives() && alerteDe(x.id) ? `<span class="tag r">Signalée</span>` : `<span class="tag ${x.c}">${(TAG_VERDICT[x.module] || TAG_VERDICT.logement)[x.c] || ""}</span>`}<span class="chev" aria-hidden="true">›</span></button>`;
 
-/* Carte d'accueil : les 3 dernières, cliquables */
-export function blocHistorique() {
-  const L = HIS.liste();
-  return `<div class="card"><div class="card-tete"><h2>Mes vérifications</h2>${L.length ? `<button type="button" class="lienbtn" data-go="historique">Tout voir${L.length > 3 ? ` (${L.length})` : ""}</button>` : ""}</div>
-${L.length ? `<div class="hlist">${L.slice(0, 3).map(ligneVerif).join("")}</div>` : `<div class="vide"><p><b>Aucune vérification pour l'instant.</b></p><p class="soft">Chaque annonce que tu vérifies est gardée ici, avec son résultat complet.</p></div>`}</div>`;
-}
-
+/** Onglet « Logements » : le logement suivi, puis toutes les vérifications. */
 export function vueHistorique() {
   const L = HIS.liste(),
     f = etat.fiche.hfiltre || "tout";
@@ -73,7 +67,8 @@ export function vueHistorique() {
   const V = L.filter((x) => f === "tout" || (f === "reno" ? x.module === "reno" : x.module !== "reno"));
   const o = (k, t, n) =>
     `<button type="button" data-hfiltre="${k}" aria-pressed="${f === k}">${t} <span class="num">${n}</span></button>`;
-  return `${top("accueil", "Mes vérifications")}
+  return `${top(null, "Mes logements")}
+${blocSuivi()}
 <h1>Mes vérifications</h1><p class="soft">Touche une vérification pour revoir son résultat complet.</p>
 ${
   L.length

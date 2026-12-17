@@ -14,6 +14,7 @@ import { lierAnalyseIA } from "../ia/liaisons.js";
 import { lierIdentite, lierIdentiteLecture } from "../identite/liaisons.js";
 import { mesurerVue } from "../mesure/mesure.js";
 import { V } from "./ecrans.js";
+import { afficherMenu, garderRetour } from "./menu.js";
 import { lierProprio } from "../proprietaire/liaisons.js";
 import { lierEcranReno, lierEcranRenoResultat, lireReno } from "../renovation/liaisons.js";
 import { lierBoutonSignaler, lierSignalement } from "../signalements/liaisons.js";
@@ -35,6 +36,8 @@ export function go(v) {
   try {
     window.hsTheme && hsTheme.appliquer();
   } catch (e) {}
+  afficherMenu(v, go);
+  garderRetour(v);
   window.scrollTo(0, 0);
   lierEcran(v);
 }

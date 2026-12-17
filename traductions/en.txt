@@ -1479,6 +1479,9 @@ y: ["Caution", "Nothing alarming, but keep the rule: visit first, and pay only w
 "Unusual element")}</b>: "${esc(x.extrait)}"
 
 == src/historique/ecrans.js
+${top(null, "Mes logements")}
+${top(null, "My homes")}
+
 r: "Ne paie pas",
 r: "Don't pay",
 
@@ -1529,18 +1532,6 @@ money(+x.prix) + "/month"
 
 aria-label="Voir le détail : ${
 aria-label="See details: ${
-
-<h2>Mes vérifications</h2>
-<h2>My checks</h2>
-
-class="lienbtn" data-go="historique">Tout voir
-class="lienbtn" data-go="historique">See all
-
-<p><b>Aucune vérification pour l'instant.</b></p><p class="soft">Chaque annonce que tu vérifies est gardée ici, avec son résultat complet.</p>
-<p><b>No checks yet.</b></p><p class="soft">Each listing you check is kept here, with its full result.</p>
-
-${top("accueil", "Mes vérifications")}
-${top("accueil", "My checks")}
 
 <h1>Mes vérifications</h1><p class="soft">Touche une vérification pour revoir son résultat complet.</p>
 <h1>My checks</h1><p class="soft">Tap a check to see its full result again.</p>
@@ -2509,14 +2500,50 @@ Bail au 1<sup>er</sup> juillet ? Réserver le pack 1<sup>er</sup> juillet
 Lease starting July 1st? Book the July 1st pack
 
 == src/suivi/ecrans.js
-Une vidéo difficile à contester
-A video that is hard to dispute
+Une preuve difficile à contester
+Evidence that is hard to dispute
 
-Commence à la porte</b> : montre le numéro et les clés, et dis la date à voix haute.
-Start at the door</b>: show the number and the keys, and say the date out loud.
+Commence à la porte</b> : montre le numéro et les clés. En vidéo, dis aussi la date à voix haute.
+Start at the door</b>: show the number and the keys. On video, also say the date out loud.
 
-Filme en une seule fois</b>, sans couper, avant d'apporter tes meubles.
-Film in one take</b>, without cutting, before bringing in your furniture.
+Fais tout le même jour</b>, avant d'apporter tes meubles. Si tu filmes, ne coupe pas la vidéo.
+Do it all on the same day</b>, before bringing in your furniture. If you film, don't cut the video.
+
+"Rien à faire d'ici là."
+"Nothing to do until then."
+
+"Fais ton état des lieux"
+"Do your move-in report"
+
+"Avant de déballer, en vidéo, en photos ou les deux."
+"Before unpacking: video, photos or both."
+
+"Commencer"
+"Start"
+
+>Faire l'état des lieux<small>En vidéo ou en photos, avant de déballer
+>Do the move-in report<small>On video or in photos, before unpacking
+
+Le jour où on te remet les clés, tu fais l'état des lieux : une vidéo ou des photos du logement avant de déballer, avec le propriétaire si possible. Rien à faire avant.
+The day you are handed the keys, you do the move-in report: a video or photos of the home before unpacking, with the landlord if possible. Nothing to do before then.
+
+<h2>Montre ton logement avant de déballer</h2>
+<h2>Show your home before unpacking</h2>
+
+Fais-le le jour des clés, en vidéo, en photos ou les deux. Cinq minutes suffisent.
+Do it on the day you get the keys: video, photos or both. Five minutes is enough.
+
+<b>Vidéo</b><span>Une seule, en marchant doucement</span>
+<b>Video</b><span>Just one, walking slowly</span>
+
+<b>Photos</b><span>Chaque pièce, puis chaque défaut</span>
+<b>Photos</b><span>Each room, then each defect</span>
+
+Le plus solide : les deux.</b> La vidéo montre tout le logement, les photos montrent les défauts de près. Garde les originaux dans ta galerie.
+Strongest: both.</b> The video shows the whole home, the photos show defects up close. Keep the originals in your gallery.
+
+Tes photos et des images tirées de ta vidéo (24 en tout, au plus) sont envoyées à Anthropic, aux États-Unis, pour repérer les défauts visibles, puis oubliées par HabitaScan. La vidéo, elle, ne quitte pas ton téléphone.
+Your photos and images taken from your video (24 in total, at most) are sent to Anthropic, in the United States, to spot visible defects, then forgotten by HabitaScan. The video itself never leaves your phone.
 
 Fais-le avec le propriétaire</b>, ou avec un témoin qui ne vivra pas avec toi.
 Do it with the landlord</b>, or with a witness who won't be living with you.
@@ -2554,20 +2581,8 @@ Back to home
 `Clés le ${jourCles(s.cles)}`
 `Keys on ${jourCles(s.cles)}`
 
-"Rien à filmer d'ici là."
-"Nothing to film until then."
-
 "Voir ce qui reste à faire"
 "See what's left to do"
-
-"Filme avant de déballer"
-"Film before you unpack"
-
-"Une seule vidéo, en marchant."
-"Just one video, while walking."
-
-"Faire l'état des lieux"
-"Do the move-in report"
 
 "Ton état des lieux n'est pas fini"
 "Your move-in report isn't finished"
@@ -2665,12 +2680,6 @@ Add a reminder to my calendar
 J'ai reçu mes clés plus tôt
 I got my keys early
 
->Faire l'état des lieux<small>Une vidéo du logement, avant de déballer
->Do the move-in report<small>A video of the place, before you unpack
-
-Le jour où on te remet les clés, tu fais l'état des lieux : une vidéo du logement avant de déballer, avec le propriétaire si possible. Rien à filmer avant.
-On the day you are handed the keys, you do the move-in report: a video of the place before you unpack, with the landlord if possible. Nothing to film before then.
-
 <h2>D'ici là</h2>
 <h2>Until then</h2>
 
@@ -2713,29 +2722,11 @@ Haven't signed yet? Close the app: you'll find this step again on the home scree
 "État des lieux"
 "Move-in report"
 
-<h2>Filme avant de déballer</h2>
-<h2>Film before you unpack</h2>
-
-Fais-le le jour des clés. Une seule vidéo, en marchant doucement dans chaque pièce : deux ou trois minutes suffisent.
-Do it on the day you get the keys. Just one video, walking slowly through each room: two or three minutes is enough.
-
-Choisir ou filmer une vidéo
-Choose or film a video
-
-Filme avec l'appareil photo de ton téléphone, puis choisis la vidéo ici : elle reste dans ta galerie.
-Film with your phone's camera, then choose the video here: it stays in your gallery.
-
-Ou choisir des photos
-Or choose photos
-
 Allume les lumières et ouvre les armoires. Évite les visages et les papiers personnels.
 Turn on the lights and open the cupboards. Avoid faces and personal papers.
 
 Chercher les défauts avec l'IA ?
 Look for defects with AI?
-
-Les images tirées de ta vidéo (24 au plus) sont envoyées à Anthropic, aux États-Unis, pour repérer les défauts visibles, puis oubliées par HabitaScan. La vidéo, elle, ne quitte pas ton téléphone.
-Images taken from your video (24 at most) are sent to Anthropic, in the United States, to spot visible defects, then forgotten by HabitaScan. The video itself never leaves your phone.
 
 Chercher les défauts</button>
 Look for defects</button>
@@ -2912,44 +2903,14 @@ I returned the keys
 
 
 == src/suivi/liaisons.js
+"Faire l'état des lieux avant de déballer"
+"Do the move-in report before unpacking"
+
+"Ouvre HabitaScan et montre chaque pièce, en vidéo ou en photos : https
+"Open HabitaScan and show every room, on video or in photos: https
+
 "Choisis la date."
 "Choose the date."
-
-"Filmer mon logement avant de déballer"
-"Film my place before unpacking"
-
-"Ouvre HabitaScan et fais une vidéo de chaque pièce : https
-"Open HabitaScan and make a video of each room: https
-
-"Ce fichier n'a pas pu être lu ici. Essaie avec des photos."
-"This file could not be read here. Try with photos."
-
-`${vues.length} images prêtes.`
-`${vues.length} images ready.`
-
-"1 image prête."
-"1 image ready."
-
-"Lecture de la vidéo…"
-"Reading the video…"
-
-`Lecture de la vidéo : ${i} / ${n}`
-`Reading the video: ${i} / ${n}`
-
-"Lecture des photos…"
-"Reading the photos…"
-
-"Recherche des défauts…"
-"Looking for defects…"
-
-`Recherche des défauts : ${i} / ${n} images`
-`Looking for defects: ${i} / ${n} images`
-
-"Tu as atteint la limite d'analyses pour aujourd'hui. Note les défauts toi-même, ou réessaie demain."
-"You've reached today's analysis limit. Note the defects yourself, or try again tomorrow."
-
-"L'analyse n'a pas fonctionné. Réessaie, ou note les défauts toi-même."
-"The analysis didn't work. Try again, or note the defects yourself."
 
 
 == src/suivi/liaisons-bail.js
@@ -2987,6 +2948,9 @@ I returned the keys
 
 
 == src/suivi/fichiers.js
+"Constaté le"
+"Recorded on"
+
 "Pour vérifier la date d'enregistrement de ce fichier et qu'il n'a pas été modifié : habitascan.vercel.app/preuve"
 "To check when this file was registered and that it has not been modified: habitascan.vercel.app/proof"
 
@@ -2995,9 +2959,6 @@ I returned the keys
 
 "État des lieux d'arrivée"
 "Move-in condition report"
-
-"Filmé le"
-"Filmed on"
 
 "Relu par le locataire le"
 "Reviewed by the tenant on"
@@ -3031,6 +2992,12 @@ I returned the keys
 
 
 == src/suivi/ecrans-envoi.js
+Garde la vidéo et les photos originales</b> dans ta galerie et dans une sauvegarde.
+Keep the original video and photos</b> in your gallery and in a backup.
+
+Revois ta vidéo et tes photos d'arrivée</b>, et celles de l'annonce ou de la visite.
+Look again at your move-in video and photos</b>, and those from the listing or the visit.
+
 "Trois choses à faire"
 "Three things to do"
 
@@ -3118,17 +3085,11 @@ To make your evidence strong
 Demande une réponse.</b> Même un simple « bien reçu » aide beaucoup.
 Ask for a reply.</b> Even a simple "received" helps a lot.
 
-Garde la vidéo originale</b> dans ta galerie et dans une sauvegarde.
-Keep the original video</b> in your gallery and in a backup.
-
 Pour un défaut grave</b> (moisissure, fuite, chauffage), envoie aussi une lettre recommandée.
 For a serious defect</b> (mould, leak, heating), also send a registered letter.
 
 Les preuves à réunir
 Evidence to gather
-
-Revois ta vidéo d'arrivée</b> et les photos de l'annonce ou de la visite.
-Go back over your move-in video</b> and the photos from the listing or the visit.
 
 Cherche des signes d'ancienneté</b> : rouille, calcaire, bois gonflé, peinture par-dessus.
 Look for signs of age</b>: rust, limescale, swollen wood, paint over the top.
@@ -3221,6 +3182,9 @@ Back to my file
 
 
 == src/suivi/loi.js
+Pourquoi le faire : la loi
+Why do it: the law
+
 "Combien de temps as-tu ?"
 "How long do you have?"
 
@@ -3271,9 +3235,6 @@ What the date does not prove:</b> it shows the PDF existed that day, not who cau
 
 Ceci n'est pas un avis juridique.
 This is not legal advice.
-
-Pourquoi filmer : la loi
-Why film: the law
 
 Sans preuve, le logement est présumé en bon état.</b> Au départ, on pourrait te reprocher un défaut qui était déjà là.
 Without evidence, the place is presumed to be in good condition.</b> When you leave, you could be blamed for a defect that was already there.
@@ -3387,3 +3348,68 @@ Off. Your file exists only on this phone.
 == src/suivi/sceau.js
 "https://habitascan.vercel.app/preuve"
 "https://habitascan.vercel.app/proof"
+== src/suivi/liaisons-filmer.js
+"Cette vidéo demande un petit module qui n'a pas pu se télécharger. Vérifie ta connexion, puis réessaie."
+"This video needs a small module that could not be downloaded. Check your connection, then try again."
+
+"Lecture de la vidéo…"
+"Reading the video…"
+
+`Lecture de la vidéo : ${i} / ${n}`
+`Reading the video: ${i} / ${n}`
+
+"Lecture des photos…"
+"Reading the photos…"
+
+"Recherche des défauts…"
+"Looking for defects…"
+
+`Recherche des défauts : ${i} / ${n} images`
+`Looking for defects: ${i} / ${n} images`
+
+"Tu as atteint la limite d'analyses pour aujourd'hui. Note les défauts toi-même, ou réessaie demain."
+"You've reached today's analysis limit. Note the defects yourself, or try again tomorrow."
+
+"L'analyse n'a pas fonctionné. Réessaie, ou note les défauts toi-même."
+"The analysis didn't work. Try again, or note the defects yourself."
+
+"type inconnu"
+"unknown type"
+
+ Mo`
+ MB`
+
+`Vidéo et photos prêtes : ${vues.length} images.`
+`Video and photos ready: ${vues.length} images.`
+
+"Vidéo prête. Tu peux aussi ajouter des photos des défauts."
+"Video ready. You can also add photos of the defects."
+
+`Les ${vues.length} premières photos sont prêtes.`
+`The first ${vues.length} photos are ready.`
+
+`${vues.length} photos prêtes. Tu peux en ajouter d'autres.`
+`${vues.length} photos ready. You can add more.`
+
+"1 photo prête. Tu peux en ajouter d'autres."
+"1 photo ready. You can add more."
+
+Cette vidéo n'a pas pu être lue. Filme de nouveau en qualité normale (1080p), ou prends des photos. Détail :
+This video could not be read. Film again in normal quality (1080p), or take photos. Detail:
+
+"Une de ces photos n'a pas pu être lue. Choisis-en d'autres."
+"One of these photos could not be read. Choose others."
+
+
+== src/navigation/menu.js
+"Accueil"
+"Home"
+
+"Vérifier"
+"Check"
+
+"Logements"
+"My homes"
+
+"Compte"
+"Account"

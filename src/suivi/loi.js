@@ -17,7 +17,7 @@ ${point("<b>Un défaut trouvé plus tard ?</b> Écris au propriétaire tout de s
   ) +
   pli(
     "loi",
-    "Pourquoi filmer : la loi",
+    "Pourquoi le faire : la loi",
     `<ul class="reasons">
 ${point("<b>Sans preuve, le logement est présumé en bon état.</b> Au départ, on pourrait te reprocher un défaut qui était déjà là.")}
 ${point("<b>Ta description et tes photos comptent.</b> La loi accepte celles faites par le locataire ou le propriétaire.")}
