@@ -3149,8 +3149,8 @@ Back to my file
 
 
 == src/suivi/loi.js
-Pourquoi cette vidéo ? Ce que dit la loi
-Why this video? What the law says
+Pourquoi filmer : la loi
+Why film: the law
 
 Sans preuve, le logement est présumé en bon état.</b> Au départ, on pourrait te reprocher un défaut qui était déjà là.
 Without evidence, the place is presumed to be in good condition.</b> When you leave, you could be blamed for a defect that was already there.
