@@ -7,6 +7,8 @@ import { courtCh } from "../prix/reference.js";
 import { esc, money, top } from "../utils/dom.js";
 import { aujourdhui, dateId } from "../utils/texte.js";
 import { suivi, tousSuivis } from "./donnees.js";
+import { blocLoi } from "./loi.js";
+import { conseilInstaller } from "./protection.js";
 import { PIECES, aSuivre, etape, logementActuel, nomPiece } from "./regles.js";
 
 export const piece = (p) => nomPiece(p, document.documentElement.dataset.langue);
@@ -43,7 +45,9 @@ export function blocSuivi() {
         "Mon logement",
         s.envoyeLe
           ? "Ton état des lieux est gardé sur cet appareil."
-          : "Pense à envoyer ton état des lieux au propriétaire.",
+          : s.pdfLe
+            ? "Pense à envoyer ton état des lieux au propriétaire."
+            : "Garde ton PDF : ce dossier n'existe que sur ce téléphone.",
         "monLogement",
         "Ouvrir mon dossier",
       ],
@@ -107,6 +111,7 @@ export function vueVisite() {
 /** Logement obtenu, bail pas encore signé : rien sur les clés avant la signature. */
 const vueSignature = (x) => `${top("accueil", "Mon logement")}
 <h2>Bravo ! Avant de signer le bail</h2><p class="soft">${esc(nomLogement(x))}</p>
+${conseilInstaller()}
 <div class="card"><ul class="reasons">
 <li><span class="dot i"></span><div><b>Vérifie le propriétaire</b> avant de signer et de payer. <button type="button" class="lienbtn" id="s-proprio">Vérifier maintenant</button></div></li>
 <li><span class="dot i"></span><div><b>Fais écrire dans le bail les réparations promises</b>, avec une date, avant de signer.</div></li>
@@ -158,7 +163,8 @@ export function vueFilmer() {
 <button type="button" class="btn" id="s-ia">Chercher les défauts</button></div>`
       : ""
   }
-<button type="button" class="btn ghost" id="s-main">Noter les défauts moi-même</button></div>`;
+<button type="button" class="btn ghost" id="s-main">Noter les défauts moi-même</button></div>
+${blocLoi()}`;
 }
 
 const choixPiece = (id) =>

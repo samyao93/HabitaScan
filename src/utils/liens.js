@@ -14,6 +14,14 @@ export const L_RETRAIT_MTL = "https://montreal.ca/articles/confidentialite";
 
 export const L_1904 = "https://www.legisquebec.gouv.qc.ca/fr/document/lc/CCQ-1991#se:1904";
 
+/* État des lieux : preuve par description ou photographies */
+export const L_1890 = "https://www.legisquebec.gouv.qc.ca/fr/document/lc/CCQ-1991#se:1890";
+
+export const L_TAL_BAIL = "https://www.tal.gouv.qc.ca/sites/default/files/Ajustement-bail-logement.pdf";
+
+export const L_AUDIENCE =
+  "https://educaloi.qc.ca/capsules/se-preparer-pour-une-audience-au-tribunal-administratif-du-logement/";
+
 export const L_SCHL30 =
   "https://www.cmhc-schl.gc.ca/fr/consumers/renting-a-home/i-want-to-rent/things-to-consider-before-renting";
 

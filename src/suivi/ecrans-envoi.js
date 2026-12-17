@@ -3,6 +3,7 @@ import { etat } from "../etat.js";
 import { esc, top } from "../utils/dom.js";
 import { aujourdhui, jourLocal } from "../utils/texte.js";
 import { formConstat, jourCles, piece, suiviCourant } from "./ecrans.js";
+import { blocLoi } from "./loi.js";
 import { messageEnvoi, messageReponse } from "./messages.js";
 
 const langue = () => document.documentElement.dataset.langue;
@@ -41,7 +42,8 @@ export function vueEnvoyer() {
 <div class="card"><h2>Pour que ta preuve soit solide</h2><ul class="reasons">
 <li><span class="dot i"></span><div><b>Demande une réponse.</b> Même un simple « bien reçu » aide beaucoup.</div></li>
 <li><span class="dot i"></span><div><b>Garde la vidéo originale</b> dans ta galerie et dans une sauvegarde.</div></li>
-<li><span class="dot i"></span><div><b>Pour un défaut grave</b> (moisissure, fuite, chauffage), envoie aussi une lettre recommandée.</div></li></ul></div>`;
+<li><span class="dot i"></span><div><b>Pour un défaut grave</b> (moisissure, fuite, chauffage), envoie aussi une lettre recommandée.</div></li></ul></div>
+${blocLoi()}`;
 }
 
 const PREUVES = `<div class="card"><h2>Les preuves à réunir</h2><ul class="reasons">

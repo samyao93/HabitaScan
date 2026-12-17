@@ -29,6 +29,7 @@ export async function pdfDuSuivi(s, x) {
       ia
         ? "Les défauts ont été proposés par une IA à partir des images, puis relus par le locataire. Ils décrivent ce qui est visible, sans établir la cause."
         : "Les défauts ont été notés par le locataire. Ils décrivent ce qui est visible, sans établir la cause.",
+      "Code civil du Québec, article 1890 : l'état du logement peut être constaté par la description ou les photographies faites par les parties.",
       "Les dates sont celles du téléphone. Ce document n'est pas un avis juridique et ne remplace pas une inspection.",
     ],
     signatures: ["Signature du locataire et date", "Signature du propriétaire et date (facultatif)"],
