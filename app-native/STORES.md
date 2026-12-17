@@ -5,8 +5,8 @@ Identifiant de l'app : **`ca.habitascan.app`** (ne peut plus changer après la p
 
 ## 1. Avant de publier : 3 points bloquants
 
-1. **Politique de confidentialité incomplète.** Dans `src/legal/confidentialite.js`, le bloc `RESPONSABLE = {nom:"[Prénom Nom]", …}`
-   contient encore des crochets. Remplis-les (nom, titre, entreprise, courriel, adresse, date).
+1. **Adresse postale à ajouter.** L'entreprise (DatenControl) et le courriel sont remplis. Il manque une adresse postale publique
+   dans les conditions d'utilisation (console admin, `textes/conditions.md` et `src/legal/conditions.js`).
    Les deux stores exigent une politique réelle à une adresse publique : **https://habitascan.vercel.app/confidentialite**.
 2. **Accès pour les vérificateurs des stores.** Apple et Google testent l'app et doivent pouvoir se connecter.
    La connexion se fait par code reçu par courriel : ils ne peuvent pas recevoir ton courriel.

@@ -5,11 +5,8 @@ import { L_CAI, L_LOI, lienExt } from "../utils/liens.js";
 
 // Coordonnées à remplir avant la mise en ligne (Loi 25 : titre et coordonnées de la personne responsable).
 export const RESPONSABLE = {
-  nom: "[Prénom Nom]",
-  titre: "[titre]",
-  entreprise: "[nom de l'entreprise]",
+  entreprise: "DatenControl",
   courriel: "contact@envctor.com",
-  adresse: "[adresse postale]",
   vigueur: "19 novembre 2026",
 };
 
@@ -29,7 +26,7 @@ export function vueConfidentialite(back) {
 <li>Tu peux consulter, corriger ou supprimer tes renseignements en tout temps.</li></ul>
 <p class="hint">Voir aussi les ${lienConditions}.</p>
 <p class="hint">Cette politique respecte la ${lienExt(L_LOI, "Loi sur la protection des renseignements personnels dans le secteur privé")}, modifiée par la Loi 25. L'app s'adresse aux personnes de 14 ans et plus.</p></div>
-<div class="card"><h2>Personne responsable</h2><p>Responsable de la protection des renseignements personnels, HabitaScan<br>Courriel : ${R.courriel}</p>
+<div class="card"><h2>Personne responsable</h2><p>Responsable de la protection des renseignements personnels, ${R.entreprise} (HabitaScan)<br>Courriel : ${R.courriel}</p>
 <p class="hint">Écris-lui pour toute question, demande d'accès, de correction ou de suppression, ou pour porter plainte.</p></div>
 <div class="card"><h2>Ce que nous recueillons</h2>${t(
     [

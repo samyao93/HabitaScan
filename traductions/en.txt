@@ -3425,6 +3425,9 @@ This video could not be read. Film again in normal quality (1080p), or take phot
 
 
 == src/legal/apropos.js
+L'entreprise</h2><p>HabitaScan est exploité par <b>${RESPONSABLE.entreprise}</b>, au Québec.
+The company</h2><p>HabitaScan is operated by <b>${RESPONSABLE.entreprise}</b>, in Québec.
+
 "Qui sommes-nous"
 "About us"
 

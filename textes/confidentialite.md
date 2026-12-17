@@ -17,7 +17,7 @@ Cette politique respecte la [Loi sur la protection des renseignements personnels
 
 ## Personne responsable
 
-Responsable de la protection des renseignements personnels, HabitaScan
+Responsable de la protection des renseignements personnels, DatenControl (HabitaScan)
 Courriel : contact@envctor.com
 
 Écris-lui pour toute question, demande d'accès, de correction ou de suppression, ou pour porter plainte.
