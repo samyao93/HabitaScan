@@ -8,9 +8,9 @@ export const RESPONSABLE = {
   nom: "[Prénom Nom]",
   titre: "[titre]",
   entreprise: "[nom de l'entreprise]",
-  courriel: "[confidentialite@exemple.ca]",
+  courriel: "contact@envctor.com",
   adresse: "[adresse postale]",
-  vigueur: "[date de mise en ligne]",
+  vigueur: "19 novembre 2026",
 };
 
 export function vueConfidentialite(back) {
@@ -19,7 +19,7 @@ export function vueConfidentialite(back) {
     `<table class="tvilles"><thead><tr>${h.map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
   return `${top(back, "Confidentialité")}
 <h2>Politique de confidentialité</h2>
-<p class="hint">En vigueur le ${R.vigueur}.</p>
+<p class="hint">En vigueur le ${R.vigueur}. Mise à jour le 16 décembre 2026.</p>
 <div class="card"><h2>En bref</h2>
 <ul class="liste"><li>Nous recueillons le minimum : ton courriel ou ton numéro pour te connecter, et le résumé de tes vérifications pour ton historique.</li>
 <li>Le texte des annonces, tes conversations et tes captures d'écran sont lus <b>sur ton téléphone</b>. Si tu actives l'analyse intelligente, ils sont envoyés à Anthropic pour l'analyse. Nous ne les conservons jamais.</li>
@@ -29,7 +29,7 @@ export function vueConfidentialite(back) {
 <li>Tu peux consulter, corriger ou supprimer tes renseignements en tout temps.</li></ul>
 <p class="hint">Voir aussi les ${lienConditions}.</p>
 <p class="hint">Cette politique respecte la ${lienExt(L_LOI, "Loi sur la protection des renseignements personnels dans le secteur privé")}, modifiée par la Loi 25. L'app s'adresse aux personnes de 14 ans et plus.</p></div>
-<div class="card"><h2>Personne responsable</h2><p>${R.nom}, ${R.titre}, ${R.entreprise}<br>Courriel : ${R.courriel}<br>${R.adresse}</p>
+<div class="card"><h2>Personne responsable</h2><p>Responsable de la protection des renseignements personnels, HabitaScan<br>Courriel : ${R.courriel}</p>
 <p class="hint">Écris-lui pour toute question, demande d'accès, de correction ou de suppression, ou pour porter plainte.</p></div>
 <div class="card"><h2>Ce que nous recueillons</h2>${t(
     [
@@ -72,6 +72,10 @@ export function vueConfidentialite(back) {
         "Extraire les informations et repérer les signaux d'arnaque, surtout dans la conversation. Envoyés à Anthropic pour l'analyse, jamais conservés par HabitaScan",
       ],
       [
+        "État des lieux, seulement si tu touches « Chercher les défauts » : 24 images au plus, tirées de ta vidéo ou de tes photos",
+        "Proposer les défauts visibles, que tu relis ensuite. Envoyées à Anthropic pour l'analyse, jamais conservées par HabitaScan",
+      ],
+      [
         "Sauvegarde du suivi de logement, seulement si tu l'actives : réponses après la visite, dates, adresse, défauts, problèmes signalés ; photos des défauts et PDF seulement si tu le coches à part",
         "Retrouver ton dossier sur un autre téléphone. Aucun écran de la console ne les montre à notre équipe",
       ],
@@ -103,17 +107,17 @@ export function vueConfidentialite(back) {
         "Entreprise américaine : courriel et carte. HabitaScan ne voit jamais le numéro de carte",
       ],
       [
-        "Anthropic (analyse intelligente, si tu l'actives ; lecture de la pièce d'identité)",
-        "Entreprise américaine : captures et texte envoyés pour l'analyse ; photo de la pièce envoyée pour la lecture, sans copie conservée",
+        "Anthropic (analyse intelligente, si tu l'actives ; état des lieux, si tu le demandes ; lecture de la pièce d'identité)",
+        "Entreprise américaine : captures, texte et images du logement envoyés pour l'analyse ; photo de la pièce envoyée pour la lecture, sans copie conservée",
       ],
     ],
     ["Fournisseur", "Où et quoi"],
   )}
 <p class="hint">Avant de confier des renseignements hors du Québec, nous évaluons s'ils seront protégés adéquatement (art. 17 de la loi). Nous ne communiquons rien d'autre sans ton consentement, sauf dans les cas prévus par la loi.</p></div>
 <div class="card"><h2>Conservation et sécurité</h2>
-<ul class="liste"><li>Compte et historique : jusqu'à la suppression du compte, ou [24] mois sans connexion.</li>
-<li>Pièce d'identité : supprimée dès la vérification, au plus tard [30] jours après l'envoi.</li>
-<li>Signalements : [12] mois.</li>
+<ul class="liste"><li>Compte et historique : jusqu'à la suppression de ton compte.</li>
+<li>Pièce d'identité : supprimée après la vérification.</li>
+<li>Signalements : jusqu'à la suppression de ton compte.</li>
 <li>Sauvegarde du suivi : effacée dès que tu l'arrêtes dans Mon compte, ou avec ton compte. Empreintes de PDF : jusqu'à la suppression du compte ; leur date ne peut plus être vérifiée ensuite.</li>
 <li>Ville approximative de connexion : 90 jours au plus, 20 connexions au plus ; effacée dès que tu désactives la fonction.</li>
 <li>Échanges chiffrés (HTTPS) ; chaque utilisateur ne lit que ses propres renseignements.</li>
