@@ -156,6 +156,7 @@ Le client paie par carte sur une page Stripe ; HabitaScan ne voit jamais le num�
 4. Copie le lien (https://buy.stripe.com/…) et colle-le dans l'app : Espace admin > Montants > Paiement Stripe. Mets le même prix dans « Prix de la vérification approfondie ».
 5. Développeurs > Webhooks > Ajouter un point de terminaison : `https://oyiiaqyepihkawzkkjpi.supabase.co/functions/v1/stripe-webhook`, événement `checkout.session.completed`. Copie le « secret de signature » (whsec_…) et ajoute-le dans Supabase > Edge Functions > Secrets sous le nom `STRIPE_WEBHOOK_SECRET`.
 6. Les demandes payées apparaissent dans Espace admin > Demandes. Consulte le Registre foncier, puis choisis le verdict. Sans webhook, utilise « Marquer payée » après avoir vu le paiement dans Stripe.
+- **Essai** : un lien de test (`https://buy.stripe.com/test_…`) ne fonctionne que pour les comptes administrateurs. Les autres voient « Le paiement n'est pas encore ouvert ». Dans la console, la référence d'un faux paiement commence par `cs_test_`.
 7. Remboursement : fais-le dans Stripe (Paiements > Rembourser), puis « Marquer remboursée » dans l'app.
 
 ## 7d. Conditions, mesure d'usage, limites anti-abus, courriel

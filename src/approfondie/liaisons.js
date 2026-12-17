@@ -1,7 +1,7 @@
 /* Vérification complète : liaisons. */
 import { remplirAdminDemandes } from "../admin/remplissage.js";
 import { VAP } from "./api.js";
-import { STATUTS, VCFG, VERDICTS, htmlRapport, prixTxt } from "./rapport.js";
+import { STATUTS, VCFG, VERDICTS, htmlRapport, lienPaiement, prixTxt } from "./rapport.js";
 import { etat, nouveauF } from "../etat.js";
 import { MES } from "../mesure/mesure.js";
 import { go } from "../navigation/routeur.js";
@@ -24,7 +24,8 @@ function lierApprofondie(F) {
     if (A.lot && !/^\d{7,8}$/.test(A.lot))
       return err("Le numéro de lot a 7 chiffres, par exemple 1 234 567. Laisse vide si tu ne l'as pas.");
     if (!$("#va-ok").checked) return err("Coche la case pour continuer.");
-    if (!VAP.demo && !VCFG.lien) return err("Le paiement n'est pas encore ouvert. Réessaie bientôt.");
+    const lien = lienPaiement(VCFG.lien, etat.estAdmin);
+    if (!VAP.demo && !lien) return err("Le paiement n'est pas encore ouvert. Réessaie bientôt.");
     const b = $("#go");
     b.disabled = true;
     b.textContent = "Préparation du paiement…";
@@ -43,7 +44,7 @@ function lierApprofondie(F) {
         nouveauF({});
         return go("accueil");
       }
-      const u = new URL(VCFG.lien);
+      const u = new URL(lien);
       u.searchParams.set("client_reference_id", id);
       const c = VAP.courriel();
       if (c) u.searchParams.set("prefilled_email", c);

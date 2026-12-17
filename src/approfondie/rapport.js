@@ -4,6 +4,12 @@ import { esc } from "../utils/dom.js";
 /* styles déplacés dans app.css */
 export const VCFG = { prix: 30, delai: 24, lien: "" };
 
+/** Lien Stripe du mode test : aucun argent réel. */
+export const lienDeTest = (lien) => /\/test_/.test(lien);
+
+/** Lien à utiliser pour cette personne : un lien de test ne sert qu'aux administrateurs, "" pour les autres. */
+export const lienPaiement = (lien, admin) => (lienDeTest(lien) && !admin ? "" : lien);
+
 export const prixTxt = () => String(VCFG.prix).replace(".", ",") + " $";
 
 export const VERDICTS = {
