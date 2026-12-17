@@ -21,7 +21,7 @@ export function vuePageLegale(cle, titre, retour) {
   h = h
     .replace(/<h1>([\s\S]*?)<\/h1>/, "<h2>$1</h2>")
     .replace(
-      /<a href="\/(conditions|confidentialite)">([\s\S]*?)<\/a>/g,
+      /<a href="(?:https:\/\/habitascan\.vercel\.app)?\/(conditions|confidentialite)"[^>]*>([\s\S]*?)<\/a>/g,
       '<button type="button" class="lienbtn" data-go="$1">$2</button>',
     );
   if (document.documentElement.dataset.natif) h = h.replace(/href="\//g, 'href="https://habitascan.vercel.app/');

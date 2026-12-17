@@ -303,6 +303,9 @@ return `${top(retour, titre)}<div class="legal-app">
 return `${top(retour, titre)}<p class="lu" role="note">This page is only available in French for now. The French version is the official one.</p><div class="legal-app">
 
 == src/navigation/ecrans.js
+data-go="apropos">Qui sommes-nous
+data-go="apropos">About us
+
 Lien, adresse et contact (facultatif)
 Link, address and contact (optional)
 
@@ -609,8 +612,8 @@ vuePageLegale("confidentialite", "Privacy"
 vuePageLegale("conditions", "Conditions"
 vuePageLegale("conditions", "Terms"
 
-${top(etat.session ? "accueil" : "bienvenue", "Aide")}
-${top(etat.session ? "accueil" : "bienvenue", "Help")}
+${top(retourInfos(), "Aide")}
+${top(retourInfos(), "Help")}
 
 <h2>Tu as été victime ?</h2>
 <h2>Were you scammed?</h2>
@@ -1168,6 +1171,12 @@ ${code} = CA$${v}`
 ["VND", "Vietnamese dong"],
 
 == src/compte/ecrans.js
+<h2>À propos et aide</h2>
+<h2>About and help</h2>
+
+<h2>Réglages</h2>
+<h2>Settings</h2>
+
 "Mon compte"
 "My account"
 
@@ -3413,3 +3422,41 @@ This video could not be read. Film again in normal quality (1080p), or take phot
 
 "Compte"
 "Account"
+
+
+== src/legal/apropos.js
+"Qui sommes-nous"
+"About us"
+
+<h2>Vérifier avant de payer</h2>
+<h2>Check before you pay</h2>
+
+HabitaScan aide les personnes qui cherchent un logement au Québec à vérifier une annonce avant d'envoyer de l'argent : étudiants, nouveaux arrivants, familles.
+HabitaScan helps people looking for a home in Québec check a listing before sending money: students, newcomers, families.
+
+Nos engagements
+Our commitments
+
+Gratuit pour l'essentiel, sans publicité.</b> La vérification automatique, le message-filtre et le guide du propriétaire sont gratuits.
+Free for the essentials, no ads.</b> The automatic check, the filter message and the landlord guide are free.
+
+Ta vie privée d'abord.</b> Le partage de ta ville de connexion est désactivé tant que tu ne l'actives pas. Nous respectons la Loi 25.
+Your privacy first.</b> Sharing your login city is off until you turn it on. We comply with Québec's Law 25.
+
+Des sources publiques, citées.</b> Registre foncier, registre des entreprises, données de la SCHL et lois du Québec.
+Public sources, cited.</b> Land register, business register, CMHC data and Québec laws.
+
+Une garantie simple.</b> La vérification complète est livrée en ${VCFG.delai} h, sinon tu es remboursé.
+A simple guarantee.</b> The full check is delivered within ${VCFG.delai} h, or you get a refund.
+
+Aucun lien avec les annonceurs.</b> Nous ne représentons ni les propriétaires, ni les plateformes d'annonces.
+No ties to advertisers.</b> We represent neither landlords nor listing platforms.
+
+Ce que nous ne faisons pas
+What we don't do
+
+HabitaScan n'est ni un courtier immobilier, ni un cabinet d'avocats, ni une assurance. Nos vérifications aident à repérer les signes d'arnaque ; elles ne garantissent pas qu'une annonce est fiable.
+HabitaScan is not a real estate broker, a law firm or an insurer. Our checks help spot signs of a scam; they do not guarantee that a listing is reliable.
+
+Nous joindre : 
+Contact us: 

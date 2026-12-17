@@ -21,6 +21,15 @@ ${etat.profil && ["aucune", "refusee"].includes(etat.profil.identite_statut || "
 <button type="button" class="mrow" data-go="historique"><span>Mes vérifications</span><span class="soft num">${nbH}</span><span class="chev">›</span></button>
 ${ADM.estAdmin() ? `<button type="button" class="mrow" data-go="admin" id="nouvA"><span>Espace admin</span><span class="soft">Réservé</span><span class="chev">›</span></button>` : ""}
 </div>
+<h2>À propos et aide</h2>
+<div class="card menu">
+<button type="button" class="mrow" data-go="conditions"><span>Conditions d'utilisation</span><span class="chev">›</span></button>
+<button type="button" class="mrow" data-go="confidentialite"><span>Politique de confidentialité</span><span class="chev">›</span></button>
+<button type="button" class="mrow" data-go="victime"><span>J'ai été victime d'une arnaque</span><span class="chev">›</span></button>
+<button type="button" class="mrow" data-go="apropos"><span>Qui sommes-nous</span><span class="chev">›</span></button>
+${typeof CFG !== "undefined" && CFG.support ? `<a class="mrow" href="mailto:${esc(CFG.support)}" style="text-decoration:none"><span>Nous joindre</span><span class="soft">${esc(CFG.support)}</span><span class="chev">›</span></a>` : ""}
+</div>
+<h2>Réglages</h2>
 ${blocReglageAlertes()}
 ${reglageSauvegarde()}
 ${
@@ -31,13 +40,6 @@ ${
     : ""
 }
 ${IA_ADAPT.dispo ? `<div class="card"><label class="interrupteur"><span><b>Analyse intelligente</b><small>Comprend le sens des annonces et des conversations, pas seulement des mots. Le texte et les captures sont envoyés à Anthropic (États-Unis) pour l'analyse, puis oubliés. Désactivée tant que tu ne l'actives pas.</small></span><input type="checkbox" role="switch" id="ia-compte" ${iaActif() ? "checked" : ""}></label></div>` : ""}
-<div class="card menu">
-<button type="button" class="mrow" data-go="conditions"><span>Conditions d'utilisation</span><span class="chev">›</span></button>
-<button type="button" class="mrow" data-go="confidentialite"><span>Politique de confidentialité</span><span class="chev">›</span></button>
-<button type="button" class="mrow" data-go="victime"><span>J'ai été victime d'une arnaque</span><span class="chev">›</span></button>
-${typeof CFG !== "undefined" ? `<a class="mrow" href="/a-propos" style="text-decoration:none"><span>Qui sommes-nous</span><span class="chev">›</span></a>` : ""}
-${typeof CFG !== "undefined" && CFG.support ? `<a class="mrow" href="mailto:${esc(CFG.support)}" style="text-decoration:none"><span>Nous joindre</span><span class="soft">${esc(CFG.support)}</span><span class="chev">›</span></a>` : ""}
-</div>
 <button class="btn ghost" id="deco">Se déconnecter</button>
 <button type="button" class="lienbtn centre danger-txt" data-go="supprimer">Supprimer mon compte et mes données</button>`;
 }
