@@ -1,6 +1,6 @@
 # Conditions d'utilisation
 
-En vigueur le 19 novembre 2026. Mise à jour le 16 décembre 2026. HabitaScan est exploité par DatenControl, au Québec. Courriel : contact@envctor.com.
+En vigueur le 19 novembre 2026. Mise à jour le 17 décembre 2026. HabitaScan est exploité par DatenControl, au Québec. Courriel : contact@envctor.com. Téléphone : 418 740-3705.
 
 ## 1. Ce que fait HabitaScan
 
