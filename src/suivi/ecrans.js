@@ -160,7 +160,7 @@ export function vueFilmer() {
   if (suiviCourant().statut !== "eu") return perdu("accueil");
   return `${top("attenteCles", "État des lieux")}
 <h2>Filme avant de déballer</h2>
-<p class="soft">Une seule vidéo, en marchant doucement dans chaque pièce. Deux ou trois minutes suffisent.</p>
+<p class="soft">Fais-le le jour des clés. Une seule vidéo, en marchant doucement dans chaque pièce : deux ou trois minutes suffisent.</p>
 <div class="card"><label class="drop drop-grand"><b>Choisir ou filmer une vidéo</b><span>Filme avec l'appareil photo de ton téléphone, puis choisis la vidéo ici : elle reste dans ta galerie.</span><input type="file" accept="video/*" id="s-video"></label>
 <label class="drop">Ou choisir des photos<input type="file" accept="image/*" multiple id="s-photos"></label>
 <p class="hint">Allume les lumières et ouvre les armoires. Évite les visages et les papiers personnels.</p>

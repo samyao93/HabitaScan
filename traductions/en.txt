@@ -2716,8 +2716,8 @@ Haven't signed yet? Close the app: you'll find this step again on the home scree
 <h2>Filme avant de déballer</h2>
 <h2>Film before you unpack</h2>
 
-Une seule vidéo, en marchant doucement dans chaque pièce. Deux ou trois minutes suffisent.
-Just one video, walking slowly through each room. Two or three minutes is enough.
+Fais-le le jour des clés. Une seule vidéo, en marchant doucement dans chaque pièce : deux ou trois minutes suffisent.
+Do it on the day you get the keys. Just one video, walking slowly through each room: two or three minutes is enough.
 
 Choisir ou filmer une vidéo
 Choose or film a video
@@ -2988,7 +2988,7 @@ I returned the keys
 
 == src/suivi/fichiers.js
 "Pour vérifier la date d'enregistrement de ce fichier et qu'il n'a pas été modifié : habitascan.vercel.app/preuve"
-"To check when this file was registered and that it has not been modified: habitascan.vercel.app/preuve"
+"To check when this file was registered and that it has not been modified: habitascan.vercel.app/proof"
 
 "Code civil du Québec, article 1890 : l'état du logement peut être constaté par la description ou les photographies faites par les parties."
 "Civil Code of Québec, article 1890: the condition of the dwelling may be established by the descriptions or photographs made by the parties."
@@ -3221,6 +3221,27 @@ Back to my file
 
 
 == src/suivi/loi.js
+"Combien de temps as-tu ?"
+"How long do you have?"
+
+Le jour des clés, avant de déballer.</b> C'est là que ta preuve est la plus forte.
+The day you get the keys, before unpacking.</b> That's when your evidence is strongest.
+
+L'article 1890 ne fixe aucun nombre de jours.</b> Tu peux le faire plus tard, mais ce sera plus facile à contester : n'attends pas.
+Article 1890 sets no number of days.</b> You can do it later, but it will be easier to dispute: don't wait.
+
+Un défaut trouvé plus tard ?</b> Écris au propriétaire tout de suite, avec une photo. Pour un défaut important, la loi demande un délai raisonnable.
+Found a defect later?</b> Write to the landlord right away, with a photo. For a substantial defect, the law requires a reasonable time.
+
+"Code civil, article 1866"
+"Civil Code, article 1866"
+
+"Comités logement du Québec (RCLALQ), droits des locataires"
+"Tenants' rights coalition (RCLALQ), in French"
+
+"Le mieux : le jour des clés"
+"Ideally: the day you get the keys"
+
 "Photos acceptées, signature non exigée"
 "Photos accepted, signature not required"
 
@@ -3274,6 +3295,9 @@ The landlord's signature is not required</b> by this article. If they sign or re
 
 
 == src/utils/liens.js
+"https://www.legisquebec.gouv.qc.ca/fr/document/lc/CCQ-1991#se:1866"
+"https://www.legisquebec.gouv.qc.ca/en/document/cs/CCQ-1991#se:1866"
+
 "https://www.legisquebec.gouv.qc.ca/fr/document/lc/CCQ-1991#se:2804"
 "https://www.legisquebec.gouv.qc.ca/en/document/cs/CCQ-1991#se:2804"
 
@@ -3358,3 +3382,8 @@ Off. Your file exists only on this phone.
 
 "Mise à jour en cours…"
 "Updating…"
+
+
+== src/suivi/sceau.js
+"https://habitascan.vercel.app/preuve"
+"https://habitascan.vercel.app/proof"

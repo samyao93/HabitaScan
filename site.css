@@ -221,6 +221,8 @@ article li{margin-bottom:6px}
  .pied-grille{grid-template-columns:1fr 1fr}
 }
 @media (max-width:860px){header.nav nav a.cacher{display:none}header.nav nav{gap:16px}}
+@media (max-width:440px){header.nav .wrap{gap:8px;padding-inline:14px}header.nav nav{gap:8px;font-size:14px}header.nav .marque{font-size:16px;gap:7px}header.nav .marque img{width:28px;height:28px}header.nav .btn.sm{padding:9px 11px;font-size:13.5px;white-space:nowrap}}
+@media (max-width:379px){header.nav .marque{font-size:0;gap:0}header.nav .marque img{width:32px;height:32px}.hero .wrap>*{min-width:0}.hero .btn{white-space:normal;padding-inline:14px}}
 @media (max-width:640px){
  section{padding:64px 0}
  .g2,.g3,.g4,.tarifs{grid-template-columns:1fr}

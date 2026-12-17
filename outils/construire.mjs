@@ -23,6 +23,7 @@ export const FICHIERS_SITE = [
   "carte.js",
   "carte-secteurs.json",
   "preuve.html",
+  "proof.html",
   "preuve.js",
   "en.html",
   "confidentialite.html",
