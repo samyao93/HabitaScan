@@ -7,6 +7,7 @@ import { courtCh } from "../prix/reference.js";
 import { esc, money, top } from "../utils/dom.js";
 import { aujourdhui, dateId } from "../utils/texte.js";
 import { suivi, tousSuivis } from "./donnees.js";
+import { blocLoi } from "./loi.js";
 import { PIECES, aSuivre, etape, logementActuel, nomPiece } from "./regles.js";
 
 export const piece = (p) => nomPiece(p, document.documentElement.dataset.langue);
@@ -158,7 +159,8 @@ export function vueFilmer() {
 <button type="button" class="btn" id="s-ia">Chercher les défauts</button></div>`
       : ""
   }
-<button type="button" class="btn ghost" id="s-main">Noter les défauts moi-même</button></div>`;
+<button type="button" class="btn ghost" id="s-main">Noter les défauts moi-même</button></div>
+${blocLoi()}`;
 }
 
 const choixPiece = (id) =>

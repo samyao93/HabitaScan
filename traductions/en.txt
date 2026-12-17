@@ -2942,6 +2942,9 @@ I returned the keys
 
 
 == src/suivi/fichiers.js
+"Code civil du Québec, article 1890 : l'état du logement peut être constaté par la description ou les photographies faites par les parties."
+"Civil Code of Québec, article 1890: the condition of the dwelling may be established by the descriptions or photographs made by the parties."
+
 "État des lieux d'arrivée"
 "Move-in condition report"
 
@@ -3143,3 +3146,34 @@ Back to my file
 
 "Message copié."
 "Message copied."
+
+
+== src/suivi/loi.js
+Pourquoi cette vidéo ? Ce que dit la loi
+Why this video? What the law says
+
+Sans preuve, le logement est présumé en bon état.</b> Au départ, on pourrait te reprocher un défaut qui était déjà là.
+Without evidence, the place is presumed to be in good condition.</b> When you leave, you could be blamed for a defect that was already there.
+
+Ta description et tes photos comptent.</b> La loi accepte celles faites par le locataire ou le propriétaire.
+Your description and photos count.</b> The law accepts those made by the tenant or the landlord.
+
+La signature du propriétaire n'est pas exigée</b> par cet article. S'il signe ou répond à ton courriel, ta preuve est plus solide.
+The landlord's signature is not required</b> by this article. If they sign or reply to your email, your evidence is stronger.
+
+"Code civil du Québec, article 1890"
+"Civil Code of Québec, article 1890"
+
+"Tribunal administratif du logement, mention 53"
+"Rental tribunal (TAL), item 53 (in French)"
+
+"Éducaloi, les preuves à l'audience"
+"Éducaloi, evidence at the hearing"
+
+
+== src/utils/liens.js
+"https://www.legisquebec.gouv.qc.ca/fr/document/lc/CCQ-1991#se:1890"
+"https://www.legisquebec.gouv.qc.ca/en/document/cs/CCQ-1991#se:1890"
+
+"https://educaloi.qc.ca/capsules/se-preparer-pour-une-audience-au-tribunal-administratif-du-logement/"
+"https://educaloi.qc.ca/en/capsules/preparing-for-a-hearing-at-the-tribunal-administratif-du-logement/"
