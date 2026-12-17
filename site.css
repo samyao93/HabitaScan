@@ -268,3 +268,5 @@ article li{margin-bottom:6px}
 .carte-outils{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;margin:10px 0}
 .carte-outils label{font-size:15px;font-weight:600;display:flex;gap:8px;align-items:center}
 .carte-outils select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--ink)}
+
+.pdf-choix{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}label.btn{cursor:pointer}label.btn:has(+ .pdf-choix:focus-visible){outline:2px solid currentColor;outline-offset:3px}

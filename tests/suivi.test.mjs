@@ -175,3 +175,49 @@ test("dansSafari : avertit dans Safari, pas dans l'app installée ni dans Chrome
   assert.equal(f(iphone.replace("Version/18.0", "CriOS/130.0"), false), false);
   assert.equal(f(android, false), false);
 });
+
+test("fusionner : la version la plus récente gagne, une suppression ne revient pas", () => {
+  const f = (a, b) => simple(hs("fusionner")(a, b));
+  const d = (modifieLe, o = {}) => ({ modifieLe, ...o });
+  const r = f(
+    {
+      a: d("2027-07-02"),
+      b: d("2027-07-01"),
+      c: { statut: "eu" },
+      e: d("2027-07-01"),
+      g: d("2027-07-01", { cles: "x" }),
+    },
+    {
+      a: d("2027-07-01"),
+      b: d("2027-07-03"),
+      c: d("2027-07-01"),
+      h: d("2027-07-01"),
+      g: d("2027-07-02", { supprime: true }),
+    },
+  );
+  assert.deepEqual(r.envoyer.sort(), ["a", "e"]);
+  assert.equal(r.garder.a.modifieLe, "2027-07-02");
+  assert.equal(r.garder.b.modifieLe, "2027-07-03");
+  assert.equal(r.garder.c.modifieLe, "2027-07-01", "un ancien dossier sans date ne remplace pas celui du compte");
+  assert.ok(r.garder.h && r.garder.g.supprime);
+});
+
+test("messageEnvoi : la date du serveur est citée seulement si le PDF a été enregistré", () => {
+  const m = hs("messageEnvoi"),
+    o = { fait: "1er juillet 2027", constats: [], page: "https://habitascan.vercel.app/preuve" };
+  assert.ok(!m(o).includes("enregistré") && !m(o).includes("/preuve"));
+  assert.match(
+    m({ ...o, enregistre: "1 juillet 2027 à 10 h 32" }),
+    /enregistré par HabitaScan le 1 juillet 2027 à 10 h 32.*\/preuve/,
+  );
+});
+
+test("base : la date d'une preuve ne peut pas être choisie ni modifiée par l'app", () => {
+  const sql = readFileSync("supabase/schema.sql", "utf8");
+  assert.match(
+    sql,
+    /revoke all on table public\.preuves_etat from anon, authenticated;\s+grant select on table public\.preuves_etat/,
+  );
+  assert.ok(!/grant[^;]*(insert|update|delete)[^;]*preuves_etat/.test(sql));
+  assert.match(sql, /revoke execute on function public\.verifier_preuve\(text\) from public/);
+});

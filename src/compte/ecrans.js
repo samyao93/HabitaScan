@@ -7,6 +7,7 @@ import { LIEU } from "./lieu.js";
 import { etat } from "../etat.js";
 import { HIS } from "../historique/api.js";
 import { IA_ADAPT, iaActif } from "../ia/analyse.js";
+import { reglageSauvegarde } from "../suivi/ecrans-sauvegarde.js";
 import { esc, top } from "../utils/dom.js";
 
 /* Mon compte */
@@ -21,6 +22,7 @@ ${etat.profil && ["aucune", "refusee"].includes(etat.profil.identite_statut || "
 ${ADM.estAdmin() ? `<button type="button" class="mrow" data-go="admin" id="nouvA"><span>Espace admin</span><span class="soft">Réservé</span><span class="chev">›</span></button>` : ""}
 </div>
 ${blocReglageAlertes()}
+${reglageSauvegarde()}
 ${
   LIEU.dispo
     ? `<div class="card"><h2>Confidentialité</h2>

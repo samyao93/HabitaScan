@@ -1,7 +1,7 @@
 // Suppression d'un compte par un administrateur (console d'administration).
 // Réservé aux comptes de la table admins ; on ne peut supprimer ni son propre compte ni celui d'un autre admin.
 // Les lignes du compte partent avec lui (ON DELETE CASCADE). L'action est inscrite au journal d'administration.
-import { avantTraitement, clientServeur, estUuid, json } from "../_shared/commun.ts";
+import { avantTraitement, clientServeur, estUuid, json, viderStockage } from "../_shared/commun.ts";
 
 Deno.serve(async (req) => {
   const refus = avantTraitement(req);
@@ -26,10 +26,8 @@ Deno.serve(async (req) => {
   const { data: prof } = await admin.from("profiles").select("contact").eq("id", cible).maybeSingle();
   const { data: monProf } = await admin.from("profiles").select("contact").eq("id", moi).maybeSingle();
 
-  const { data: fichiers } = await admin.storage.from("pieces-identite").list(cible, { limit: 100 });
-  if (fichiers && fichiers.length) {
-    await admin.storage.from("pieces-identite").remove(fichiers.map((f) => `${cible}/${f.name}`));
-  }
+  await viderStockage(admin, "pieces-identite", cible);
+  if (!(await viderStockage(admin, "suivi-photos", cible))) return json(req, { error: "suppression" }, 500);
   const { error } = await admin.auth.admin.deleteUser(cible);
   if (error) return json(req, { error: "suppression" }, 500);
   await admin.from("admin_journal").insert({

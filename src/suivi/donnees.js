@@ -1,19 +1,30 @@
-/* Suivi d'un logement : tout reste sur l'appareil. Les textes dans localStorage, les photos dans IndexedDB,
-   rangés par compte. Rien n'est envoyé à HabitaScan ; le PDF est la copie à garder ailleurs. */
+/* Suivi d'un logement : la copie de l'appareil. Les textes dans localStorage, les photos dans IndexedDB, rangés par
+   compte. Rien n'est envoyé à HabitaScan, sauf si la personne active la sauvegarde (sauvegarde.js). */
 import { etat } from "../etat.js";
 import { LS } from "../utils/stockage.js";
 
 const cle = (nom) => `hs_${nom}_${(etat.profil && etat.profil.id) || "local"}`;
 
-export const tousSuivis = () => LS.get(cle("suivi")) || {};
+/* Liaisons avec la sauvegarde dans le compte (sauvegarde.js), sans dépendance dans l'autre sens. */
+const compte = { change() {}, photosEffacees() {}, photoAbsente: async () => null };
+export const brancher = (o) => Object.assign(compte, o);
+
+/** Tous les dossiers, y compris la trace de ceux qui ont été supprimés (identifiant et date seulement). */
+export const dossiersBruts = () => LS.get(cle("suivi")) || {};
+
+export const remplacerDossiers = (T) => LS.set(cle("suivi"), T);
+
+export const tousSuivis = () => Object.fromEntries(Object.entries(dossiersBruts()).filter(([, s]) => !s.supprime));
 
 export const suivi = (id) => tousSuivis()[id] || null;
 
 /** Crée ou complète le suivi d'une vérification. Renvoie false si l'appareil refuse d'enregistrer. */
 export function noterSuivi(id, champs) {
-  const T = tousSuivis();
-  T[id] = { ...(T[id] || { id }), ...champs };
-  LS.set(cle("suivi"), T);
+  const T = dossiersBruts(),
+    ancien = T[id] && !T[id].supprime ? T[id] : { id };
+  T[id] = { ...ancien, ...champs, modifieLe: new Date().toISOString() };
+  remplacerDossiers(T);
+  compte.change(id);
   return !!suivi(id);
 }
 
@@ -48,14 +59,17 @@ async function magasin(mode, travail) {
   }
 }
 
+/** Range une image (data URL) ou un PDF (Blob) sous cette clé. */
+export const rangerPhoto = (k, contenu) => magasin("readwrite", (m) => m.put(contenu, k));
+
 /** Garde une image (data URL) et renvoie sa clé. */
 export async function garderPhoto(suiviId, dataUrl) {
   const k = `${suiviId}/${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
-  await magasin("readwrite", (m) => m.put(dataUrl, k));
+  await rangerPhoto(k, dataUrl);
   return k;
 }
 
-export async function lirePhoto(k) {
+export async function lirePhotoLocale(k) {
   if (!k) return null;
   try {
     return (await magasin("readonly", (m) => m.get(k))) || null;
@@ -64,7 +78,11 @@ export async function lirePhoto(k) {
   }
 }
 
+/** Lit une photo sur l'appareil, sinon dans la sauvegarde du compte. */
+export const lirePhoto = async (k) => (k ? (await lirePhotoLocale(k)) || (await compte.photoAbsente(k)) : null);
+
 async function effacerPhotos(suiviId) {
+  compte.photosEffacees(suiviId);
   try {
     await magasin("readwrite", (m) => m.delete(IDBKeyRange.bound(suiviId + "/", suiviId + "/￿")));
   } catch (e) {}
@@ -73,12 +91,13 @@ async function effacerPhotos(suiviId) {
 /** Efface les photos d'un suivi qui ne servent plus (avant un nouveau tour du logement). */
 export const viderPhotos = effacerPhotos;
 
-/** Supprime un dossier et ses photos de l'appareil. */
+/** Supprime un dossier et ses photos. La trace évite qu'un autre téléphone ne le fasse revenir. */
 export async function supprimerSuivi(id) {
   await effacerPhotos(id);
-  const T = tousSuivis();
-  delete T[id];
-  LS.set(cle("suivi"), T);
+  const T = dossiersBruts();
+  T[id] = { id, supprime: true, modifieLe: new Date().toISOString() };
+  remplacerDossiers(T);
+  compte.change(id);
 }
 
 /** Efface tout ce que le suivi garde sur l'appareil pour ce compte (suppression du compte). */

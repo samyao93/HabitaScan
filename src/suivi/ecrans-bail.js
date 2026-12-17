@@ -2,7 +2,8 @@
 import { etat } from "../etat.js";
 import { esc, top } from "../utils/dom.js";
 import { dateCourte, dateLongue } from "../utils/texte.js";
-import { blocEnvoi } from "./ecrans-envoi.js";
+import { blocEnvoi, blocSceau } from "./ecrans-envoi.js";
+import { blocSauvegarde } from "./ecrans-sauvegarde.js";
 import { conseilPdf } from "./protection.js";
 import { formConstat, jourCles, nomLogement, piece, suiviCourant, verifSuivie } from "./ecrans.js";
 
@@ -18,10 +19,11 @@ export function vueMonLogement() {
   if (!s.valideLe) return vide();
   return `${top("accueil", "Mon logement")}
 <div class="verdict g"><strong>Ton état des lieux est prêt</strong><span>${esc(dateLongue(s.valideLe))} · ${compte(C.length)}</span></div>
-${conseilPdf(s)}
+${blocSauvegarde() || conseilPdf(s)}
 <form class="card" id="f-pdf" novalidate><label>Adresse du logement (facultatif, écrite dans le PDF et le message)<input id="p-adr" autocomplete="street-address" value="${esc(s.adresse || "")}" placeholder="1234, rue Exemple, app. 3"></label>
 <button class="btn" id="go">Garder mon PDF</button>
-<p class="hint" id="p-info" role="status">Enregistre-le aussi ailleurs que sur ce téléphone, par exemple dans tes courriels : les photos ne sont gardées nulle part ailleurs.</p></form>
+<p class="hint" id="p-info" role="status">Enregistre-le aussi ailleurs que sur ce téléphone, par exemple dans tes courriels.</p></form>
+${blocSceau(s)}
 ${blocEnvoi(s)}
 <button type="button" class="btn ghost" data-go="probleme">Signaler un problème au propriétaire</button>
 <button type="button" class="btn ghost" data-go="accuse">On m'accuse d'un dégât</button>
@@ -32,7 +34,7 @@ ${
 }
 <button type="button" class="btn ghost" data-go="depart">Je quitte ce logement</button>
 <p class="hint">${esc(nomLogement(verifSuivie()))}. La date est celle de ton téléphone. Ce document ne remplace pas un avis juridique.</p>
-<button type="button" class="lienbtn centre danger-txt" id="s-effacer">Supprimer ce dossier de mon téléphone</button>`;
+<button type="button" class="lienbtn centre danger-txt" id="s-effacer">Supprimer ce dossier</button>`;
 }
 
 export function vueProbleme() {
