@@ -12,6 +12,7 @@ import { suiviCourant, verifSuivie } from "./ecrans.js";
 import { donnerFichier } from "./fichiers.js";
 import { lierDepart, lierMonLogement, lierProbleme } from "./liaisons-bail.js";
 import { lierAccuse, lierEnvoyer } from "./liaisons-envoi.js";
+import { protegerStockage } from "./protection.js";
 import { criteresSuivants, plusJours, rappelAgenda } from "./regles.js";
 import { imagePhoto, imagesVideo } from "./video.js";
 
@@ -77,6 +78,7 @@ function lierAttente() {
     const d = $("#cles").value;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return err("Choisis la date.");
     if (!noterSuivi(id(), { cles: d })) return err(ECHEC);
+    protegerStockage();
     go("attenteCles");
   };
   const a = $("#s-agenda");
@@ -186,7 +188,8 @@ function lierConstats() {
   const v = $("#s-valider");
   if (v)
     v.onclick = () => {
-      noterSuivi(id(), { valideLe: new Date().toISOString(), envoyeLe: null });
+      noterSuivi(id(), { valideLe: new Date().toISOString(), envoyeLe: null, pdfLe: null });
+      protegerStockage();
       MES.noter("etat_des_lieux_fini");
       go("monLogement");
     };

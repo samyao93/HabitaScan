@@ -22,6 +22,7 @@ export function lierMonLogement() {
     garderAdresse();
     try {
       const r = await donnerFichier(await pdfDuSuivi(suiviCourant(), verifSuivie()), "etat-des-lieux.pdf");
+      if (r !== "annule") noterSuivi(id(), { pdfLe: aujourdhui() });
       if (r === "telecharge")
         dire("#p-info", "PDF enregistré dans tes téléchargements. Garde aussi une copie ailleurs.");
     } catch (x) {
