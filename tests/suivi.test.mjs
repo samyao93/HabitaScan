@@ -268,3 +268,10 @@ test("menu du bas : un onglet allumé par écran, caché avant la connexion", ()
   assert.equal(hs("avecMenu")("accueil", null), false);
   assert.equal(hs("avecMenu")("code", { user: {} }), false);
 });
+
+test("paiement : un lien Stripe de test ne sert qu'aux administrateurs", () => {
+  const l = hs("lienPaiement"),
+    essai = "https://buy.stripe.com/test_abc",
+    reel = "https://buy.stripe.com/abc";
+  assert.deepEqual([l(essai, false), l(essai, true), l(reel, false), l("", true)], ["", essai, reel, ""]);
+});

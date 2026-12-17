@@ -637,6 +637,9 @@ ${top(retourInfos(), "Help")}
 <p class="hint">A problem with a contractor: <a href="https://www.opc.gouv.qc.ca/en" target="_blank" rel="noopener">Office de la protection du consommateur</a> and <a href="https://www.rbq.gouv.qc.ca/services-en-ligne/plainte-signalement-et-declaration/travail-sans-licence/" target="_blank" rel="noopener">RBQ, work without a licence (in French)</a></p>
 
 == src/approfondie/ecrans.js
+Mode test, visible par toi seulement : paie avec la carte 4242 4242 4242 4242. Aucun argent réel.
+Test mode, visible only to you: pay with card 4242 4242 4242 4242. No real money.
+
 Ce que le rapport contient
 What the report contains
 

@@ -1,9 +1,10 @@
 /* Vérification complète : écrans et offre. */
 import { CFG } from "../admin/parametres.js";
 import { VAP } from "./api.js";
-import { VCFG, prixTxt } from "./rapport.js";
+import { VCFG, lienDeTest, prixTxt } from "./rapport.js";
 import { lienConditions } from "../legal/conditions.js";
 import { chiffresLot, fmtLot } from "../proprietaire/regles.js";
+import { etat } from "../etat.js";
 import { esc, top } from "../utils/dom.js";
 
 export const carteApprofondie = () =>
@@ -48,6 +49,7 @@ export function vueApprofondie(F, back) {
 <label>Lien de l'annonce (facultatif)<input id="va-lien" type="url" inputmode="url" autocomplete="off" value="${esc(A.lien)}"></label>
 <label style="flex-direction:row;align-items:flex-start;gap:10px;font-weight:500"><input type="checkbox" id="va-ok" style="width:22px;height:22px;min-height:22px;margin-top:2px;flex-shrink:0;appearance:auto;-webkit-appearance:checkbox;accent-color:var(--blue);padding:0">Je comprends que le rapport se base sur les registres publics et le Web à la date de la vérification. Ce n'est pas une garantie : je visite et je signe le bail avant de payer quoi que ce soit.</label>
 <p class="err" id="e" hidden></p>
+${etat.estAdmin && lienDeTest(VCFG.lien) ? `<p class="demo">Mode test, visible par toi seulement : paie avec la carte 4242 4242 4242 4242. Aucun argent réel.</p>` : ""}
 <button class="btn" id="go">Payer ${prixTxt()} par carte</button>
 <p class="hint">En payant, tu acceptes les ${lienConditions}.</p>
 <p class="hint">Le paiement se fait sur la page sécurisée de Stripe : HabitaScan ne voit jamais ton numéro de carte. Nous ne te transmettons aucun document sur le propriétaire, seulement le rapport.</p>
