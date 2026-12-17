@@ -2551,8 +2551,8 @@ Back to home
 "Après la visite"
 "After the visit"
 
-Je l'ai eu !<small>On note la date des clés</small>
-I got it!<small>We'll note the key date</small>
+Je l'ai eu !<small>On prépare la signature du bail</small>
+I got it!<small>We'll get ready to sign the lease</small>
 
 Quelqu'un d'autre l'a eu<small>On passe au suivant tout de suite</small>
 Someone else got it<small>On to the next one right away</small>
@@ -2602,8 +2602,8 @@ Find another place
 Rien n'est sûr tant que le bail n'est pas signé. En attendant une réponse, continue de visiter.
 Nothing is certain until the lease is signed. While you wait for an answer, keep visiting.
 
-"Bravo ! Tu reçois les clés quand ?"
-"Congratulations! When do you get the keys?"
+"Bail signé ! Tu reçois les clés quand ?"
+"Lease signed! When do you get the keys?"
 
 <label>Date des clés<
 <label>Key date<
@@ -2635,8 +2635,32 @@ On the day you are handed the keys, you do the move-in report: a video of the pl
 Vérifier maintenant
 Check now
 
-<b>Signe le bail</b> et garde ta copie. Le premier mois se paie à la signature, jamais avant, et jamais de dépôt.
-<b>Sign the lease</b> and keep your copy. The first month is paid at signing, never before, and never a deposit.
+Garde ta copie du bail signé</b>, avec les réparations promises écrites dedans.
+Keep your copy of the signed lease</b>, with the promised repairs written in it.
+
+"Avant de signer le bail"
+"Before you sign the lease"
+
+"Trois points à vérifier."
+"Three things to check."
+
+"Préparer la signature"
+"Get ready to sign"
+
+Bravo ! Avant de signer le bail
+Congratulations! Before you sign the lease
+
+Ne paie rien avant la signature.</b> Le premier mois se paie à la signature, et jamais de dépôt.
+Pay nothing before signing.</b> The first month is paid at signing, and never a deposit.
+
+J'ai signé le bail<small>On note ensuite la date des clés</small>
+I signed the lease<small>Next, we'll note the key date</small>
+
+Finalement, je ne l'ai pas eu
+Actually, I didn't get it
+
+Tu n'as pas encore signé ? Ferme l'app, tu retrouveras cette étape sur l'accueil.
+Haven't signed yet? Close the app: you'll find this step again on the home screen.
 
 <b>Organise ton déménagement</b>, avec l'entreprise de ton choix.
 <b>Plan your move</b>, with the company of your choice.

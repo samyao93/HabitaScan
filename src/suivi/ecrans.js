@@ -34,6 +34,7 @@ export function blocSuivi() {
     s = logementActuel(T);
   if (s) {
     const [titre, texte, ecran, action] = {
+      signer: ["Avant de signer le bail", "Trois points à vérifier.", "attenteCles", "Préparer la signature"],
       date: ["Quand reçois-tu les clés ?", "On te le rappelle ce jour-là.", "attenteCles", "Choisir la date"],
       attente: [`Clés le ${jourCles(s.cles)}`, "Rien à filmer d'ici là.", "attenteCles", "Voir ce qui reste à faire"],
       filmer: ["Filme avant de déballer", "Une seule vidéo, en marchant.", "filmer", "Faire l'état des lieux"],
@@ -95,7 +96,7 @@ export function vueVisite() {
   if (etat.fiche.visiteNotee) return vueVisiteNotee(x, suiviCourant());
   return `${top("accueil", "Après la visite")}
 <h2>Alors, cette visite ?</h2><p class="soft">${esc(nomLogement(x))}</p>
-<button type="button" class="btn" data-nouvelle="eu">Je l'ai eu !<small>On note la date des clés</small></button>
+<button type="button" class="btn" data-nouvelle="eu">Je l'ai eu !<small>On prépare la signature du bail</small></button>
 <button type="button" class="btn ghost" data-nouvelle="perdu">Quelqu'un d'autre l'a eu<small>On passe au suivant tout de suite</small></button>
 <button type="button" class="btn ghost" data-nouvelle="attente">J'attends une réponse<small>On te le redemande dans 2 jours</small></button>
 <button type="button" class="btn ghost" data-nouvelle="plustard">Je n'ai pas encore visité<small>On te le redemande dans 2 jours</small></button>
@@ -103,13 +104,25 @@ export function vueVisite() {
 <p class="hint" id="s-note" role="status">Rien n'est sûr tant que le bail n'est pas signé. En attendant une réponse, continue de visiter.</p>`;
 }
 
+/** Logement obtenu, bail pas encore signé : rien sur les clés avant la signature. */
+const vueSignature = (x) => `${top("accueil", "Mon logement")}
+<h2>Bravo ! Avant de signer le bail</h2><p class="soft">${esc(nomLogement(x))}</p>
+<div class="card"><ul class="reasons">
+<li><span class="dot i"></span><div><b>Vérifie le propriétaire</b> avant de signer et de payer. <button type="button" class="lienbtn" id="s-proprio">Vérifier maintenant</button></div></li>
+<li><span class="dot i"></span><div><b>Fais écrire dans le bail les réparations promises</b>, avec une date, avant de signer.</div></li>
+<li><span class="dot i"></span><div><b>Ne paie rien avant la signature.</b> Le premier mois se paie à la signature, et jamais de dépôt.</div></li></ul></div>
+<button type="button" class="btn" id="s-signe">J'ai signé le bail<small>On note ensuite la date des clés</small></button>
+<button type="button" class="btn ghost" data-go="visite">Finalement, je ne l'ai pas eu</button>
+<p class="hint" id="s-note" role="status">Tu n'as pas encore signé ? Ferme l'app, tu retrouveras cette étape sur l'accueil.</p>`;
+
 export function vueAttenteCles() {
   const x = verifSuivie(),
     s = suiviCourant();
   if (s.statut !== "eu") return perdu("accueil");
   const jour = aujourdhui();
+  if (etape(s, jour) === "signer") return vueSignature(x);
   return `${top("accueil", "Mon logement")}
-<h2>${s.cles ? `Clés le ${jourCles(s.cles)}` : "Bravo ! Tu reçois les clés quand ?"}</h2>
+<h2>${s.cles ? `Clés le ${jourCles(s.cles)}` : "Bail signé ! Tu reçois les clés quand ?"}</h2>
 <p class="soft">Le jour où on te remet les clés, tu fais l'état des lieux : une vidéo du logement avant de déballer, avec le propriétaire si possible. Rien à filmer avant.</p>
 <form class="card" id="f-cles" novalidate><label>Date des clés<input type="date" id="cles" value="${esc(s.cles || "")}"></label>
 <p class="err" id="e" hidden></p>
@@ -125,9 +138,7 @@ ${
     : ""
 }
 <div class="card"><h2>D'ici là</h2><ul class="reasons">
-<li><span class="dot i"></span><div><b>Vérifie le propriétaire</b> avant de signer et de payer. <button type="button" class="lienbtn" id="s-proprio">Vérifier maintenant</button></div></li>
-<li><span class="dot i"></span><div><b>Fais écrire dans le bail les réparations promises</b>, avec une date, avant de signer.</div></li>
-<li><span class="dot i"></span><div><b>Signe le bail</b> et garde ta copie. Le premier mois se paie à la signature, jamais avant, et jamais de dépôt.</div></li>
+<li><span class="dot i"></span><div><b>Garde ta copie du bail signé</b>, avec les réparations promises écrites dedans.</div></li>
 <li><span class="dot i"></span><div><b>Organise ton déménagement</b>, avec l'entreprise de ton choix.</div></li></ul></div>
 ${x ? blocInstallo(x) : ""}`;
 }
