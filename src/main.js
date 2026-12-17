@@ -8,6 +8,7 @@ import { etat } from "./etat.js";
 import { ecouterChoixIA } from "./ia/liaisons.js";
 import { chargerPages, chargerTextes } from "./legal/pages.js";
 import { ecouterErreurs } from "./mesure/mesure.js";
+import { ecouterRetour } from "./navigation/menu.js";
 import { go } from "./navigation/routeur.js";
 import { ecouterPartageNatif, lirePartageDansAdresse, lirePartageNatif, partagePret } from "./partage.js";
 import { app, top } from "./utils/dom.js";
@@ -18,6 +19,7 @@ ecouterErreurs();
 ecouterChoixIA();
 ecouterModeConnexion();
 ecouterPartageNatif();
+ecouterRetour(go);
 
 (async () => {
   try {

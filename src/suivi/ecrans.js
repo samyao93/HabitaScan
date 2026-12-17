@@ -40,8 +40,8 @@ export function blocSuivi() {
     const [titre, texte, ecran, action] = {
       signer: ["Avant de signer le bail", "Trois points à vérifier.", "attenteCles", "Préparer la signature"],
       date: ["Quand reçois-tu les clés ?", "On te le rappelle ce jour-là.", "attenteCles", "Choisir la date"],
-      attente: [`Clés le ${jourCles(s.cles)}`, "Rien à filmer d'ici là.", "attenteCles", "Voir ce qui reste à faire"],
-      filmer: ["Filme avant de déballer", "Une seule vidéo, en marchant.", "filmer", "Faire l'état des lieux"],
+      attente: [`Clés le ${jourCles(s.cles)}`, "Rien à faire d'ici là.", "attenteCles", "Voir ce qui reste à faire"],
+      filmer: ["Fais ton état des lieux", "Avant de déballer, en vidéo, en photos ou les deux.", "filmer", "Commencer"],
       relire: ["Ton état des lieux n'est pas fini", "Relis les défauts notés.", "constats", "Continuer"],
       bail: [
         "Mon logement",
@@ -130,7 +130,7 @@ export function vueAttenteCles() {
   if (etape(s, jour) === "signer") return vueSignature(x);
   return `${top("accueil", "Mon logement")}
 <h2>${s.cles ? `Clés le ${jourCles(s.cles)}` : "Bail signé ! Tu reçois les clés quand ?"}</h2>
-<p class="soft">Le jour où on te remet les clés, tu fais l'état des lieux : une vidéo du logement avant de déballer, avec le propriétaire si possible. Rien à filmer avant.</p>
+<p class="soft">Le jour où on te remet les clés, tu fais l'état des lieux : une vidéo ou des photos du logement avant de déballer, avec le propriétaire si possible. Rien à faire avant.</p>
 <form class="card" id="f-cles" novalidate><label>Date des clés<input type="date" id="cles" value="${esc(s.cles || "")}"></label>
 <p class="err" id="e" hidden></p>
 <button class="btn${s.cles ? " ghost" : ""}" id="go">${s.cles ? "Changer la date" : "Enregistrer la date"}</button></form>
@@ -140,7 +140,7 @@ ${
 ${
   jour < s.cles
     ? `<button type="button" class="lienbtn centre" data-go="filmer">J'ai reçu mes clés plus tôt</button>`
-    : `<button type="button" class="btn" data-go="filmer">Faire l'état des lieux<small>Une vidéo du logement, avant de déballer</small></button>`
+    : `<button type="button" class="btn" data-go="filmer">Faire l'état des lieux<small>En vidéo ou en photos, avant de déballer</small></button>`
 }`
     : ""
 }
@@ -151,28 +151,29 @@ ${blocSauvegarde()}
 ${x ? blocInstallo(x) : ""}`;
 }
 
-const CONSEILS_VIDEO = `<div class="card"><h2>Une vidéo difficile à contester</h2><ul class="reasons">
-<li><span class="dot i"></span><div><b>Commence à la porte</b> : montre le numéro et les clés, et dis la date à voix haute.</div></li>
-<li><span class="dot i"></span><div><b>Filme en une seule fois</b>, sans couper, avant d'apporter tes meubles.</div></li>
+const CONSEILS = `<div class="card"><h2>Une preuve difficile à contester</h2><ul class="reasons">
+<li><span class="dot i"></span><div><b>Commence à la porte</b> : montre le numéro et les clés. En vidéo, dis aussi la date à voix haute.</div></li>
+<li><span class="dot i"></span><div><b>Fais tout le même jour</b>, avant d'apporter tes meubles. Si tu filmes, ne coupe pas la vidéo.</div></li>
 <li><span class="dot i"></span><div><b>Fais-le avec le propriétaire</b>, ou avec un témoin qui ne vivra pas avec toi.</div></li></ul></div>`;
 
 export function vueFilmer() {
   if (suiviCourant().statut !== "eu") return perdu("accueil");
   return `${top("attenteCles", "État des lieux")}
-<h2>Filme avant de déballer</h2>
-<p class="soft">Fais-le le jour des clés. Une seule vidéo, en marchant doucement dans chaque pièce : deux ou trois minutes suffisent.</p>
-<div class="card"><label class="drop drop-grand"><b>Choisir ou filmer une vidéo</b><span>Filme avec l'appareil photo de ton téléphone, puis choisis la vidéo ici : elle reste dans ta galerie.</span><input type="file" accept="video/*" id="s-video"></label>
-<label class="drop">Ou choisir des photos<input type="file" accept="image/*" multiple id="s-photos"></label>
+<h2>Montre ton logement avant de déballer</h2>
+<p class="soft">Fais-le le jour des clés, en vidéo, en photos ou les deux. Cinq minutes suffisent.</p>
+<div class="card"><div class="deux-choix"><label class="drop drop-grand ic-film"><b>Vidéo</b><span>Une seule, en marchant doucement</span><input type="file" accept="video/*" id="s-video"></label>
+<label class="drop drop-grand ic-photo"><b>Photos</b><span>Chaque pièce, puis chaque défaut</span><input type="file" accept="image/*" multiple id="s-photos"></label></div>
+<p class="hint"><b>Le plus solide : les deux.</b> La vidéo montre tout le logement, les photos montrent les défauts de près. Garde les originaux dans ta galerie.</p>
 <p class="hint">Allume les lumières et ouvre les armoires. Évite les visages et les papiers personnels.</p>
 <p class="lu" id="s-etat" role="status" hidden></p><p class="err" id="e" role="alert" hidden></p></div>
 <div id="s-choix" class="suivi-choix" hidden>${
     CFG.ia
-      ? `<div class="card invite"><h2>Chercher les défauts avec l'IA ?</h2><p>Les images tirées de ta vidéo (24 au plus) sont envoyées à Anthropic, aux États-Unis, pour repérer les défauts visibles, puis oubliées par HabitaScan. La vidéo, elle, ne quitte pas ton téléphone.</p>
+      ? `<div class="card invite"><h2>Chercher les défauts avec l'IA ?</h2><p>Tes photos et des images tirées de ta vidéo (24 en tout, au plus) sont envoyées à Anthropic, aux États-Unis, pour repérer les défauts visibles, puis oubliées par HabitaScan. La vidéo, elle, ne quitte pas ton téléphone.</p>
 <button type="button" class="btn" id="s-ia">Chercher les défauts</button></div>`
       : ""
   }
 <button type="button" class="btn ghost" id="s-main">Noter les défauts moi-même</button></div>
-${CONSEILS_VIDEO}
+${CONSEILS}
 ${blocLoi()}`;
 }
 

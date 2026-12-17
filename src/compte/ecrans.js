@@ -1,4 +1,4 @@
-/* Écran « Mon compte » et barre de compte. */
+/* Écran « Mon compte ». */
 import { ADM } from "../admin/api.js";
 import { CFG } from "../admin/parametres.js";
 import { blocReglageAlertes } from "../alertes/alertes.js";
@@ -14,7 +14,7 @@ import { esc, top } from "../utils/dom.js";
 export function vueCompte() {
   const st = CPT.statut();
   const nbH = HIS.liste().length;
-  return `${top("accueil", "Mon compte")}
+  return `${top(null, "Mon compte")}
 <div class="card compte-tete"><span class="avatar" aria-hidden="true">${esc((CPT.courriel() || "?").charAt(0).toUpperCase())}</span><div><b>${esc(CPT.courriel() || "")}</b><small style="color:${st.couleur}">● ${esc(st.t)}</small></div></div>
 ${etat.profil && ["aucune", "refusee"].includes(etat.profil.identite_statut || "aucune") ? `<button class="btn ghost" data-go="identite">Confirmer mon identité<small>Une photo de ta pièce d'identité. Nécessaire seulement pour signaler une annonce.</small></button>` : etat.profil && etat.profil.identite_statut === "en_attente" ? `<p class="hint centre">Ta pièce d'identité est en vérification par notre équipe.</p>` : ""}
 <div class="card menu">
@@ -40,11 +40,4 @@ ${typeof CFG !== "undefined" && CFG.support ? `<a class="mrow" href="mailto:${es
 </div>
 <button class="btn ghost" id="deco">Se déconnecter</button>
 <button type="button" class="lienbtn centre danger-txt" data-go="supprimer">Supprimer mon compte et mes données</button>`;
-}
-
-/* styles déplacés dans app.css */
-/* Bouton compact « Mon compte » en tête de l'accueil */
-export function barreCompte() {
-  const st = CPT.statut();
-  return `<button type="button" class="compte-lien" data-go="compte" aria-label="Mon compte"><span class="avatar" aria-hidden="true">${esc((CPT.courriel() || "?").charAt(0).toUpperCase())}</span><span class="t"><b>${esc(CPT.courriel() || "Mon compte")}</b><small style="color:${st.couleur}">● ${esc(st.t)}</small></span><span class="chev" aria-hidden="true">›</span></button>`;
 }

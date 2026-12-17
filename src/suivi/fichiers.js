@@ -18,7 +18,7 @@ export async function pdfDuSuivi(s, x) {
     titre: "État des lieux d'arrivée",
     sousTitre: s.adresse || nomLogement(x),
     infos: [
-      ["Filmé le", dateLongue(s.filmeLe || s.valideLe)],
+      ["Constaté le", dateLongue(s.filmeLe || s.valideLe)],
       ["Relu par le locataire le", dateLongue(s.valideLe)],
     ],
     intro: C.length

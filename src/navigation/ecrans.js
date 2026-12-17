@@ -7,13 +7,13 @@ import { blocProfil, boutonCarte } from "../annonce/profil.js";
 import { blocMesApprofondies, offreApprofondie, vueApprofondie } from "../approfondie/ecrans.js";
 import { VCFG, prixTxt } from "../approfondie/rapport.js";
 import { vueBudget } from "../budget/ecrans.js";
-import { barreCompte, vueCompte } from "../compte/ecrans.js";
+import { vueCompte } from "../compte/ecrans.js";
 import { blocCout, blocQuestions } from "../couts/ecrans.js";
 import { blocInvitationLieu } from "../compte/lieu.js";
 import { vueSupprimer } from "../compte/suppression.js";
 import { etat } from "../etat.js";
 import { blocFiltre } from "../filtre/ecran.js";
-import { blocHistorique, vueDetailVerif, vueHistorique } from "../historique/ecrans.js";
+import { vueDetailVerif, vueHistorique } from "../historique/ecrans.js";
 import { blocChoixIA, blocIA, rappelIA } from "../ia/ecrans.js";
 import { ALERTES_ID } from "../identite/identite.js";
 import { lienConditions, vueConditions } from "../legal/conditions.js";
@@ -119,7 +119,6 @@ ${al.length ? `<ul class="reasons">${al.map((a) => `<li><span class="dot y"></sp
 <button class="btn" data-go="accueil">Continuer</button>`,
 
   accueil: () => `${top(null)}
-${etat.profil ? barreCompte() : ""}
 ${etat.profil && etat.profil.suspendu ? `<div class="verdict r" role="alert"><strong>Compte suspendu</strong><span>Tu peux encore consulter tes vérifications, mais plus en enregistrer de nouvelles.${CFG.support ? ` Pour en parler : <a href="mailto:${esc(CFG.support)}">${esc(CFG.support)}</a>.` : ""}</span></div>` : ""}
 ${blocAlertes()}
 ${CFG.message ? `<div class="card invite" role="status"><p>${esc(CFG.message)}</p></div>` : ""}
@@ -135,7 +134,6 @@ ${CFG.approfondie ? `<button class="btn ghost btn-va" data-va-de="accueil">Véri
 ${!etat.anonyme && etat.profil && ["aucune", "refusee"].includes(etat.profil.identite_statut) ? `<button class="btn ghost" data-go="identite">Confirmer mon identité (pour signaler)</button>` : ""}
 ${blocMesApprofondies}
 ${blocInvitationLieu()}
-${blocHistorique()}
 <button class="btn ghost" data-go="victime">J'ai été victime d'une arnaque</button>
 <p class="hint pied">${lienConditions.replace("conditions d'utilisation", "Conditions")}${lienConfidentialite.replace("politique de confidentialité", "Confidentialité")}</p>`,
 

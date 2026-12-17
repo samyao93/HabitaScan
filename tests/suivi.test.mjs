@@ -221,3 +221,50 @@ test("base : la date d'une preuve ne peut pas être choisie ni modifiée par l'a
   assert.ok(!/grant[^;]*(insert|update|delete)[^;]*preuves_etat/.test(sql));
   assert.match(sql, /revoke execute on function public\.verifier_preuve\(text\) from public/);
 });
+
+test("vidéo HEVC : images clés trouvées dans le fichier, puis emballées en photo HEIC", () => {
+  const f = readFileSync(new URL("./hevc.mp4", import.meta.url));
+  let p = 0;
+  while (f.toString("latin1", p + 4, p + 8) !== "moov") p += f.readUInt32BE(p);
+  const table = f.subarray(p, p + f.readUInt32BE(p));
+  const piste = hs("pisteHevc")(new DataView(table.buffer, table.byteOffset, table.length));
+  assert.deepEqual(simple([piste.largeur, piste.hauteur, piste.tours, Math.round(piste.duree)]), [128, 96, 0, 3]);
+  assert.deepEqual(simple(piste.cles.map((k) => Math.round(k.t))), [0, 1, 2]);
+  for (const k of piste.cles) assert.ok(k.position + k.taille <= f.length && k.taille > 0);
+  const k = piste.cles[0],
+    heic = Buffer.from(hs("enHeic")(piste, f.subarray(k.position, k.position + k.taille)));
+  assert.equal(heic.toString("latin1", 4, 12), "ftypheic");
+  const iloc = heic.indexOf("iloc");
+  assert.equal(heic.readUInt32BE(iloc + 18) + k.taille, heic.length, "l'image commence où la table l'annonce");
+});
+
+test("vidéo et photos réunies : 24 images au plus, photos d'abord, vidéo répartie du début à la fin", () => {
+  const r = (v, p) =>
+    simple(
+      hs("reunirVues")(
+        Array.from({ length: v }, (_, i) => `v${i}`),
+        Array.from({ length: p }, (_, i) => `p${i}`),
+      ),
+    );
+  assert.equal(r(24, 0).length, 24);
+  assert.equal(r(0, 40).length, 24);
+  assert.deepEqual(r(2, 1), ["v0", "v1", "p0"]);
+  const m = r(24, 30);
+  assert.equal(m.length, 24);
+  assert.equal(m.filter((x) => x[0] === "p").length, 16);
+  assert.deepEqual(m.slice(0, 8), ["v1", "v4", "v7", "v10", "v13", "v16", "v19", "v22"]);
+});
+
+test("menu du bas : un onglet allumé par écran, caché avant la connexion", () => {
+  const o = hs("ongletDe");
+  assert.deepEqual(["accueil", "budget", "resultat", "filmer", "conditions"].map(o), [
+    "accueil",
+    "accueil",
+    "verifier",
+    "historique",
+    "compte",
+  ]);
+  assert.equal(hs("avecMenu")("accueil", { user: {} }), true);
+  assert.equal(hs("avecMenu")("accueil", null), false);
+  assert.equal(hs("avecMenu")("code", { user: {} }), false);
+});

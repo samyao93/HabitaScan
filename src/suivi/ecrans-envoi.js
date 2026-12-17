@@ -56,7 +56,7 @@ ${pli(
   "Pour que ta preuve soit solide",
   `<ul class="reasons">
 <li><span class="dot i"></span><div><b>Demande une réponse.</b> Même un simple « bien reçu » aide beaucoup.</div></li>
-<li><span class="dot i"></span><div><b>Garde la vidéo originale</b> dans ta galerie et dans une sauvegarde.</div></li>
+<li><span class="dot i"></span><div><b>Garde la vidéo et les photos originales</b> dans ta galerie et dans une sauvegarde.</div></li>
 <li><span class="dot i"></span><div><b>Pour un défaut grave</b> (moisissure, fuite, chauffage), envoie aussi une lettre recommandée.</div></li></ul>`,
   "Trois choses à faire",
 )}
@@ -64,7 +64,7 @@ ${blocLoi()}`;
 }
 
 const PREUVES = `<div class="card"><h2>Les preuves à réunir</h2><ul class="reasons">
-<li><span class="dot i"></span><div><b>Revois ta vidéo d'arrivée</b> et les photos de l'annonce ou de la visite.</div></li>
+<li><span class="dot i"></span><div><b>Revois ta vidéo et tes photos d'arrivée</b>, et celles de l'annonce ou de la visite.</div></li>
 <li><span class="dot i"></span><div><b>Cherche des signes d'ancienneté</b> : rouille, calcaire, bois gonflé, peinture par-dessus.</div></li>
 <li><span class="dot i"></span><div><b>Fais constater la cause par écrit</b> par un plombier, un électricien ou un autre professionnel.</div></li>
 <li><span class="dot i"></span><div><b>Trouve un témoin</b> : la personne qui t'a aidé à emménager, un voisin, l'ancien locataire.</div></li></ul></div>`;
