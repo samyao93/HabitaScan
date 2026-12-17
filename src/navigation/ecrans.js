@@ -143,8 +143,8 @@ ${blocHistorique()}
 ${blocChoixIA()}
 <h2>L'annonce</h2>
 <form class="card" id="f-ver" novalidate>
-<label class="drop drop-grand">${etat.fiche.vignettes && etat.fiche.vignettes.length ? `<span class="vignettes">${etat.fiche.vignettes.map((u) => `<img src="${u}" alt="Capture">`).join("")}</span>Changer les captures` : `<b>Tu doutes d'une annonce ?</b><span>Un annonceur te paraît louche, ou sa conversation te met la puce à l'oreille ? Ajoute les captures de l'annonce, ses photos ou votre conversation, ou colle le texte ci-dessous.</span>`}<input type="file" accept="image/*" multiple data-captures="1"></label>
-<label class="drop">${(etat.fiche.photosLog || []).length ? `<b>${etat.fiche.photosLog.length} photo${etat.fiche.photosLog.length > 1 ? "s" : ""} du logement</b> · toucher pour changer` : `<b>Ajoute 1 ou 2 photos du logement</b> (facultatif)<br><span class="hint">Enregistre-les depuis l'annonce (appui long sur la photo). Elles permettent de retrouver la même annonce publiée ailleurs, même avec un autre lien ou un autre numéro. Elles ne quittent pas ton téléphone.</span>`}<input type="file" accept="image/*" multiple id="photos-log"></label>
+<label class="drop drop-grand">${etat.fiche.vignettes && etat.fiche.vignettes.length ? `<span class="vignettes">${etat.fiche.vignettes.map((u) => `<img src="${u}" alt="Capture">`).join("")}</span>Changer les captures` : `<b>Tu doutes d'une annonce ?</b><span>Ajoute des captures de l'annonce ou de votre conversation. Tu peux aussi coller le texte ci-dessous.</span>`}<input type="file" accept="image/*" multiple data-captures="1"></label>
+<label class="drop">${(etat.fiche.photosLog || []).length ? `<b>${etat.fiche.photosLog.length} photo${etat.fiche.photosLog.length > 1 ? "s" : ""} du logement</b> · toucher pour changer` : `<b>Ajoute 1 ou 2 photos du logement</b> (facultatif)<br><span class="hint">Pour retrouver la même annonce ailleurs. Elles ne quittent pas ton téléphone.</span>`}<input type="file" accept="image/*" multiple id="photos-log"></label>
 ${blocIA()}
 ${etat.fiche.lu ? `<p class="lu" role="status">${etat.fiche.lu}</p>` : ""}
 <details class="coller" ${etat.fiche.coller ? "open" : ""}><summary>ou coller le texte</summary>
@@ -152,7 +152,6 @@ ${etat.fiche.lu ? `<p class="lu" role="status">${etat.fiche.lu}</p>` : ""}
 <button type="button" class="btn ghost" id="lire">Lire le texte</button>
 <label>Messages échangés<textarea id="txt" placeholder="Colle ici la conversation avec l'annonceur">${esc(etat.fiche.txt || "")}</textarea></label>
 </details>
-<label>Lien de l'annonce (facultatif)<input id="lien" type="url" inputmode="url" autocomplete="off" placeholder="https://www.facebook.com/marketplace/item/…" value="${esc(etat.fiche.lien)}"></label>
 <label>Ville<select id="ville">${etat.fiche.ville ? "" : `<option value="" selected disabled>Choisis la ville du logement</option>`}${Object.keys(
     etat.loyers,
   )
@@ -162,38 +161,41 @@ ${etat.fiche.lu ? `<p class="lu" role="status">${etat.fiche.lu}</p>` : ""}
     )}<option value="Autre" ${etat.fiche.ville === "Autre" ? "selected" : ""}>Autre ville</option></select></label>
 <div class="grid2"><label>Chambres<select id="ch">${CHOIX_CH.map(([v, t]) => `<option value="${v}">${t}</option>`).join("")}</select></label>
 <label>Loyer demandé<input id="prix" inputmode="numeric" placeholder="1 300" value="${esc(etat.fiche.prix)}"></label></div>
-<label>Adresse (facultatif, reste sur ton téléphone)<input id="adr" autocomplete="off" placeholder="1234, rue Exemple" value="${esc(etat.fiche.adr || "")}"></label>
-<label>Téléphone ou courriel de l'annonceur (facultatif)<input id="contact" autocomplete="off" placeholder="514 555-0123 ou nom@exemple.com" value="${esc(etat.fiche.contact || "")}"><span class="hint" style="font-weight:400">Pour savoir s'il a déjà été signalé par d'autres utilisateurs.</span></label>
 ${yn("argent", "On te demande de l'argent avant la signature du bail ?")}
 ${yn("visite", "As-tu pu visiter le logement en personne ?")}
 ${yn("cession", "Est-ce le locataire actuel qui annonce (cession de bail ou sous-location) ?")}
 <div id="q-accord" ${etat.fiche.cession !== "oui" ? "hidden" : ""}>${yn("accord", "Le propriétaire a-t-il accepté par écrit ?")}<p class="hint">Le locataire doit aviser le propriétaire par écrit. Celui-ci a 15 jours pour répondre ; sans réponse, il est réputé avoir accepté.</p></div>
+<details class="profil" data-pli="details" ${(etat.fiche.plis || {}).details || etat.fiche.lien || etat.fiche.adr || etat.fiche.contact ? "open" : ""}><summary>Lien, adresse et contact (facultatif)</summary>
+<label>Lien de l'annonce<input id="lien" type="url" inputmode="url" autocomplete="off" placeholder="https://www.facebook.com/marketplace/item/…" value="${esc(etat.fiche.lien)}"></label>
+<label>Adresse (reste sur ton téléphone)<input id="adr" autocomplete="off" placeholder="1234, rue Exemple" value="${esc(etat.fiche.adr || "")}"></label>
+<label>Téléphone ou courriel de l'annonceur<input id="contact" autocomplete="off" placeholder="514 555-0123 ou nom@exemple.com" value="${esc(etat.fiche.contact || "")}"><span class="hint" style="font-weight:400">Pour savoir s'il a déjà été signalé par d'autres utilisateurs.</span></label>
+</details>
 ${blocProfil(etat.fiche)}
 <p class="err" id="e" hidden></p>
 <button class="btn">Vérifier</button></form>
-<p class="hint">Le texte de l'annonce et la conversation restent sur ton téléphone. Seuls la ville, le nombre de chambres, le prix, le lien et le résultat sont gardés. Si la recherche d'images est activée, la capture est envoyée à Google Vision pour cette recherche, puis n'est pas conservée. Si tu actives l'analyse intelligente, les captures et le texte sont envoyés à Anthropic pour l'analyse, puis oubliés.</p>`,
+<details class="coller"><summary>Ce qui est gardé, et ce qui ne l'est pas</summary><p class="hint">Le texte de l'annonce et la conversation restent sur ton téléphone. Seuls la ville, le nombre de chambres, le prix, le lien et le résultat sont gardés. Si la recherche d'images est activée, la capture est envoyée à Google Vision pour cette recherche, puis n'est pas conservée. Si tu actives l'analyse intelligente, les captures et le texte sont envoyés à Anthropic pour l'analyse, puis oubliés.</p></details>`,
 
   resultat: () => {
     const R = etat.fiche.res;
     return `${top("accueil", "Résultat")}
 <div class="verdict ${R.c}"><strong>${{ r: "Ne paie pas", y: "Visite d'abord, puis vérifie le propriétaire", g: "Aucun signal. Tu peux visiter." }[R.c]}</strong><span>${esc(etat.fiche.ville)} · ${courtCh(etat.fiche.ch)} · <span class="num">${money(etat.fiche.prixN)}</span></span></div>
-<div class="card"><h2>Ce que l'app a vérifié</h2><ul class="reasons">${R.items.map((i) => `<li><span class="dot ${i.c}"></span><div>${i.t}${i.law ? `<div class="law">${i.law}</div>` : ""}${htmlFait(i.fait)}</div></li>`).join("")}</ul></div>
-${blocComparaison(etat.fiche, etat.loyers, etat.loyersInfo)}
-${blocCout(etat.fiche)}
-${blocQuestions(etat.fiche)}
-${rappelIA()}
 <p class="rule">${{ r: "N'envoie aucun argent et ne donne aucune pièce d'identité à cette personne.", y: "Ne paie rien avant d'avoir visité et confirmé qui est le propriétaire.", g: "Avant de payer : confirme le propriétaire, puis signe le bail. Le premier mois se paie à la signature, jamais avant, et jamais de dépôt." }[R.c]}</p>
 ${R.c !== "r" ? `<p class="rule paiement">${REGLE_PAIEMENT}</p>` : ""}
-<button class="btn ghost" data-go="proprio" id="b-proprio">Vérifier le propriétaire</button>
-<p class="hint">Sans rien demander à l'annonceur : l'adresse suffit, et la comparaison se fait au moment de signer.</p>
-${R.c === "g" ? blocInstallo(etat.fiche) : ""}
+<div class="card"><h2>Ce que l'app a vérifié</h2><ul class="reasons">${R.items.map((i) => `<li><span class="dot ${i.c}"></span><div>${i.t}${i.law ? `<div class="law">${i.law}</div>` : ""}${htmlFait(i.fait)}</div></li>`).join("")}</ul></div>
+${R.c === "r" ? boutonSignaler(etat.fiche) : ""}
+<button class="btn${R.c === "r" ? " ghost" : ""}" data-go="proprio" id="b-proprio">Vérifier le propriétaire<small>L'adresse suffit, sans rien demander à l'annonceur</small></button>
+${rappelIA()}
 ${blocFiltre()}
+${blocQuestions(etat.fiche)}
+${blocComparaison(etat.fiche, etat.loyers, etat.loyersInfo)}
+${blocCout(etat.fiche)}
+${R.c === "g" ? blocInstallo(etat.fiche) : ""}
 ${offreApprofondie("resultat")}
 ${boutonCarte(etat.fiche)}
-${boutonSignaler(etat.fiche)}
+${R.c === "r" ? "" : boutonSignaler(etat.fiche)}
 <button type="button" class="btn ghost" id="b-carte">Partager le résultat en image</button>
-<p class="hint" id="carte-info">Pour prévenir un coloc ou un parent. L'image montre le verdict, la ville, le loyer et les signaux, jamais l'adresse ni l'annonceur.</p>
-<button class="btn" id="nouv">Vérifier une autre annonce</button>`;
+<p class="hint" id="carte-info">Sans l'adresse ni l'annonceur.</p>
+<button class="btn ghost" id="nouv">Vérifier une autre annonce</button>`;
   },
   signaler: () => vueSignaler(etat.fiche, "accueil"),
   signalOk: () => vueSignalOk(),

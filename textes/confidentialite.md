@@ -1,6 +1,6 @@
 # Politique de confidentialité
 
-En vigueur le [date de mise en ligne].
+En vigueur le 19 novembre 2026. Mise à jour le 16 décembre 2026.
 
 ## En bref
 
@@ -17,9 +17,8 @@ Cette politique respecte la [Loi sur la protection des renseignements personnels
 
 ## Personne responsable
 
-[Prénom Nom], [titre], [nom de l'entreprise]
-Courriel : [confidentialite@exemple.ca]
-[adresse postale]
+Responsable de la protection des renseignements personnels, HabitaScan
+Courriel : contact@envctor.com
 
 Écris-lui pour toute question, demande d'accès, de correction ou de suppression, ou pour porter plainte.
 
@@ -28,8 +27,9 @@ Courriel : [confidentialite@exemple.ca]
 | Renseignement | Pourquoi |
 |---|---|
 | Courriel ou cellulaire | Te connecter avec un code, retrouver ton compte, compter les utilisateurs |
-| Résumé de tes vérifications : ville, chambres, loyer, lien, résultat ; travaux et licence RBQ ; empreintes non réversibles des photos et du texte de l'annonce (jamais les photos ni le texte eux-mêmes) | Ton historique, et reconnaître la même annonce publiée ailleurs. Les autres voient seulement des nombres, des prix et des villes, jamais qui a vérifié |
+| Résumé de tes vérifications : ville, chambres, loyer, lien, résultat ; travaux et licence RBQ ; empreintes non réversibles des photos et du texte de l'annonce (jamais les photos ni le texte eux-mêmes) ; empreinte chiffrée des numéros et courriels de l'annonceur (jamais en clair) | Ton historique, reconnaître la même annonce publiée ailleurs, et t'alerter si cette annonce, ou une annonce avec les mêmes photos, le même numéro ou le même texte, est signalée ensuite (désactivable dans Mon compte). Les autres voient seulement des nombres, des prix et des villes, jamais qui a vérifié |
 | Signalement : lien de l'annonce, numéros de téléphone et courriels de l'annonceur (seulement en empreinte chiffrée, jamais en clair), empreinte visuelle des photos (la photo ne quitte pas ton téléphone), et motif | Avertir les autres utilisateurs (mémoire collective). Ils voient seulement un nombre |
+| Lieu du signalement : la ville de l'annonce et, si tu le donnes, les 3 premiers caractères du code postal du logement (jamais l'adresse) | La carte publique des arnaques par quartier. Elle montre seulement des totaux, et un secteur n'y apparaît qu'à partir de 3 personnes différentes |
 | Photo de pièce d'identité, seulement pour signaler | Éviter les fausses accusations. Lue automatiquement pour pré-remplir les informations, puis vérifiée par l'équipe. Supprimée après la vérification |
 | Informations lues sur la pièce : prénom, nom, année de naissance, date d'expiration, province ou pays ; empreinte chiffrée du numéro (jamais le numéro lui-même) | Vérifier l'identité, repérer une pièce expirée, une personne mineure ou une pièce utilisée par deux comptes. Une fois l'identité confirmée, seuls le prénom, l'initiale du nom et la date d'expiration sont gardés ; tout est effacé si elle est refusée |
 | Ville, chambres et budget de « Trouver » | Chercher des annonces. Non conservés |
@@ -37,9 +37,10 @@ Courriel : [confidentialite@exemple.ca]
 | Compteurs d'utilisation (écrans ouverts par jour) et erreurs techniques | Améliorer l'app. Compteurs sans lien avec ton compte ; erreurs sans renseignement personnel |
 | Ville approximative de connexion, seulement si tu l'actives dans Mon compte : ville, région, pays (déduits de l'adresse IP, sans GPS ni adresse IP conservée) et type d'appareil | Repérer une connexion inhabituelle sur ton compte et savoir quelles régions nous servons. Visible seulement par les administrateurs |
 | Analyse intelligente, seulement si tu l'actives : captures et texte de l'annonce, réponse de l'annonceur et captures de la discussion | Extraire les informations et repérer les signaux d'arnaque, surtout dans la conversation. Envoyés à Anthropic pour l'analyse, jamais conservés par HabitaScan |
+| État des lieux, seulement si tu touches « Chercher les défauts » : 24 images au plus, tirées de ta vidéo ou de tes photos | Proposer les défauts visibles, que tu relis ensuite. Envoyées à Anthropic pour l'analyse, jamais conservées par HabitaScan |
 | Sauvegarde du suivi de logement, seulement si tu l'actives : réponses après la visite, dates, adresse, défauts, problèmes signalés ; photos des défauts et PDF seulement si tu le coches à part | Retrouver ton dossier sur un autre téléphone. Aucun écran de la console ne les montre à notre équipe |
 | Empreinte du PDF de ton état des lieux et heure d'enregistrement | Permettre à toute personne qui a ce PDF de vérifier sa date et qu'il n'a pas changé. Elle ne voit ni ton nom ni ton compte |
-| Numéros de téléphone et courriels de l'annonceur trouvés dans l'annonce ou la conversation | Vérifier s'ils ont déjà été signalés. Comparés puis oubliés, sauf si tu les signales (empreinte chiffrée seulement) |
+| Numéros de téléphone et courriels de l'annonceur trouvés dans l'annonce ou la conversation | Vérifier s'ils ont déjà été signalés. Gardés seulement en empreinte chiffrée, avec ta vérification, pour l'alerte de signalement |
 
 **Restent sur ton téléphone :** le texte des annonces et des conversations, tes captures (sauf si la recherche des photos est activée : envoyée à Google Cloud Vision puis oubliée), la photo du compte de taxes, ton budget et ton revenu.
 
@@ -55,16 +56,17 @@ Courriel : [confidentialite@exemple.ca]
 | Tavily (« Trouver » et recherche des copies d'une annonce) | États-Unis : mots de la recherche ou une phrase de l'annonce, sans ton nom |
 | Google Cloud Vision, si activé | États-Unis : capture envoyée pour la recherche |
 | Stripe (paiement de la vérification complète) | Entreprise américaine : courriel et carte. HabitaScan ne voit jamais le numéro de carte |
-| Anthropic (analyse intelligente, si tu l'actives ; lecture de la pièce d'identité) | Entreprise américaine : captures et texte envoyés pour l'analyse ; photo de la pièce envoyée pour la lecture, sans copie conservée |
+| Anthropic (analyse intelligente, si tu l'actives ; état des lieux, si tu le demandes ; lecture de la pièce d'identité) | Entreprise américaine : captures, texte et images du logement envoyés pour l'analyse ; photo de la pièce envoyée pour la lecture, sans copie conservée |
 
 Avant de confier des renseignements hors du Québec, nous évaluons s'ils seront protégés adéquatement (art. 17 de la loi). Nous ne communiquons rien d'autre sans ton consentement, sauf dans les cas prévus par la loi.
 
 ## Conservation et sécurité
 
-- Compte et historique : jusqu'à la suppression du compte, ou [24] mois sans connexion.
-- Pièce d'identité : supprimée dès la vérification, au plus tard [30] jours après l'envoi.
-- Signalements : [12] mois.
-- Sauvegarde du suivi : effacée dès que tu l'arrêtes dans Mon compte, ou avec ton compte. Empreintes de PDF : jusqu'à la suppression du compte ; leur date ne peut plus être vérifiée ensuite.
+- Compte et historique : jusqu'à la suppression de ton compte.
+- Pièce d'identité : supprimée après la vérification.
+- Signalements : jusqu'à la suppression de ton compte.
+- Sauvegarde du suivi : effacée dès que tu l'arrêtes dans Mon compte, ou avec ton compte.
+- Empreintes de PDF : jusqu'à la suppression de ton compte ; la date de ces PDF ne peut plus être vérifiée ensuite.
 - Ville approximative de connexion : 90 jours au plus, 20 connexions au plus ; effacée dès que tu désactives la fonction.
 - Échanges chiffrés (HTTPS) ; chaque utilisateur ne lit que ses propres renseignements.
 - En cas d'incident présentant un risque de préjudice sérieux, nous avisons la Commission d'accès à l'information et les personnes touchées.

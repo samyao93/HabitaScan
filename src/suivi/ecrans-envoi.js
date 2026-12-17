@@ -1,6 +1,6 @@
 /* Suivi d'un logement : envoyer l'état des lieux au propriétaire, et répondre si on est accusé d'un dégât. */
 import { etat } from "../etat.js";
-import { esc, top } from "../utils/dom.js";
+import { esc, pli, top } from "../utils/dom.js";
 import { lien } from "../utils/liens.js";
 import { aujourdhui, dateLongue, jourLocal } from "../utils/texte.js";
 import { formConstat, jourCles, piece, suiviCourant } from "./ecrans.js";
@@ -46,15 +46,20 @@ export function vueEnvoyer() {
   if (!s.valideLe) return absent();
   return `${top("monLogement", "Envoyer")}
 <h2>Envoie ton état des lieux</h2><p class="soft">Par courriel de préférence, le jour des clés si possible.</p>
-<div class="card"><label>Ton message (tu peux le modifier)<textarea id="env-msg" rows="12" style="font-weight:400">${esc(texteEnvoi(s))}</textarea></label>
+<div class="card"><label>Ton message (tu peux le modifier)<textarea id="env-msg" rows="8" style="font-weight:400">${esc(texteEnvoi(s))}</textarea></label>
 <button type="button" class="btn" id="env-partager" disabled>Préparation du PDF…</button>
 <button type="button" class="btn ghost" id="env-copier">Copier le message</button>
 <p class="hint" id="env-info" role="status">Vérifie que le PDF est bien joint avant d'envoyer.</p></div>
 <div class="card"><h2>C'est envoyé ?</h2><p class="soft">L'app ne peut pas le savoir. Note-le seulement quand ton message est parti.</p><button type="button" class="btn ghost" id="env-fait">Oui, envoyé aujourd'hui</button></div>
-<div class="card"><h2>Pour que ta preuve soit solide</h2><ul class="reasons">
+${pli(
+  "solide",
+  "Pour que ta preuve soit solide",
+  `<ul class="reasons">
 <li><span class="dot i"></span><div><b>Demande une réponse.</b> Même un simple « bien reçu » aide beaucoup.</div></li>
 <li><span class="dot i"></span><div><b>Garde la vidéo originale</b> dans ta galerie et dans une sauvegarde.</div></li>
-<li><span class="dot i"></span><div><b>Pour un défaut grave</b> (moisissure, fuite, chauffage), envoie aussi une lettre recommandée.</div></li></ul></div>
+<li><span class="dot i"></span><div><b>Pour un défaut grave</b> (moisissure, fuite, chauffage), envoie aussi une lettre recommandée.</div></li></ul>`,
+  "Trois choses à faire",
+)}
 ${blocLoi()}`;
 }
 

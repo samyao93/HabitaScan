@@ -113,8 +113,8 @@ BBB study on fake listings</a>
 "Un loyer anormalement bas fait partie des signes d'alerte du Bureau de la concurrence du Canada pour les fausses annonces de logement."
 "An unusually low rent is one of the Competition Bureau of Canada's warning signs for fake rental listings."
 
-<b>Le savais-tu ?</b>
-<b>Did you know?</b>
+<summary>Le savais-tu ?</summary>
+<summary>Did you know?</summary>
 
 == src/annonce/carte-verdict.js
 const TITRES = { r: "Ne paie pas", y: "Visite d'abord", g: "Aucun signal d'arnaque" };
@@ -303,6 +303,12 @@ return `${top(retour, titre)}<div class="legal-app">
 return `${top(retour, titre)}<p class="lu" role="note">This page is only available in French for now. The French version is the official one.</p><div class="legal-app">
 
 == src/navigation/ecrans.js
+Lien, adresse et contact (facultatif)
+Link, address and contact (optional)
+
+Ce qui est gardé, et ce qui ne l'est pas
+What is kept, and what isn't
+
 <h1>Avant de payer, vérifie.</h1>
 <h1>Check before you pay.</h1>
 
@@ -498,14 +504,14 @@ ${top("accueil", "Check")}
 alt="Capture">`).join("")}</span>Changer les captures`
 alt="Screenshot">`).join("")}</span>Change the screenshots`
 
-<b>Tu doutes d'une annonce ?</b><span>Un annonceur te paraît louche, ou sa conversation te met la puce à l'oreille ? Ajoute les captures de l'annonce, ses photos ou votre conversation, ou colle le texte ci-dessous.</span>
-<b>Doubts about a listing?</b><span>Does a poster seem shady, or does the conversation make you suspicious? Add screenshots of the listing, its photos or your conversation, or paste the text below.</span>
+<b>Tu doutes d'une annonce ?</b><span>Ajoute des captures de l'annonce ou de votre conversation. Tu peux aussi coller le texte ci-dessous.</span>
+<b>Doubts about a listing?</b><span>Add screenshots of the listing or of your conversation. You can also paste the text below.</span>
 
 photo${etat.fiche.photosLog.length > 1 ? "s" : ""} du logement</b> · toucher pour changer`
 photo${etat.fiche.photosLog.length > 1 ? "s" : ""} of the unit</b> · tap to change`
 
-<b>Ajoute 1 ou 2 photos du logement</b> (facultatif)<br><span class="hint">Enregistre-les depuis l'annonce (appui long sur la photo). Elles permettent de retrouver la même annonce publiée ailleurs, même avec un autre lien ou un autre numéro. Elles ne quittent pas ton téléphone.</span>
-<b>Add 1 or 2 photos of the unit</b> (optional)<br><span class="hint">Save them from the listing (long press on the photo). They help find the same listing posted elsewhere, even with another link or number. They don't leave your phone.</span>
+<b>Ajoute 1 ou 2 photos du logement</b> (facultatif)<br><span class="hint">Pour retrouver la même annonce ailleurs. Elles ne quittent pas ton téléphone.</span>
+<b>Add 1 or 2 photos of the unit</b> (optional)<br><span class="hint">To find the same listing elsewhere. They don't leave your phone.</span>
 
 <summary>ou coller le texte</summary>
 <summary>or paste the text</summary>
@@ -519,8 +525,8 @@ id="lire">Read the text</button>
 <label>Messages échangés<textarea id="txt" placeholder="Colle ici la conversation avec l'annonceur">
 <label>Messages exchanged<textarea id="txt" placeholder="Paste the conversation with the poster here">
 
-<label>Lien de l'annonce (facultatif)<input
-<label>Listing link (optional)<input
+<label>Lien de l'annonce<input
+<label>Listing link<input
 
 <option value="Autre" ${etat.fiche.ville === "Autre" ? "selected" : ""}>Autre ville</option>
 <option value="Autre" ${etat.fiche.ville === "Autre" ? "selected" : ""}>Other city</option>
@@ -534,11 +540,11 @@ id="lire">Read the text</button>
 <label>Loyer demandé<input id="prix" inputmode="numeric" placeholder="1 300"
 <label>Rent asked<input id="prix" inputmode="numeric" placeholder="1300"
 
-<label>Adresse (facultatif, reste sur ton téléphone)<input id="adr" autocomplete="off" placeholder="1234, rue Exemple"
-<label>Address (optional, stays on your phone)<input id="adr" autocomplete="off" placeholder="1234 Example Street"
+<label>Adresse (reste sur ton téléphone)<input id="adr" autocomplete="off" placeholder="1234, rue Exemple"
+<label>Address (stays on your phone)<input id="adr" autocomplete="off" placeholder="1234 Example Street"
 
-<label>Téléphone ou courriel de l'annonceur (facultatif)<input id="contact" autocomplete="off" placeholder="514 555-0123 ou nom@exemple.com"
-<label>Poster's phone or email (optional)<input id="contact" autocomplete="off" placeholder="514 555-0123 or name@example.com"
+<label>Téléphone ou courriel de l'annonceur<input id="contact" autocomplete="off" placeholder="514 555-0123 ou nom@exemple.com"
+<label>Poster's phone or email<input id="contact" autocomplete="off" placeholder="514 555-0123 or name@example.com"
 
 Pour savoir s'il a déjà été signalé par d'autres utilisateurs.</span>
 To know if other users have already reported them.</span>
@@ -582,20 +588,17 @@ y: "Don't pay anything before visiting and confirming who the owner is."
 g: "Avant de payer : confirme le propriétaire, puis signe le bail. Le premier mois se paie à la signature, jamais avant, et jamais de dépôt."
 g: "Before paying: confirm the owner, then sign the lease. The first month is paid at signing, never before, and never a deposit."
 
-id="b-proprio">Vérifier le propriétaire</button>
-id="b-proprio">Check the landlord</button>
-
-<p class="hint">Sans rien demander à l'annonceur : l'adresse suffit, et la comparaison se fait au moment de signer.</p>
-<p class="hint">Without asking the poster anything: the address is enough, and the comparison happens when you sign.</p>
+Vérifier le propriétaire<small>L'adresse suffit, sans rien demander à l'annonceur</small>
+Check the landlord<small>The address is enough, without asking the poster anything</small>
 
 id="b-carte">Partager le résultat en image</button>
 id="b-carte">Share the result as an image</button>
 
-<p class="hint" id="carte-info">Pour prévenir un coloc ou un parent. L'image montre le verdict, la ville, le loyer et les signaux, jamais l'adresse ni l'annonceur.</p>
-<p class="hint" id="carte-info">To warn a roommate or a parent. The image shows the verdict, city, rent and signals, never the address or the poster.</p>
+<p class="hint" id="carte-info">Sans l'adresse ni l'annonceur.</p>
+<p class="hint" id="carte-info">Without the address or the poster.</p>
 
-<button class="btn" id="nouv">Vérifier une autre annonce</button>
-<button class="btn" id="nouv">Check another listing</button>
+<button class="btn ghost" id="nouv">Vérifier une autre annonce</button>
+<button class="btn ghost" id="nouv">Check another listing</button>
 
 ${top("accueil", "Signaler")}<h2>Ta pièce est en vérification</h2><p class="soft">Tu pourras signaler des annonces dès que ton identité sera confirmée. En attendant, préviens Facebook Marketplace ou Kijiji directement.</p><button class="btn" data-go="accueil">Retour à l'accueil</button>
 ${top("accueil", "Report")}<h2>Your ID is being verified</h2><p class="soft">You'll be able to report listings as soon as your identity is confirmed. Meanwhile, alert Facebook Marketplace or Kijiji directly.</p><button class="btn" data-go="accueil">Back to home</button>
@@ -631,6 +634,9 @@ ${top(etat.session ? "accueil" : "bienvenue", "Help")}
 <p class="hint">A problem with a contractor: <a href="https://www.opc.gouv.qc.ca/en" target="_blank" rel="noopener">Office de la protection du consommateur</a> and <a href="https://www.rbq.gouv.qc.ca/services-en-ligne/plainte-signalement-et-declaration/travail-sans-licence/" target="_blank" rel="noopener">RBQ, work without a licence (in French)</a></p>
 
 == src/approfondie/ecrans.js
+Ce que le rapport contient
+What the report contains
+
 <h2>Pas le temps ? On le fait pour toi</h2>
 <h2>No time? We'll do it for you</h2>
 
@@ -649,14 +655,14 @@ data-va-de="proprio">Full check · ${prixTxt()}</button>
 <p class="offre-eti">Service HabitaScan</p><h2>Vérification complète · ${prixTxt()}</h2>
 <p class="offre-eti">HabitaScan service</p><h2>Full check · ${prixTxt()}</h2>
 
-<p>Sans que tu aies une seule question à poser, notre équipe vérifie l'annonce à fond et t'envoie un rapport écrit, en ${VCFG.delai} h maximum, sinon remboursé.</p>
-<p>Without you having to ask a single question, our team checks the listing thoroughly and sends you a written report, within ${VCFG.delai} h, or your money back.</p>
+<p>Notre équipe vérifie l'annonce à fond et t'envoie un rapport écrit en ${VCFG.delai} h, sinon remboursé.</p>
+<p>Our team checks the listing thoroughly and sends you a written report within ${VCFG.delai} h, or your money back.</p>
 
 data-va-de="${de}">Demander la vérification · ${prixTxt()}</button>
 data-va-de="${de}">Request the check · ${prixTxt()}</button>
 
-<p class="hint">Paiement sécurisé par carte de crédit ou de débit. Ce n'est pas une garantie : visite toujours et signe le bail avant de payer.</p></div>
-<p class="hint">Secure payment by credit or debit card. It's not a guarantee: always visit and sign the lease before paying.</p></div>
+<p class="hint">Paiement par carte. Ce n'est pas une garantie : visite toujours et signe le bail avant de payer.</p></div>
+<p class="hint">Payment by card. It's not a guarantee: always visit and sign the lease before paying.</p></div>
 
 ${top(back, "Vérification complète")}
 ${top(back, "Full check")}
@@ -860,11 +866,32 @@ The owner registered in the Land Register is a company.
 ["abonnements", "Subscriptions"],
 
 == src/budget/ecrans.js
+"Comparer les villes"
+"Compare cities"
+
+"Loyer médian et transport"
+"Median rent and transit"
+
+`${m0(R.mensuel)} par mois`
+`${m0(R.mensuel)} per month`
+
+"Salaire net, économies, autre devise"
+"Net pay, savings, other currency"
+
+"Facultatif, pour un calcul plus précis"
+"Optional, for a more accurate result"
+
+"Déjà estimées, change-les au besoin"
+"Already estimated, change them if needed"
+
+"Déménagement et meubles"
+"Moving and furniture"
+
 "Ton déménagement à prix fixe"
 "Your move at a firm price"
 
-<h3 class="sous">Comparer les villes</h3><p class="hint">Pour ${ch === 0 ? "un studio" : ch === 3 ? "3 chambres et plus" : ch + " chambre" + (ch > 1 ? "s" : "")}. Loyer médian SCHL (octobre 2025) et laissez-passer 2026.</p>
-<h3 class="sous">Compare cities</h3><p class="hint">For ${ch === 0 ? "a studio" : ch === 3 ? "3 bedrooms or more" : ch + " bedroom" + (ch > 1 ? "s" : "")}. CMHC median rent (October 2025) and 2026 transit pass.</p>
+<p class="hint">Pour ${ch === 0 ? "un studio" : ch === 3 ? "3 chambres et plus" : ch + " chambre" + (ch > 1 ? "s" : "")}. Loyer médian SCHL (octobre 2025) et laissez-passer 2026.</p>
+<p class="hint">For ${ch === 0 ? "a studio" : ch === 3 ? "3 bedrooms or more" : ch + " bedroom" + (ch > 1 ? "s" : "")}. CMHC median rent (October 2025) and 2026 transit pass.</p>
 
 <th>Ville</th><th>Loyer médian</th><th>Transport</th>
 <th>City</th><th>Median rent</th><th>Transit</th>
@@ -899,8 +926,8 @@ String(t.p).replace(".", ",") + " $"
 <p class="hint">Calculé sur ton revenu <b>avant impôt</b> : l'impôt n'est pas déduit, le reste réel sera plus bas. Ajoute ton salaire net pour un calcul exact.</p>
 <p class="hint">Calculated on your income <b>before tax</b>: tax isn't deducted, what's really left will be lower. Add your net pay for an exact figure.</p>
 
-<p class="hint">Total : déménagement et meubles, plus ${R.mois} mois de dépenses. Le premier mois de loyer y est compris. Ne le paie qu'au moment de signer le bail, après avoir confirmé que tu parles au vrai propriétaire, et par un moyen qui laisse une trace (chèque ou virement, avec un reçu). Il ne peut rien exiger d'autre d'avance : aucun dépôt (${lienExt(L_1904, "art. 1904 C.c.Q.")}).</p>
-<p class="hint">Total: moving and furniture, plus ${R.mois} month${R.mois > 1 ? "s" : ""} of expenses. The first month's rent is included. Pay it only when signing the lease, after confirming you're dealing with the real owner, and in a way that leaves a trace (cheque or transfer, with a receipt). The landlord can't require anything else in advance: no deposit (${lienExt(L_1904, "art. 1904 C.C.Q.")}).</p>
+<p class="hint">Total : déménagement et meubles, plus ${R.mois} mois de dépenses. Le premier mois y est compris : paie-le seulement à la signature du bail, au vrai propriétaire, par chèque ou virement. Aucun dépôt n'est permis (${lienExt(L_1904, "art. 1904 C.c.Q.")}).</p>
+<p class="hint">Total: moving and furniture, plus ${R.mois} month${R.mois > 1 ? "s" : ""} of expenses. The first month is included: pay it only when you sign the lease, to the real owner, by cheque or transfer. No deposit is allowed (${lienExt(L_1904, "art. 1904 C.C.Q.")}).</p>
 
 <strong>${R.reste < 0 ? "Il te manque" : "Il te reste"} <span class="num">${m0(Math.abs(R.reste))}</span> par mois</strong><span>${R.baseNet ? "Salaire net" : "Revenu avant impôt"} de ${m0(R.base)} par mois, moins tes dépenses mensuelles de ${m0(R.mensuel)}${cr === "g" ? " : de la marge pour l'épargne, les imprévus et les loisirs." : cr === "y" ? " : c'est serré, garde une réserve pour les imprévus." : ". Réduis le loyer visé ou pense à une colocation."} Le loyer et l'électricité font ${Math.round(((R.loyer + R.elec) / R.base) * 100)} % de ton ${R.baseNet ? "salaire net" : "revenu avant impôt"}.${R.baseNet ? "" : " Avec l'impôt, il te restera moins : ajoute ton salaire net pour le chiffre exact."}</span>
 <strong>${R.reste < 0 ? "You're short" : "You have"} <span class="num">${m0(Math.abs(R.reste))}</span> ${R.reste < 0 ? "" : "left "}per month</strong><span>${R.baseNet ? "Net pay" : "Income before tax"} of ${m0(R.base)} per month, minus your monthly expenses of ${m0(R.mensuel)}${cr === "g" ? ": room for savings, surprises and leisure." : cr === "y" ? ": it's tight, keep a reserve for surprises." : ". Lower your target rent or consider a roommate."} Rent and electricity are ${Math.round(((R.loyer + R.elec) / R.base) * 100)}% of your ${R.baseNet ? "net pay" : "income before tax"}.${R.baseNet ? "" : " With tax, you'll have less left: add your net pay for the exact figure."}</span>
@@ -911,8 +938,8 @@ String(t.p).replace(".", ",") + " $"
 <p class="hint">Ajoute ton revenu pour connaître le loyer maximum conseillé.</p>
 <p class="hint">Add your income to see the recommended maximum rent.</p>
 
-<h3 class="sous">Où va ton argent chaque mois</h3>
-<h3 class="sous">Where your money goes each month</h3>
+"Où va ton argent chaque mois"
+"Where your money goes each month"
 
 <p class="hint">Loyer ${R.ref.stat} à ${esc(B.ville)} : <b class="num">${m0(R.ref.loyer)}</b> (SCHL, Enquête sur les logements locatifs, ${esc(R.ref.periode)}).</p>
 <p class="hint">${R.ref.stat === "median" ? "Median" : "Average"} rent in ${esc(B.ville)}: <b class="num">${m0(R.ref.loyer)}</b> (CMHC, Rental Market Survey, ${esc(R.ref.periode)}).</p>
@@ -926,8 +953,8 @@ id="b-annonces">Search listings already posted in ${esc(B.ville)}</button>
 <h2>Mon budget d'installation 2026</h2>
 <h2>My 2026 move-in budget</h2>
 
-<p class="soft">Combien prévoir pour t'installer et combien tu peux payer de loyer. Chaque montant par défaut a sa source, et tu peux le changer.</p>
-<p class="soft">How much to plan to settle in, and how much rent you can afford. Each default amount has its source, and you can change it.</p>
+<p class="soft">Combien prévoir pour t'installer, et quel loyer viser.</p>
+<p class="soft">How much to plan to settle in, and what rent to aim for.</p>
 
 <div class="card"><h2>Ta situation</h2>
 <div class="card"><h2>Your situation</h2>
@@ -977,8 +1004,8 @@ ${choix("mois", "Plan money for", [
 ["6", "6 mois"],
 ["6", "6 months"],
 
-<div class="card"><h2>Chaque mois</h2>
-<div class="card"><h2>Each month</h2>
+"Dépenses de chaque mois"
+"Monthly expenses"
 
 ${champ("elec", "Électricité", "80", "Demande au propriétaire le montant des factures d'Hydro-Québec de l'an dernier, ou si le chauffage est inclus.")}
 ${champ("elec", "Electricity", "80", "Ask the landlord for last year's Hydro-Québec bills, or whether heating is included.")}
@@ -1004,8 +1031,8 @@ ${champ("assurance", "Tenant insurance", "31", `Default: ${lienExt(ASSURANCE.u, 
 ${champ("abonnements", "Abonnements (télé, musique, gym…)", "0")}
 ${champ("abonnements", "Subscriptions (TV, music, gym…)", "0")}
 
-<div class="card"><h2>Une seule fois</h2>
-<div class="card"><h2>One time</h2>
+"Dépenses une seule fois"
+"One-time expenses"
 
 ${champ("demenagement", "Déménagement", "500", "Camion, déménageurs, billets ou essence.")}
 ${champ("demenagement", "Moving", "500", "Truck, movers, tickets or gas.")}
@@ -1329,14 +1356,17 @@ id="inv-oui">Turn on</button><button class="btn ghost" id="inv-non">No thanks</b
 "Reading the ID…"
 
 == src/filtre/ecran.js
+"Prêt à copier, gratuit"
+"Ready to copy, free"
+
 const lang = etat.fiche.flang || "fr",
 const lang = etat.fiche.flang || "en",
 
-<p class="offre-eti">Gratuit · nouveau</p><h2>Le message-filtre</h2>
-<p class="offre-eti">Free · new</p><h2>The filter message</h2>
+"Le message qui démasque les fraudeurs"
+"The message that exposes scammers"
 
-<p>Envoie ce seul message à l'annonceur. Il ne pose aucune question gênante : il annonce simplement les règles normales au Québec. <b>Un vrai propriétaire dira oui. Un fraudeur va insister pour un dépôt, ou disparaître.</b></p>
-<p>Send just this message to the poster. It asks no awkward questions: it simply states the normal rules in Québec. <b>A real landlord will say yes. A scammer will push for a deposit, or disappear.</b></p>
+<p>Envoie ce message à l'annonceur : il annonce simplement les règles normales au Québec. <b>Un vrai propriétaire dira oui. Un fraudeur va insister pour un dépôt, ou disparaître.</b></p>
+<p>Send this message to the poster: it simply states the normal rules in Québec. <b>A real landlord will say yes. A scammer will push for a deposit, or disappear.</b></p>
 
 aria-label="Langue du message"
 aria-label="Message language"
@@ -1683,8 +1713,8 @@ r.chambres ? `${r.chambres} bd.` : "",
 aria-label="Analyse intelligente"><p class="offre-eti">Recommandé</p><h2>Activer l'analyse intelligente ?</h2>
 aria-label="Smart analysis"><p class="offre-eti">Recommended</p><h2>Turn on the smart analysis?</h2>
 
-<p>Elle comprend le <b>sens</b> des annonces et des messages, pas seulement des mots. Elle repère les fraudeurs prudents qui évitent les mots suspects : « un petit montant pour bloquer le logement », « je suis hors du pays pour le travail ».</p>
-<p>It understands the <b>meaning</b> of listings and messages, not just words. It spots careful scammers who avoid suspicious words: "a small amount to hold the unit", "I'm out of the country for work".</p>
+<p>Elle comprend le <b>sens</b> des messages et repère les fraudeurs qui évitent les mots suspects.</p>
+<p>It understands the <b>meaning</b> of messages and spots scammers who avoid suspicious words.</p>
 
 <p class="hint">Le texte et les captures sont envoyés à Anthropic (États-Unis) pour l'analyse, puis oubliés. Tu peux changer ce choix dans Mon compte.</p>
 <p class="hint">The text and screenshots are sent to Anthropic (United States) for the analysis, then forgotten. You can change this choice in My account.</p>
@@ -1692,8 +1722,8 @@ aria-label="Smart analysis"><p class="offre-eti">Recommended</p><h2>Turn on the 
 data-ia-choix="1">Activer</button><button type="button" class="btn ghost" data-ia-choix="0">Non merci</button>
 data-ia-choix="1">Turn on</button><button type="button" class="btn ghost" data-ia-choix="0">No thanks</button>
 
-<p><b>L'analyse simple cherche des mots connus&nbsp;: un fraudeur prudent peut les éviter.</b> L'analyse intelligente lit le sens de l'annonce et de la conversation.</p>
-<p><b>The simple analysis looks for known words: a careful scammer can avoid them.</b> The smart analysis reads the meaning of the listing and the conversation.</p>
+<p><b>Un fraudeur prudent évite les mots suspects.</b> L'IA, elle, lit le sens.</p>
+<p><b>A careful scammer avoids suspicious words.</b> AI reads the meaning.</p>
 
 id="ia-relire">Faire lire l'annonce et la conversation par l'IA</button>
 id="ia-relire">Have the AI read the listing and the conversation</button>
@@ -2686,8 +2716,8 @@ Haven't signed yet? Close the app: you'll find this step again on the home scree
 <h2>Filme avant de déballer</h2>
 <h2>Film before you unpack</h2>
 
-Une seule vidéo, en marchant doucement dans chaque pièce. Deux ou trois minutes suffisent.
-Just one video, walking slowly through each room. Two or three minutes is enough.
+Fais-le le jour des clés. Une seule vidéo, en marchant doucement dans chaque pièce : deux ou trois minutes suffisent.
+Do it on the day you get the keys. Just one video, walking slowly through each room: two or three minutes is enough.
 
 Choisir ou filmer une vidéo
 Choose or film a video
@@ -2958,7 +2988,7 @@ I returned the keys
 
 == src/suivi/fichiers.js
 "Pour vérifier la date d'enregistrement de ce fichier et qu'il n'a pas été modifié : habitascan.vercel.app/preuve"
-"To check when this file was registered and that it has not been modified: habitascan.vercel.app/preuve"
+"To check when this file was registered and that it has not been modified: habitascan.vercel.app/proof"
 
 "Code civil du Québec, article 1890 : l'état du logement peut être constaté par la description ou les photographies faites par les parties."
 "Civil Code of Québec, article 1890: the condition of the dwelling may be established by the descriptions or photographs made by the parties."
@@ -3001,6 +3031,9 @@ I returned the keys
 
 
 == src/suivi/ecrans-envoi.js
+"Trois choses à faire"
+"Three things to do"
+
 Il t'a répondu le 
 The landlord replied on 
 
@@ -3188,7 +3221,34 @@ Back to my file
 
 
 == src/suivi/loi.js
-Et si c'est ta parole contre la sienne ?
+"Combien de temps as-tu ?"
+"How long do you have?"
+
+Le jour des clés, avant de déballer.</b> C'est là que ta preuve est la plus forte.
+The day you get the keys, before unpacking.</b> That's when your evidence is strongest.
+
+L'article 1890 ne fixe aucun nombre de jours.</b> Tu peux le faire plus tard, mais ce sera plus facile à contester : n'attends pas.
+Article 1890 sets no number of days.</b> You can do it later, but it will be easier to dispute: don't wait.
+
+Un défaut trouvé plus tard ?</b> Écris au propriétaire tout de suite, avec une photo. Pour un défaut important, la loi demande un délai raisonnable.
+Found a defect later?</b> Write to the landlord right away, with a photo. For a substantial defect, the law requires a reasonable time.
+
+"Code civil, article 1866"
+"Civil Code, article 1866"
+
+"Comités logement du Québec (RCLALQ), droits des locataires"
+"Tenants' rights coalition (RCLALQ), in French"
+
+"Le mieux : le jour des clés"
+"Ideally: the day you get the keys"
+
+"Photos acceptées, signature non exigée"
+"Photos accepted, signature not required"
+
+"Ce qui compte comme preuve"
+"What counts as evidence"
+
+Et si c'est ta parole contre la sienne&nbsp;?
 What if it's your word against theirs?
 
 Le juge retient la version la plus probable.</b> Plus tu as de preuves qui concordent, plus la tienne l'est.
@@ -3235,6 +3295,9 @@ The landlord's signature is not required</b> by this article. If they sign or re
 
 
 == src/utils/liens.js
+"https://www.legisquebec.gouv.qc.ca/fr/document/lc/CCQ-1991#se:1866"
+"https://www.legisquebec.gouv.qc.ca/en/document/cs/CCQ-1991#se:1866"
+
 "https://www.legisquebec.gouv.qc.ca/fr/document/lc/CCQ-1991#se:2804"
 "https://www.legisquebec.gouv.qc.ca/en/document/cs/CCQ-1991#se:2804"
 
@@ -3319,3 +3382,8 @@ Off. Your file exists only on this phone.
 
 "Mise à jour en cours…"
 "Updating…"
+
+
+== src/suivi/sceau.js
+"https://habitascan.vercel.app/preuve"
+"https://habitascan.vercel.app/proof"

@@ -5,7 +5,7 @@ import ANNONCES from "./loyers-annonces.json";
 import MEDIANES_SCHL from "./medianes-schl.json";
 import { indiceCh, libelleCh, medianeSchl } from "./reference.js";
 import { sb } from "../config.js";
-import { esc, money } from "../utils/dom.js";
+import { esc, money, pli } from "../utils/dom.js";
 
 export const LOYERS_ANNONCES = ANNONCES;
 
@@ -116,5 +116,11 @@ export function blocComparaison(F, loyers, infos) {
       r.valeur ? `<div class="law">${esc(r.note)}</div>` : ""
     }</div></li>`;
   };
-  return `<div class="card" id="comparaison"><h2>Comparer le prix</h2><p class="soft">Loyer demandé : <b class="num">${money(F.prixN)}</b> · ${esc(F.ville)} · ${libelleCh(F.ch)}</p><ul class="reasons">${refs.map(ligne).join("")}</ul><p class="hint">Un prix différent de ces repères n'est pas une arnaque à lui seul : l'état du logement, le quartier et ce qui est inclus comptent.</p></div>`;
+  const repere = refs.find((x) => x.valeur);
+  return pli(
+    "prix",
+    "Comparer le prix",
+    `<p class="soft">Loyer demandé : <b class="num">${money(F.prixN)}</b> · ${esc(F.ville)} · ${libelleCh(F.ch)}</p><ul class="reasons">${refs.map(ligne).join("")}</ul><p class="hint">Un prix différent de ces repères n'est pas une arnaque à lui seul : l'état du logement, le quartier et ce qui est inclus comptent.</p>`,
+    repere ? `${esc(repere.nom)} : ${money(repere.valeur)}` : "",
+  );
 }

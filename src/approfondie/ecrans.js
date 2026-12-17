@@ -20,10 +20,10 @@ export const offreApprofondie = (de) =>
   typeof CFG !== "undefined" && CFG.approfondie === false
     ? ""
     : `<div class="card offre offre-res"><p class="offre-eti">Service HabitaScan</p><h2>Vérification complète · ${prixTxt()}</h2>
-<p>Sans que tu aies une seule question à poser, notre équipe vérifie l'annonce à fond et t'envoie un rapport écrit, en ${VCFG.delai} h maximum, sinon remboursé.</p>
-<ul class="inclus"><li>Le <b>propriétaire</b> de l'immeuble, au Registre foncier</li><li>Si c'est une <b>entreprise</b> : qu'elle est active, et qui la dirige</li><li>Les <b>photos</b> : copiées d'une autre annonce ou d'un autre site ?</li><li>Le même logement <b>annoncé ailleurs</b>, sous un autre nom ou un autre prix</li><li>Un <b>rapport écrit</b> avec un verdict clair</li></ul>
-<button class="btn" data-va-de="${de}">Demander la vérification · ${prixTxt()}</button>
-<p class="hint">Paiement sécurisé par carte de crédit ou de débit. Ce n'est pas une garantie : visite toujours et signe le bail avant de payer.</p></div>`;
+<p>Notre équipe vérifie l'annonce à fond et t'envoie un rapport écrit en ${VCFG.delai} h, sinon remboursé.</p>
+<details class="coller"><summary>Ce que le rapport contient</summary><ul class="inclus"><li>Le <b>propriétaire</b> de l'immeuble, au Registre foncier</li><li>Si c'est une <b>entreprise</b> : qu'elle est active, et qui la dirige</li><li>Les <b>photos</b> : copiées d'une autre annonce ou d'un autre site ?</li><li>Le même logement <b>annoncé ailleurs</b>, sous un autre nom ou un autre prix</li><li>Un <b>rapport écrit</b> avec un verdict clair</li></ul></details>
+<button class="btn ghost" data-va-de="${de}">Demander la vérification · ${prixTxt()}</button>
+<p class="hint">Paiement par carte. Ce n'est pas une garantie : visite toujours et signe le bail avant de payer.</p></div>`;
 
 export function vueApprofondie(F, back) {
   const P = F.P || {};

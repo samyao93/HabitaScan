@@ -53,4 +53,4 @@ export function faitScenario(mot) {
 
 /* HTML du fait, sous le texte du signal. */
 export const htmlFait = (f) =>
-  f ? `<div class="fait"><b>Le savais-tu ?</b> ${f.t} <span>(${f.src})</span></div>` : "";
+  f ? `<details class="fait"><summary>Le savais-tu ?</summary>${f.t} <span>(${f.src})</span></details>` : "";

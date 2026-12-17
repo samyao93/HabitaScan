@@ -275,6 +275,9 @@ Les mêmes vérifications tournent sur GitHub à chaque PR (`.github/workflows/v
 ### Fonctions Supabase
 Chaque fonction importe `../_shared/commun.ts`. Au déploiement, envoie les deux fichiers (`index.ts` et `../_shared/commun.ts`). Avec la CLI Supabase : `supabase functions deploy <nom>` les inclut tout seul. Les appels depuis un navigateur ne sont acceptés que depuis le site, ses aperçus Vercel et l'app native (liste `ORIGINES` dans `commun.ts`).
 
+### Garder des écrans courts
+L'essentiel reste visible (résultat, quoi faire, bouton principal). Le reste va dans une section repliée : `pli(clé, titre, contenu, résumé, ouvert)` dans `src/utils/dom.js`. Repère : 3 écrans de défilement et 300 mots au plus sur un petit téléphone, et 44 px au moins pour ce qui se touche. Un avertissement de sécurité ne se replie pas.
+
 ### Comparer l'affichage avant et après une réorganisation
 `node outils/ecrans.mjs avant.json` sur l'ancienne version, puis `node outils/ecrans.mjs apres.json` sur la nouvelle : le HTML de chaque écran est enregistré, et les deux fichiers doivent être identiques.
 
@@ -289,7 +292,7 @@ Chaque fonction importe `../_shared/commun.ts`. Au déploiement, envoie les deux
 - **« On m'accuse d'un dégât »** : cherche un défaut semblable dans l'état des lieux (même pièce, un mot en commun), la personne confirme que c'est le bon, puis l'app prépare la réponse. Sinon, une réponse neutre et la liste des preuves à réunir.
 - **Sources légales** (`src/suivi/loi.js`) : article 1890 du Code civil, mention 53 du TAL, Éducaloi. Affichées à l'écran de la vidéo et à celui de l'envoi ; l'article est aussi cité dans le PDF. À revérifier si la loi change.
 - **Sauvegarde dans le compte** (`sauvegarde.js`, facultative) : tables `suivis`, stockage `suivi-photos`. Accord séparé pour les photos et le PDF. La version la plus récente de chaque dossier l'emporte ; un dossier supprimé laisse une trace sans contenu pour ne pas revenir d'un autre téléphone. Arrêter efface tout du compte.
-- **PDF daté** (`sceau.js`, page `/preuve`) : l'empreinte SHA-256 du fichier est enregistrée avec l'heure du serveur (`enregistrer_preuve`), jamais modifiable. La page publique recalcule l'empreinte sur l'appareil et demande la date (`verifier_preuve`). Elle prouve que le fichier existait à cette date, pas qui a causé un défaut.
+- **PDF daté** (`sceau.js`, page `/preuve`, `/proof` en anglais) : l'empreinte SHA-256 du fichier est enregistrée avec l'heure du serveur (`enregistrer_preuve`), jamais modifiable. La page publique recalcule l'empreinte sur l'appareil et demande la date (`verifier_preuve`). Elle prouve que le fichier existait à cette date, pas qui a causé un défaut.
 - **Mise en service**, dans cet ordre : 1) `supabase functions deploy supprimer-compte` et `admin-supprimer-compte` ; 2) `supabase/migrations/20261217_sauvegarde_suivi.sql` (remplace 20261216) ; 3) faire valider la politique de confidentialité et la recopier dans la console si elle y a été modifiée. Avant l'étape 2, l'app cache la sauvegarde et donne un PDF sans date du serveur.
 - **Stockage** : sans la sauvegarde, rien dans la base. Textes dans localStorage, photos dans IndexedDB, par compte et par appareil. Un changement de téléphone perd le dossier : le PDF est la copie à garder. Dans Safari, les données d'un site sont effacées après 7 jours d'utilisation sans l'ouvrir : l'app conseille de l'installer avant de commencer, puis de garder le PDF (`src/suivi/protection.js`).
 - **À faire une fois** : `supabase functions deploy etat-des-lieux` (secret `ANTHROPIC_API_KEY` déjà en place). Quota partagé avec l'analyse intelligente (20 par jour) : une vidéo compte pour 1 à 3. Sans la fonction, la personne note les défauts elle-même.

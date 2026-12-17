@@ -20,7 +20,7 @@ function iaChoisi() {
 export function blocChoixIA() {
   if (!IA_ADAPT.dispo || iaChoisi()) return "";
   return `<div class="card invite choix-ia" role="region" aria-label="Analyse intelligente"><p class="offre-eti">Recommandé</p><h2>Activer l'analyse intelligente ?</h2>
-<p>Elle comprend le <b>sens</b> des annonces et des messages, pas seulement des mots. Elle repère les fraudeurs prudents qui évitent les mots suspects : « un petit montant pour bloquer le logement », « je suis hors du pays pour le travail ».</p>
+<p>Elle comprend le <b>sens</b> des messages et repère les fraudeurs qui évitent les mots suspects.</p>
 <p class="hint">Le texte et les captures sont envoyés à Anthropic (États-Unis) pour l'analyse, puis oubliés. Tu peux changer ce choix dans Mon compte.</p>
 <div class="duo"><button type="button" class="btn" data-ia-choix="1">Activer</button><button type="button" class="btn ghost" data-ia-choix="0">Non merci</button></div></div>`;
 }
@@ -34,7 +34,7 @@ export function rappelIA() {
     String(etat.fiche.txt || "").length > 10
   ))
     return "";
-  return `<div class="card invite"><p><b>L'analyse simple cherche des mots connus&nbsp;: un fraudeur prudent peut les éviter.</b> L'analyse intelligente lit le sens de l'annonce et de la conversation.</p>
+  return `<div class="card invite"><p><b>Un fraudeur prudent évite les mots suspects.</b> L'IA, elle, lit le sens.</p>
 <button type="button" class="btn" id="ia-relire">Faire lire l'annonce et la conversation par l'IA</button>
 <p class="hint">Le texte et les captures sont envoyés à Anthropic pour l'analyse, puis oubliés. Ce choix est retenu ; tu peux le changer dans Mon compte.</p></div>`;
 }

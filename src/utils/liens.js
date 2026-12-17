@@ -17,6 +17,10 @@ export const L_1904 = "https://www.legisquebec.gouv.qc.ca/fr/document/lc/CCQ-199
 /* État des lieux : preuve par description ou photographies */
 export const L_1890 = "https://www.legisquebec.gouv.qc.ca/fr/document/lc/CCQ-1991#se:1890";
 
+export const L_1866 = "https://www.legisquebec.gouv.qc.ca/fr/document/lc/CCQ-1991#se:1866";
+
+export const L_RCLALQ = "https://rclalq.qc.ca/wp-content/uploads/2019/07/droit-des-locataires-101.pdf";
+
 export const L_2804 = "https://www.legisquebec.gouv.qc.ca/fr/document/lc/CCQ-1991#se:2804";
 
 export const L_2857 = "https://www.legisquebec.gouv.qc.ca/fr/document/lc/CCQ-1991#se:2857";
