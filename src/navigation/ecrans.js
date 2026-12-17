@@ -16,6 +16,7 @@ import { blocFiltre } from "../filtre/ecran.js";
 import { vueDetailVerif, vueHistorique } from "../historique/ecrans.js";
 import { blocChoixIA, blocIA, rappelIA } from "../ia/ecrans.js";
 import { ALERTES_ID } from "../identite/identite.js";
+import { vueApropos } from "../legal/apropos.js";
 import { lienConditions, vueConditions } from "../legal/conditions.js";
 import { lienConfidentialite, vueConfidentialite } from "../legal/confidentialite.js";
 import { PAGES_LEG, vuePageLegale } from "../legal/pages.js";
@@ -32,6 +33,9 @@ import { blocInstallo } from "../installo/passerelle.js";
 import { blocSuivi, vueAttenteCles, vueConstats, vueFilmer, vueVisite } from "../suivi/ecrans.js";
 import { vueDepart, vueMonLogement, vueProbleme } from "../suivi/ecrans-bail.js";
 import { vueAccuse, vueEnvoyer } from "../suivi/ecrans-envoi.js";
+
+/* Pages d'information : « Retour » ramène à l'écran d'où l'on vient (voir lierCommun). */
+const retourInfos = () => etat.retourInfos || (etat.session ? "accueil" : "bienvenue");
 
 export const V = {
   bienvenue: () => `${top()}
@@ -135,7 +139,7 @@ ${!etat.anonyme && etat.profil && ["aucune", "refusee"].includes(etat.profil.ide
 ${blocMesApprofondies}
 ${blocInvitationLieu()}
 <button class="btn ghost" data-go="victime">J'ai été victime d'une arnaque</button>
-<p class="hint pied">${lienConditions.replace("conditions d'utilisation", "Conditions")}${lienConfidentialite.replace("politique de confidentialité", "Confidentialité")}</p>`,
+<p class="hint pied">${lienConditions.replace("conditions d'utilisation", "Conditions")}${lienConfidentialite.replace("politique de confidentialité", "Confidentialité")}<button type="button" class="lienbtn" data-go="apropos">Qui sommes-nous</button></p>`,
 
   verifier: () => `${top("accueil", "Vérifier")}
 ${blocChoixIA()}
@@ -214,8 +218,8 @@ ${R.c === "r" ? "" : boutonSignaler(etat.fiche)}
   trouver: () => vueTrouver(etat.fiche, "accueil"),
   confidentialite: () =>
     PAGES_LEG.confidentialite
-      ? vuePageLegale("confidentialite", "Confidentialité", etat.session ? "accueil" : "bienvenue")
-      : vueConfidentialite(etat.session ? "accueil" : "bienvenue"),
+      ? vuePageLegale("confidentialite", "Confidentialité", retourInfos())
+      : vueConfidentialite(retourInfos()),
   supprimer: () => vueSupprimer(),
   admin: () => vueAdmin(),
   historique: () => vueHistorique(),
@@ -223,13 +227,12 @@ ${R.c === "r" ? "" : boutonSignaler(etat.fiche)}
   compte: () => vueCompte(),
   approfondie: () => vueApprofondie(etat.fiche, etat.fiche.retourVA || "proprio"),
   conditions: () =>
-    PAGES_LEG.conditions
-      ? vuePageLegale("conditions", "Conditions", etat.session ? "accueil" : "bienvenue")
-      : vueConditions(etat.session ? "accueil" : "bienvenue"),
+    PAGES_LEG.conditions ? vuePageLegale("conditions", "Conditions", retourInfos()) : vueConditions(retourInfos()),
+  apropos: () => vueApropos(retourInfos()),
   reno: () => vueReno(etat.fiche, "accueil"),
   renoResultat: () => vueRenoResultat(etat.fiche, "accueil"),
 
-  victime: () => `${top(etat.session ? "accueil" : "bienvenue", "Aide")}
+  victime: () => `${top(retourInfos(), "Aide")}
 <h2>Tu as été victime ?</h2>
 <div class="card"><ul class="reasons">
 <li><span class="dot i"></span><div><b>1. Appelle ta banque</b> tout de suite pour tenter de bloquer le virement.</div></li>

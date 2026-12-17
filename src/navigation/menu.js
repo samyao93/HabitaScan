@@ -25,7 +25,7 @@ const SANS_MENU = [
 const FAMILLES = {
   verifier: ["resultat", "proprio", "signaler", "signalOk", "attente", "reno", "renoResultat", "approfondie"],
   historique: "detailVerif visite attenteCles filmer constats monLogement probleme depart envoyer accuse".split(" "),
-  compte: ["confidentialite", "conditions", "admin"],
+  compte: ["confidentialite", "conditions", "apropos", "victime", "admin"],
 };
 
 export const ongletDe = (v) =>

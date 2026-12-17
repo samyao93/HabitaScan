@@ -23,7 +23,10 @@ import { lierTrouver } from "../trouver/liaisons.js";
 import { $, app, keep } from "../utils/dom.js";
 import { LS } from "../utils/stockage.js";
 
-const PUBLIQUES = ["bienvenue", "inscription", "code", "victime", "erreur", "confidentialite", "conditions"];
+const PUBLIQUES = ["bienvenue", "inscription", "code", "victime", "erreur", "confidentialite", "conditions", "apropos"];
+
+/* Pages d'information, ouvertes de plusieurs endroits. */
+const INFOS = ["confidentialite", "conditions", "apropos", "victime"];
 
 export function go(v) {
   if (!etat.session && !PUBLIQUES.includes(v)) {
@@ -58,6 +61,7 @@ function lierCommun(v) {
     (b) =>
       (b.onclick = () => {
         if (b.id === "nouvR") etat.fiche = {};
+        if (INFOS.includes(b.dataset.go) && !INFOS.includes(v)) etat.retourInfos = v;
         go(b.dataset.go);
       }),
   );
