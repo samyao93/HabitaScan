@@ -17,6 +17,12 @@ export const L_1904 = "https://www.legisquebec.gouv.qc.ca/fr/document/lc/CCQ-199
 /* État des lieux : preuve par description ou photographies */
 export const L_1890 = "https://www.legisquebec.gouv.qc.ca/fr/document/lc/CCQ-1991#se:1890";
 
+export const L_2804 = "https://www.legisquebec.gouv.qc.ca/fr/document/lc/CCQ-1991#se:2804";
+
+export const L_2857 = "https://www.legisquebec.gouv.qc.ca/fr/document/lc/CCQ-1991#se:2857";
+
+export const L_LCCJTI = "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-1.1#se:5";
+
 export const L_TAL_BAIL = "https://www.tal.gouv.qc.ca/sites/default/files/Ajustement-bail-logement.pdf";
 
 export const L_AUDIENCE =

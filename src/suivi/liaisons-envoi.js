@@ -7,7 +7,9 @@ import { aujourdhui } from "../utils/texte.js";
 import { ECHEC, ajout, dire, id } from "./commun.js";
 import { lirePhoto, noterSuivi } from "./donnees.js";
 import { suiviCourant, verifSuivie } from "./ecrans.js";
-import { donnerFichier, pdfDuSuivi, peutPartager } from "./fichiers.js";
+import { texteEnvoi } from "./ecrans-envoi.js";
+import { donnerFichier, peutPartager } from "./fichiers.js";
+import { pdfDate } from "./sceau.js";
 import { constatLie } from "./regles.js";
 
 const NOM = "etat-des-lieux.pdf";
@@ -42,8 +44,11 @@ export function lierEnvoyer() {
   if (!b) return;
   const texte = () => $("#env-msg").value.trim();
   // Le PDF est prêt avant le toucher : le téléphone refuse le partage si on le fait attendre après.
-  pdfDuSuivi(suiviCourant(), verifSuivie()).then(
+  const depart = $("#env-msg").value;
+  pdfDate(id(), verifSuivie()).then(
     (pdf) => {
+      if (!$("#env-msg")) return; // la personne a quitté l'écran
+      if ($("#env-msg").value === depart) $("#env-msg").value = texteEnvoi(suiviCourant());
       const partage = peutPartager(pdf, NOM);
       b.textContent = partage ? "Partager le PDF et le message" : "Télécharger le PDF et ouvrir mon courriel";
       b.disabled = false;

@@ -13,6 +13,7 @@ import { donnerFichier } from "./fichiers.js";
 import { lierDepart, lierMonLogement, lierProbleme } from "./liaisons-bail.js";
 import { lierAccuse, lierEnvoyer } from "./liaisons-envoi.js";
 import { protegerStockage } from "./protection.js";
+import { lierSauvegarde } from "./ecrans-sauvegarde.js";
 import { criteresSuivants, plusJours, rappelAgenda } from "./regles.js";
 import { imagePhoto, imagesVideo } from "./video.js";
 
@@ -188,7 +189,7 @@ function lierConstats() {
   const v = $("#s-valider");
   if (v)
     v.onclick = () => {
-      noterSuivi(id(), { valideLe: new Date().toISOString(), envoyeLe: null, pdfLe: null });
+      noterSuivi(id(), { valideLe: new Date().toISOString(), envoyeLe: null, pdfLe: null, reponduLe: null });
       protegerStockage();
       MES.noter("etat_des_lieux_fini");
       go("monLogement");
@@ -219,4 +220,5 @@ export function lierSuivi(v) {
   if (v !== "probleme") delete etat.fiche.msgProbleme;
   if (v !== "accuse") delete etat.fiche.accuse;
   if (LIER[v]) LIER[v]();
+  lierSauvegarde(v);
 }

@@ -7,7 +7,8 @@ import { aujourdhui, jourLocal } from "../utils/texte.js";
 import { ECHEC, ajout, dire, id, langue } from "./commun.js";
 import { lirePhoto, noterSuivi, supprimerSuivi } from "./donnees.js";
 import { jourCles, suiviCourant, verifSuivie } from "./ecrans.js";
-import { donnerFichier, pdfDuSuivi } from "./fichiers.js";
+import { donnerFichier } from "./fichiers.js";
+import { pdfDate } from "./sceau.js";
 import { constatLie, messageProbleme } from "./regles.js";
 
 const garderAdresse = () => noterSuivi(id(), { adresse: $("#p-adr").value.trim().slice(0, 160) });
@@ -21,7 +22,7 @@ export function lierMonLogement() {
     b.disabled = true;
     garderAdresse();
     try {
-      const r = await donnerFichier(await pdfDuSuivi(suiviCourant(), verifSuivie()), "etat-des-lieux.pdf");
+      const r = await donnerFichier(await pdfDate(id(), verifSuivie()), "etat-des-lieux.pdf");
       if (r !== "annule") noterSuivi(id(), { pdfLe: aujourdhui() });
       if (r === "telecharge")
         dire("#p-info", "PDF enregistré dans tes téléchargements. Garde aussi une copie ailleurs.");
@@ -34,6 +35,13 @@ export function lierMonLogement() {
     garderAdresse();
     go("envoyer");
   };
+  const rep = $("#s-repondu");
+  if (rep)
+    rep.onclick = () => {
+      noterSuivi(id(), { reponduLe: aujourdhui() });
+      MES.noter("proprio_repondu");
+      go("monLogement");
+    };
   app.querySelectorAll("[data-regle]").forEach(
     (b) =>
       (b.onclick = () => {

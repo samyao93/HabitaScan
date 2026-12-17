@@ -7,7 +7,7 @@ const net = (t) =>
     .replace(/[.!\s]+$/, "");
 
 /** Envoi de l'état des lieux. `cles` et `fait` sont des dates en toutes lettres ; `cles` est vide si elles ne sont pas encore reçues. */
-export function messageEnvoi({ adresse, cles, fait, constats }, langue = "fr") {
+export function messageEnvoi({ adresse, cles, fait, constats, enregistre, page }, langue = "fr") {
   const en = langue === "en",
     C = constats || [],
     lieu = net(adresse) ? ` (${net(adresse)})` : "";
@@ -21,7 +21,7 @@ export function messageEnvoi({ adresse, cles, fait, constats }, langue = "fr") {
 ${cles ? `I received the keys to the apartment${lieu} on ${cles}. ` : ""}Here is the move-in condition report${cles ? "" : ` for the apartment${lieu}`}, with photos, made on ${fait}.
 
 ${C.length ? `Defects noted:\n${liste}` : "I did not note any defect."}
-
+${enregistre ? `\nThe attached PDF was registered by HabitaScan on ${enregistre} (server time). You can check that it has not changed since: ${page}\n` : ""}
 Could you please confirm that you received this message${C.length ? " and tell me what will be repaired" : ""}?
 
 Thank you.`;
@@ -30,7 +30,7 @@ Thank you.`;
 ${cles ? `J'ai reçu les clés du logement${lieu} le ${cles}. ` : ""}Voici l'état des lieux${cles ? "" : ` du logement${lieu}`}, avec photos, fait le ${fait}.
 
 ${C.length ? `Défauts notés :\n${liste}` : "Je n'ai noté aucun défaut."}
-
+${enregistre ? `\nLe PDF joint a été enregistré par HabitaScan le ${enregistre} (heure du serveur). Vous pouvez vérifier qu'il n'a pas changé depuis : ${page}\n` : ""}
 Pouvez-vous me confirmer que vous avez bien reçu ce message${C.length ? " et me dire ce qui sera réparé" : ""} ?
 
 Merci.`;

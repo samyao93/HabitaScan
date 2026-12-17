@@ -96,3 +96,17 @@ export async function lireJson(r: Response | null): Promise<Record<string, unkno
     return null;
   }
 }
+
+/**
+ * Supprime tous les fichiers d'une personne dans un dossier de stockage (non supprimés en cascade avec le compte).
+ * Renvoie false si un fichier n'a pas pu être supprimé. Un dossier qui n'existe pas encore ne bloque rien.
+ */
+export async function viderStockage(admin: ReturnType<typeof clientServeur>, dossier: string, uid: string): Promise<boolean> {
+  for (let tour = 0; tour < 20; tour++) {
+    const { data } = await admin.storage.from(dossier).list(uid, { limit: 100 });
+    if (!data || !data.length) return true;
+    const { error } = await admin.storage.from(dossier).remove(data.map((f) => `${uid}/${f.name}`));
+    if (error) return false;
+  }
+  return false;
+}

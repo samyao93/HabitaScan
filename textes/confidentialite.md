@@ -6,7 +6,7 @@ En vigueur le [date de mise en ligne].
 
 - Nous recueillons le minimum : ton courriel ou ton numéro pour te connecter, et le résumé de tes vérifications pour ton historique.
 - Le texte des annonces, tes conversations et tes captures d'écran sont lus **sur ton téléphone**. Si tu actives l'analyse intelligente, ils sont envoyés à Anthropic pour l'analyse. Nous ne les conservons jamais.
-- **État des lieux :** la vidéo de ton logement ne quitte pas ton téléphone. Si tu touches « Chercher les défauts », 24 images au plus en sont tirées et envoyées à Anthropic pour repérer les défauts visibles ; HabitaScan ne les conserve pas. Les défauts, les photos, l'adresse et les problèmes signalés restent sur ton téléphone.
+- **État des lieux :** la vidéo de ton logement ne quitte pas ton téléphone. Si tu touches « Chercher les défauts », 24 images au plus en sont tirées et envoyées à Anthropic pour repérer les défauts visibles ; HabitaScan ne les conserve pas. Les défauts, les photos, l'adresse et les problèmes signalés restent sur ton téléphone, sauf si tu actives la sauvegarde dans ton compte. Quand tu crées le PDF, nous enregistrons son empreinte (une suite de 64 caractères, sans son contenu) et l'heure, pour prouver sa date.
 - Aucune vente de renseignements, aucune publicité, aucun profilage ni suivi publicitaire.
 - Ta ville de connexion n'est jamais notée sans ton accord : cette fonction est désactivée par défaut et tu l'actives toi-même dans Mon compte.
 - Tu peux consulter, corriger ou supprimer tes renseignements en tout temps.
@@ -37,6 +37,8 @@ Courriel : [confidentialite@exemple.ca]
 | Compteurs d'utilisation (écrans ouverts par jour) et erreurs techniques | Améliorer l'app. Compteurs sans lien avec ton compte ; erreurs sans renseignement personnel |
 | Ville approximative de connexion, seulement si tu l'actives dans Mon compte : ville, région, pays (déduits de l'adresse IP, sans GPS ni adresse IP conservée) et type d'appareil | Repérer une connexion inhabituelle sur ton compte et savoir quelles régions nous servons. Visible seulement par les administrateurs |
 | Analyse intelligente, seulement si tu l'actives : captures et texte de l'annonce, réponse de l'annonceur et captures de la discussion | Extraire les informations et repérer les signaux d'arnaque, surtout dans la conversation. Envoyés à Anthropic pour l'analyse, jamais conservés par HabitaScan |
+| Sauvegarde du suivi de logement, seulement si tu l'actives : réponses après la visite, dates, adresse, défauts, problèmes signalés ; photos des défauts et PDF seulement si tu le coches à part | Retrouver ton dossier sur un autre téléphone. Aucun écran de la console ne les montre à notre équipe |
+| Empreinte du PDF de ton état des lieux et heure d'enregistrement | Permettre à toute personne qui a ce PDF de vérifier sa date et qu'il n'a pas changé. Elle ne voit ni ton nom ni ton compte |
 | Numéros de téléphone et courriels de l'annonceur trouvés dans l'annonce ou la conversation | Vérifier s'ils ont déjà été signalés. Comparés puis oubliés, sauf si tu les signales (empreinte chiffrée seulement) |
 
 **Restent sur ton téléphone :** le texte des annonces et des conversations, tes captures (sauf si la recherche des photos est activée : envoyée à Google Cloud Vision puis oubliée), la photo du compte de taxes, ton budget et ton revenu.
@@ -62,6 +64,7 @@ Avant de confier des renseignements hors du Québec, nous évaluons s'ils seront
 - Compte et historique : jusqu'à la suppression du compte, ou [24] mois sans connexion.
 - Pièce d'identité : supprimée dès la vérification, au plus tard [30] jours après l'envoi.
 - Signalements : [12] mois.
+- Sauvegarde du suivi : effacée dès que tu l'arrêtes dans Mon compte, ou avec ton compte. Empreintes de PDF : jusqu'à la suppression du compte ; leur date ne peut plus être vérifiée ensuite.
 - Ville approximative de connexion : 90 jours au plus, 20 connexions au plus ; effacée dès que tu désactives la fonction.
 - Échanges chiffrés (HTTPS) ; chaque utilisateur ne lit que ses propres renseignements.
 - En cas d'incident présentant un risque de préjudice sérieux, nous avisons la Commission d'accès à l'information et les personnes touchées.

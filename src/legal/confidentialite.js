@@ -23,7 +23,7 @@ export function vueConfidentialite(back) {
 <div class="card"><h2>En bref</h2>
 <ul class="liste"><li>Nous recueillons le minimum : ton courriel ou ton numéro pour te connecter, et le résumé de tes vérifications pour ton historique.</li>
 <li>Le texte des annonces, tes conversations et tes captures d'écran sont lus <b>sur ton téléphone</b>. Si tu actives l'analyse intelligente, ils sont envoyés à Anthropic pour l'analyse. Nous ne les conservons jamais.</li>
-<li><b>État des lieux :</b> la vidéo de ton logement ne quitte pas ton téléphone. Si tu touches « Chercher les défauts », 24 images au plus en sont tirées et envoyées à Anthropic pour repérer les défauts visibles ; HabitaScan ne les conserve pas. Les défauts, les photos, l'adresse et les problèmes signalés restent sur ton téléphone.</li>
+<li><b>État des lieux :</b> la vidéo de ton logement ne quitte pas ton téléphone. Si tu touches « Chercher les défauts », 24 images au plus en sont tirées et envoyées à Anthropic pour repérer les défauts visibles ; HabitaScan ne les conserve pas. Les défauts, les photos, l'adresse et les problèmes signalés restent sur ton téléphone, sauf si tu actives la sauvegarde dans ton compte. Quand tu crées le PDF, nous enregistrons son empreinte (une suite de 64 caractères, sans son contenu) et l'heure, pour prouver sa date.</li>
 <li>Aucune vente de renseignements, aucune publicité, aucun profilage ni suivi publicitaire.</li>
 <li>Ta ville de connexion n'est jamais notée sans ton accord : cette fonction est désactivée par défaut et tu l'actives toi-même dans Mon compte.</li>
 <li>Tu peux consulter, corriger ou supprimer tes renseignements en tout temps.</li></ul>
@@ -72,6 +72,14 @@ export function vueConfidentialite(back) {
         "Extraire les informations et repérer les signaux d'arnaque, surtout dans la conversation. Envoyés à Anthropic pour l'analyse, jamais conservés par HabitaScan",
       ],
       [
+        "Sauvegarde du suivi de logement, seulement si tu l'actives : réponses après la visite, dates, adresse, défauts, problèmes signalés ; photos des défauts et PDF seulement si tu le coches à part",
+        "Retrouver ton dossier sur un autre téléphone. Aucun écran de la console ne les montre à notre équipe",
+      ],
+      [
+        "Empreinte du PDF de ton état des lieux et heure d'enregistrement",
+        "Permettre à toute personne qui a ce PDF de vérifier sa date et qu'il n'a pas changé. Elle ne voit ni ton nom ni ton compte",
+      ],
+      [
         "Numéros de téléphone et courriels de l'annonceur trouvés dans l'annonce ou la conversation",
         "Vérifier s'ils ont déjà été signalés. Gardés seulement en empreinte chiffrée, avec ta vérification, pour l'alerte de signalement",
       ],
@@ -106,6 +114,7 @@ export function vueConfidentialite(back) {
 <ul class="liste"><li>Compte et historique : jusqu'à la suppression du compte, ou [24] mois sans connexion.</li>
 <li>Pièce d'identité : supprimée dès la vérification, au plus tard [30] jours après l'envoi.</li>
 <li>Signalements : [12] mois.</li>
+<li>Sauvegarde du suivi : effacée dès que tu l'arrêtes dans Mon compte, ou avec ton compte. Empreintes de PDF : jusqu'à la suppression du compte ; leur date ne peut plus être vérifiée ensuite.</li>
 <li>Ville approximative de connexion : 90 jours au plus, 20 connexions au plus ; effacée dès que tu désactives la fonction.</li>
 <li>Échanges chiffrés (HTTPS) ; chaque utilisateur ne lit que ses propres renseignements.</li>
 <li>En cas d'incident présentant un risque de préjudice sérieux, nous avisons la Commission d'accès à l'information et les personnes touchées.</li></ul></div>

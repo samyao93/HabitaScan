@@ -7,6 +7,7 @@ import { courtCh } from "../prix/reference.js";
 import { esc, money, top } from "../utils/dom.js";
 import { aujourdhui, dateId } from "../utils/texte.js";
 import { suivi, tousSuivis } from "./donnees.js";
+import { blocSauvegarde } from "./ecrans-sauvegarde.js";
 import { blocLoi } from "./loi.js";
 import { conseilInstaller } from "./protection.js";
 import { PIECES, aSuivre, etape, logementActuel, nomPiece } from "./regles.js";
@@ -111,7 +112,7 @@ export function vueVisite() {
 /** Logement obtenu, bail pas encore signé : rien sur les clés avant la signature. */
 const vueSignature = (x) => `${top("accueil", "Mon logement")}
 <h2>Bravo ! Avant de signer le bail</h2><p class="soft">${esc(nomLogement(x))}</p>
-${conseilInstaller()}
+${blocSauvegarde() || conseilInstaller()}
 <div class="card"><ul class="reasons">
 <li><span class="dot i"></span><div><b>Vérifie le propriétaire</b> avant de signer et de payer. <button type="button" class="lienbtn" id="s-proprio">Vérifier maintenant</button></div></li>
 <li><span class="dot i"></span><div><b>Fais écrire dans le bail les réparations promises</b>, avec une date, avant de signer.</div></li>
@@ -142,11 +143,17 @@ ${
 }`
     : ""
 }
+${blocSauvegarde()}
 <div class="card"><h2>D'ici là</h2><ul class="reasons">
 <li><span class="dot i"></span><div><b>Garde ta copie du bail signé</b>, avec les réparations promises écrites dedans.</div></li>
 <li><span class="dot i"></span><div><b>Organise ton déménagement</b>, avec l'entreprise de ton choix.</div></li></ul></div>
 ${x ? blocInstallo(x) : ""}`;
 }
+
+const CONSEILS_VIDEO = `<div class="card"><h2>Une vidéo difficile à contester</h2><ul class="reasons">
+<li><span class="dot i"></span><div><b>Commence à la porte</b> : montre le numéro et les clés, et dis la date à voix haute.</div></li>
+<li><span class="dot i"></span><div><b>Filme en une seule fois</b>, sans couper, avant d'apporter tes meubles.</div></li>
+<li><span class="dot i"></span><div><b>Fais-le avec le propriétaire</b>, ou avec un témoin qui ne vivra pas avec toi.</div></li></ul></div>`;
 
 export function vueFilmer() {
   if (suiviCourant().statut !== "eu") return perdu("accueil");
@@ -155,7 +162,7 @@ export function vueFilmer() {
 <p class="soft">Une seule vidéo, en marchant doucement dans chaque pièce. Deux ou trois minutes suffisent.</p>
 <div class="card"><label class="drop drop-grand"><b>Choisir ou filmer une vidéo</b><span>Filme avec l'appareil photo de ton téléphone, puis choisis la vidéo ici : elle reste dans ta galerie.</span><input type="file" accept="video/*" id="s-video"></label>
 <label class="drop">Ou choisir des photos<input type="file" accept="image/*" multiple id="s-photos"></label>
-<p class="hint">Allume les lumières et ouvre les armoires. Évite les personnes et les papiers personnels.</p>
+<p class="hint">Allume les lumières et ouvre les armoires. Évite les visages et les papiers personnels.</p>
 <p class="lu" id="s-etat" role="status" hidden></p><p class="err" id="e" role="alert" hidden></p></div>
 <div id="s-choix" class="suivi-choix" hidden>${
     CFG.ia
@@ -164,6 +171,7 @@ export function vueFilmer() {
       : ""
   }
 <button type="button" class="btn ghost" id="s-main">Noter les défauts moi-même</button></div>
+${CONSEILS_VIDEO}
 ${blocLoi()}`;
 }
 
