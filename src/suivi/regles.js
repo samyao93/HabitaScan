@@ -36,9 +36,9 @@ export function logementActuel(suivis) {
   );
 }
 
-/** Étape à proposer : choisir la date, attendre, filmer, relire, ou logement en cours. */
+/** Étape à proposer : signer le bail, choisir la date, attendre, filmer, relire, ou logement en cours. */
 export function etape(s, jour) {
-  if (!DATE_ISO.test(s.cles || "")) return "date";
+  if (!DATE_ISO.test(s.cles || "")) return s.bailLe ? "date" : "signer";
   if (s.valideLe) return "bail";
   if ((s.constats || []).length || s.filmeLe) return "relire";
   return jour >= s.cles ? "filmer" : "attente";

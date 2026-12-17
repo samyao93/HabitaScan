@@ -64,6 +64,7 @@ const ETAPES = [
   ["recherche_lancee", "Recherches lancées"],
   ["vue_reno", "Vérif-Réno"],
   ["visite_eu", "Visite : logement obtenu"],
+  ["bail_signe", "Bail signé"],
   ["visite_perdu", "Visite : quelqu'un d'autre l'a eu"],
   ["etat_des_lieux_fini", "État des lieux terminé"],
   ["etat_des_lieux_envoye", "État des lieux envoyé au propriétaire"],

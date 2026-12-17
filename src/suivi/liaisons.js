@@ -29,6 +29,8 @@ function lierVisite() {
           statut: attend ? "attente" : r,
           pasVisite: r === "plustard",
           depuis: jour,
+          bailLe: null,
+          cles: null,
           relance: attend ? plusJours(jour, 2) : null,
         };
         if (!noterSuivi(id(), reponse)) return dire("#s-note", ECHEC);
@@ -49,10 +51,24 @@ function lierVisite() {
     };
 }
 
-/* En attendant les clés */
+const versProprio = (y) => {
+  Object.assign(etat.fiche, { ville: y.ville, ch: y.ch, prixN: y.prix, lienN: y.lien, retourProprio: "attenteCles" });
+  go("proprio");
+};
+
+/* Signature du bail, puis en attendant les clés */
 function lierAttente() {
   const f = $("#f-cles"),
     x = verifSuivie();
+  const signe = $("#s-signe");
+  if (signe) {
+    $("#s-proprio").onclick = () => versProprio(x || {});
+    signe.onclick = () => {
+      if (!noterSuivi(id(), { bailLe: aujourdhui() })) return dire("#s-note", ECHEC);
+      MES.noter("bail_signe");
+      go("attenteCles");
+    };
+  }
   if (!f) return;
   if (x && $("#installo-date")) $("#installo-date").value = suiviCourant().cles || "";
   if (x) lierInstallo(x);
@@ -80,11 +96,6 @@ function lierAttente() {
         ),
         "rappel-cles.ics",
       );
-  $("#s-proprio").onclick = () => {
-    const y = x || {};
-    Object.assign(etat.fiche, { ville: y.ville, ch: y.ch, prixN: y.prix, lienN: y.lien, retourProprio: "attenteCles" });
-    go("proprio");
-  };
 }
 
 /* Vidéo ou photos, puis recherche des défauts */

@@ -23,7 +23,8 @@ test("aSuivre : logement récent, sans réponse, jamais un « Ne paie pas » ni 
 
 test("etape : on ne demande pas de filmer avant le jour des clés", () => {
   const e = hs("etape");
-  assert.equal(e({}, "2027-05-03"), "date");
+  assert.equal(e({}, "2027-05-03"), "signer", "pas de clés avant la signature du bail");
+  assert.equal(e({ bailLe: "2027-05-03" }, "2027-05-03"), "date");
   assert.equal(e({ cles: "2027-07-01" }, "2027-06-30"), "attente");
   assert.equal(e({ cles: "2027-07-01" }, "2027-07-01"), "filmer");
   assert.equal(e({ cles: "2027-07-01", filmeLe: "x" }, "2027-07-01"), "relire");
