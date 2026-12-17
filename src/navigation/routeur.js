@@ -39,6 +39,16 @@ export function go(v) {
   lierEcran(v);
 }
 
+/* Sections repliées : l'événement « toggle » ne remonte pas, il est donc capté une seule fois pour toute l'app. */
+app.addEventListener(
+  "toggle",
+  (e) => {
+    const k = e.target.dataset && e.target.dataset.pli;
+    if (k) (etat.fiche.plis = etat.fiche.plis || {})[k] = e.target.open;
+  },
+  true,
+);
+
 /* Liaisons communes à tous les écrans : boutons de navigation, questions oui/non, captures. */
 function lierCommun(v) {
   app.querySelectorAll("[data-go]").forEach(

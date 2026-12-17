@@ -2,7 +2,7 @@
 import { etat } from "../etat.js";
 import { FILTRE_MSG } from "./regles.js";
 import { IA_ADAPT, iaActif } from "../ia/analyse.js";
-import { esc } from "../utils/dom.js";
+import { esc, pli } from "../utils/dom.js";
 
 const NIVEAUX = { r: "Signal d'arnaque", y: "À surveiller", g: "Bon signe", i: "Neutre" };
 
@@ -22,8 +22,10 @@ export function blocFiltre() {
     ces = etat.fiche.cession === "oui";
   const msg = FILTRE_MSG[lang][ces ? "ces" : "std"];
   const A = etat.fiche.frep;
-  return `<div class="card filtre"><p class="offre-eti">Gratuit · nouveau</p><h2>Le message-filtre</h2>
-<p>Envoie ce seul message à l'annonceur. Il ne pose aucune question gênante : il annonce simplement les règles normales au Québec. <b>Un vrai propriétaire dira oui. Un fraudeur va insister pour un dépôt, ou disparaître.</b></p>
+  return pli(
+    "filtre",
+    "Le message qui démasque les fraudeurs",
+    `<div class="filtre pli-corps"><p>Envoie ce message à l'annonceur : il annonce simplement les règles normales au Québec. <b>Un vrai propriétaire dira oui. Un fraudeur va insister pour un dépôt, ou disparaître.</b></p>
 <div class="seg" role="group" aria-label="Langue du message"><button type="button" data-flang="fr" aria-pressed="${lang === "fr"}">Français</button><button type="button" data-flang="en" aria-pressed="${lang === "en"}">English</button></div>
 <blockquote class="msg" id="f-msg" lang="${lang}">${esc(msg)}</blockquote>
 ${typeof navigator !== "undefined" && navigator.share ? `<div class="duo"><button type="button" class="btn" id="f-copier">Copier le message</button><button type="button" class="btn ghost" id="f-partager">Partager</button></div>` : `<button type="button" class="btn" id="f-copier">Copier le message</button>`}
@@ -34,5 +36,8 @@ ${IA_ADAPT.dispo ? `<label class="ia-opt"><input type="checkbox" id="f-ia" ${iaA
 ${A ? `<div class="verdict ${A.c}" id="f-res" role="status"><strong>${A.t}</strong><span>${A.s}</span></div>${A.signaux.length ? `<ul class="reasons">${A.signaux.map((z) => `<li><span class="dot ${z.c}"></span><div>${z.m}</div></li>`).join("")}</ul>` : ""}${blocFil(A.fil)}` : ""}
 ${A && !A.ia && A.c !== "r" && IA_ADAPT.dispo && !iaActif() ? `<div class="lu"><b>Aucun mot suspect, mais un fraudeur prudent peut les éviter.</b> L'IA lit le sens de sa réponse.<button type="button" class="btn ghost" id="f-ia-go" style="margin-top:10px">Faire lire sa réponse par l'IA</button></div>` : ""}
 ${A && A.resume ? `<p class="lu"><b>Résumé de l'IA :</b> ${esc(A.resume)}</p>` : ""}
-<p class="hint">${A && A.ia ? "Analysée par l'IA et par les règles de l'app. Elle repère des indices connus, sans certitude." : "Sans l'analyse intelligente, l'analyse se fait sur ton téléphone ; le texte n'est envoyé nulle part. Elle repère des indices connus, sans certitude."}</p></div>`;
+<p class="hint">${A && A.ia ? "Analysée par l'IA et par les règles de l'app. Elle repère des indices connus, sans certitude." : "Sans l'analyse intelligente, l'analyse se fait sur ton téléphone ; le texte n'est envoyé nulle part. Elle repère des indices connus, sans certitude."}</p></div>`,
+    "Prêt à copier, gratuit",
+    !!A,
+  );
 }

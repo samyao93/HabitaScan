@@ -111,7 +111,10 @@ function lierFilmer() {
     try {
       vues = await travail();
       dire("#s-etat", vues.length > 1 ? `${vues.length} images prêtes.` : "1 image prête.");
-      if ($("#s-choix")) $("#s-choix").hidden = false;
+      if ($("#s-choix")) {
+        $("#s-choix").hidden = false;
+        $("#s-choix").scrollIntoView({ block: "center" });
+      }
     } catch (e) {
       dire("#s-etat", "");
       err("Ce fichier n'a pas pu être lu ici. Essaie avec des photos.");

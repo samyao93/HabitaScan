@@ -12,7 +12,7 @@ import {
 } from "./regles.js";
 import { repereLmm } from "../prix/lmm.js";
 import { libelleCh } from "../prix/reference.js";
-import { $, esc, money } from "../utils/dom.js";
+import { $, esc, money, pli } from "../utils/dom.js";
 
 const L1904 =
   'Code civil du Québec, art. 1904 · <a href="https://www.quebec.ca/nouvelles/actualites/details/exiger-un-depot-de-garantie-est-illegal" target="_blank" rel="noopener">Québec.ca</a>';
@@ -60,29 +60,45 @@ function blocLmm(F, c) {
 function contenuCout(F) {
   const dep = F.depenses || {};
   const c = calculerCout(F.prixN, dep);
-  return `<h2>Coût mensuel réel</h2>
-<div class="verdict ${c.minimum ? "y" : "g"}"><strong>${c.minimum ? "Au moins " : ""}<span class="num">${money(c.total)}</span> par mois</strong><span>Loyer de ${money(F.prixN)}${c.total > F.prixN ? ` + ${money(c.total - F.prixN)} de dépenses connues` : ""}.${c.minimum ? ` Non précisé : ${esc(c.inconnues.join(", ").toLowerCase())}. Ces dépenses ne sont pas comptées : demande leur montant à la visite.` : ""}</span></div>
+  return `<div class="verdict ${c.minimum ? "y" : "g"}"><strong>${c.minimum ? "Au moins " : ""}<span class="num">${money(c.total)}</span> par mois</strong><span>Loyer de ${money(F.prixN)}${c.total > F.prixN ? ` + ${money(c.total - F.prixN)} de dépenses connues` : ""}.${c.minimum ? ` Non précisé : ${esc(c.inconnues.join(", ").toLowerCase())}. Ces dépenses ne sont pas comptées : demande leur montant à la visite.` : ""}</span></div>
 ${blocLmm(F, c)}
 <ul class="reasons depenses">${POSTES.map((p) => ligneDepense(p, dep[p.cle] || { statut: INCONNU })).join("")}</ul>
 <p class="hint">Lu automatiquement dans l'annonce : corrige si tu en sais plus, le total se met à jour. L'assurance habitation est toujours à ta charge, en plus.</p>`;
 }
 
+function resumeCout(F) {
+  const c = calculerCout(F.prixN, F.depenses || {});
+  return `${c.minimum ? "Au moins " : ""}${money(c.total)} par mois`;
+}
+
 export function blocCout(F) {
   if (!(F.prixN > 0)) return "";
-  return `<div class="card" id="cout">${contenuCout(F)}</div>${blocFrais(F)}`;
+  // Des frais interdits mentionnés dans l'annonce : la section s'ouvre toute seule.
+  return pli(
+    "cout",
+    "Coût mensuel réel",
+    `<div id="cout" class="pli-corps">${contenuCout(F)}</div>${blocFrais(F)}`,
+    `<span id="cout-resume">${resumeCout(F)}</span>`,
+    (F.frais || []).length > 0,
+  );
 }
 
 function blocFrais(F) {
   const frais = F.frais || [];
-  return `<div class="card"><h2>Frais ponctuels</h2><ul class="reasons">
+  return `<h3 class="sous">Frais ponctuels</h3><ul class="reasons">
 <li><span class="dot g"></span><div><b>Premier mois de loyer</b> : <span class="num">${money(F.prixN)}</span>, payable à la signature du bail, jamais avant.</div></li>
 ${frais.map((f) => `<li><span class="dot y"></span><div><b>${esc(f.nom)}</b>${f.montant ? ` : <span class="num">${money(f.montant)}</span>` : ""} (mentionné dans l'annonce). Ne peut pas être exigé : seul le premier mois de loyer peut l'être.<div class="law">${L1904}</div></div></li>`).join("")}
-</ul>${frais.length ? "" : `<p class="hint">Aucun autre frais mentionné dans l'annonce. Prévois aussi le déménagement et l'ouverture du compte d'électricité.</p>`}</div>`;
+</ul>${frais.length ? "" : `<p class="hint">Aucun autre frais mentionné dans l'annonce. Prévois aussi le déménagement et l'ouverture du compte d'électricité.</p>`}`;
 }
 
 export function blocQuestions(F) {
   const q = questionsVisite(F.depenses || {}, F.frais || [], F);
-  return `<div class="card"><h2>Questions à poser à la visite</h2><ol class="questions">${q.map((x) => `<li>${esc(x)}</li>`).join("")}</ol></div>`;
+  return pli(
+    "questions",
+    "Questions à poser à la visite",
+    `<ol class="questions">${q.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>`,
+    `${q.length} questions, à garder sous la main`,
+  );
 }
 
 /* Modifier une dépense met à jour le total sans recharger l'écran. */
@@ -102,6 +118,7 @@ export function lierCout(F) {
     }
     if (d.statut !== A_CHARGE) d.montant = null;
     zone.innerHTML = contenuCout(F);
+    $("#cout-resume").innerHTML = resumeCout(F);
   };
   zone.addEventListener("change", maj);
   zone.addEventListener("input", maj);

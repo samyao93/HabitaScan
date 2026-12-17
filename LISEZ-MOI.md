@@ -275,6 +275,9 @@ Les mêmes vérifications tournent sur GitHub à chaque PR (`.github/workflows/v
 ### Fonctions Supabase
 Chaque fonction importe `../_shared/commun.ts`. Au déploiement, envoie les deux fichiers (`index.ts` et `../_shared/commun.ts`). Avec la CLI Supabase : `supabase functions deploy <nom>` les inclut tout seul. Les appels depuis un navigateur ne sont acceptés que depuis le site, ses aperçus Vercel et l'app native (liste `ORIGINES` dans `commun.ts`).
 
+### Garder des écrans courts
+L'essentiel reste visible (résultat, quoi faire, bouton principal). Le reste va dans une section repliée : `pli(clé, titre, contenu, résumé, ouvert)` dans `src/utils/dom.js`. Repère : 3 écrans de défilement et 300 mots au plus sur un petit téléphone, et 44 px au moins pour ce qui se touche. Un avertissement de sécurité ne se replie pas.
+
 ### Comparer l'affichage avant et après une réorganisation
 `node outils/ecrans.mjs avant.json` sur l'ancienne version, puis `node outils/ecrans.mjs apres.json` sur la nouvelle : le HTML de chaque écran est enregistré, et les deux fichiers doivent être identiques.
 

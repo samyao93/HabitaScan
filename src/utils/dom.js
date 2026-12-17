@@ -8,6 +8,13 @@ export const app = $("#app");
 export const esc = (t) =>
   String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
+/** Section repliée : le titre et un résumé restent visibles. L'état ouvert est retenu pendant la vérification en cours
+    (voir lierPlis dans navigation/routeur.js), pour qu'un nouvel affichage ne referme pas ce que la personne lit. */
+export const pli = (cle, titre, corps, resume = "", ouvert = false) => {
+  const choix = (etat.fiche.plis || {})[cle];
+  return `<details class="card pli" data-pli="${cle}" ${(choix ?? ouvert) ? "open" : ""}><summary><span><b>${titre}</b>${resume ? `<small>${resume}</small>` : ""}</span></summary><div class="pli-corps">${corps}</div></details>`;
+};
+
 export const money = (n) => Number(n).toLocaleString("fr-CA") + " $";
 
 export const top = (back, title) =>
