@@ -9,7 +9,7 @@ export function vueConditions(back) {
   const s = (t, c) => `<div class="card"><h2>${t}</h2>${c}</div>`;
   return `${top(back, "Conditions")}
 <h2>Conditions d'utilisation</h2>
-<p class="hint">En vigueur le ${R.vigueur}. HabitaScan est exploité par ${R.entreprise}, ${R.adresse}. Courriel : ${R.courriel}.</p>
+<p class="hint">En vigueur le ${R.vigueur}. Mise à jour le 16 décembre 2026. HabitaScan est exploité par ${R.entreprise}, au Québec. Courriel : ${R.courriel}.</p>
 ${s("1. Ce que fait HabitaScan", "<p>HabitaScan aide à repérer les signes de fraude dans une annonce de logement, à vérifier qui est le propriétaire, à estimer un budget d'installation et à vérifier un entrepreneur en rénovation. Les résultats sont calculés à partir de règles publiques, de données gouvernementales et de ce que tu entres.</p>")}
 ${s("2. Ce n'est pas une garantie", "<p><b>Un résultat vert ne garantit pas qu'une annonce est honnête,</b> et un résultat rouge ne prouve pas une fraude. HabitaScan ne remplace ni un avocat, ni un notaire, ni le Tribunal administratif du logement. Avant de payer quoi que ce soit : visite le logement, confirme le propriétaire et signe le bail.</p>")}
 ${s("3. Ton compte", "<p>Tu dois avoir 14 ans ou plus. Ton compte est personnel : garde l'accès à ton courriel ou à ton cellulaire pour toi. Tu peux supprimer ton compte en tout temps depuis l'accueil.</p>")}

@@ -1,6 +1,6 @@
 # Conditions d'utilisation
 
-En vigueur le [date de mise en ligne]. HabitaScan est exploité par [nom de l'entreprise], [adresse postale]. Courriel : [confidentialite@exemple.ca].
+En vigueur le 19 novembre 2026. Mise à jour le 16 décembre 2026. HabitaScan est exploité par DatenControl, au Québec. Courriel : contact@envctor.com.
 
 ## 1. Ce que fait HabitaScan
 
@@ -19,7 +19,7 @@ Tu dois avoir 14 ans ou plus. Ton compte est personnel : garde l'accès à ton c
 - Prix : 30 $, taxes incluses s'il y a lieu, payé par carte sur la page sécurisée de Stripe.
 - Nous vérifions : le propriétaire au Registre foncier ; si c'est une entreprise, son statut et ses dirigeants au registre des entreprises ; les photos de l'annonce ; les autres annonces du même logement. Tu reçois un rapport écrit avec un verdict et le nom du propriétaire inscrit (information publique du Registre foncier), à retrouver sur ton bail. Jamais de document sur le propriétaire.
 - Délai : 24 h maximum après le paiement.
-- **Remboursement complet** si nous ne livrons pas le rapport dans ce délai, ou si nous ne pouvons pas identifier le propriétaire. Écris-nous à [confidentialite@exemple.ca].
+- **Remboursement complet** si nous ne livrons pas le rapport dans ce délai, ou si nous ne pouvons pas identifier le propriétaire. Écris-nous à contact@envctor.com.
 - Le rapport reflète les registres publics et le Web au moment de la vérification. Une vente récente peut ne pas encore être publiée, et une recherche sur le Web ne trouve pas tout.
 
 ## 5. Signalements
@@ -45,4 +45,4 @@ Le nom HabitaScan, le logo et le code de l'app nous appartiennent. Les données 
 
 ## 9. Modifications et droit applicable
 
-Si ces conditions changent, nous l'indiquons dans l'app. Elles sont régies par les lois du Québec. En cas de désaccord, écris-nous d'abord à [confidentialite@exemple.ca]. Pour tes renseignements personnels, consulte la [politique de confidentialité](/confidentialite).
+Si ces conditions changent, nous l'indiquons dans l'app. Elles sont régies par les lois du Québec. En cas de désaccord, écris-nous d'abord à contact@envctor.com. Pour tes renseignements personnels, consulte la [politique de confidentialité](/confidentialite).
