@@ -7,6 +7,7 @@ import { L_CAI, L_LOI, lienExt } from "../utils/liens.js";
 export const RESPONSABLE = {
   entreprise: "DatenControl",
   courriel: "contact@envctor.com",
+  telephone: "418 740-3705",
   vigueur: "19 novembre 2026",
 };
 
